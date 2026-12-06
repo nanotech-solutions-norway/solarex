@@ -19,11 +19,15 @@ for (const route of expected) {
   let html = fs.readFileSync(fileFor(route), 'utf8');
   if (!/<head(?:\s[^>]*)?>/i.test(html)) throw new Error('Missing head: ' + route);
   html = html.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi, '');
+  // Disable auto-redirects in the isolated review copy, including the approved ROI handoff.
+  html = html.replace(/<meta\b[^>]*http-equiv=["']refresh["'][^>]*>/gi, '');
   html = html.replace(/<head(?:\s[^>]*)?>/i, m => m + '\n<meta name="robots" content="noindex,nofollow,noarchive">\n<meta http-equiv="Content-Security-Policy" content="' + policy + '">\n<script src="/assets/js/pilot-guard.js"></script>\n');
   // Preserve form layout, strip actual target/action attributes; capture handler + CSP prevent submission.
   html = html.replace(/<form\b[^>]*>/gi, m => m.replace(/\s(?:action|method|target)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, ''));
   // Disable known live external operations in review artifact only.
   html = html.replace(/\bhref\s*=\s*("https:\/\/forms\.nanotech-solutions\.com\/[^"]*"|'https:\/\/forms\.nanotech-solutions\.com\/[^']*'|"mailto:[^"]*"|'mailto:[^']*')/gi, 'href="#" aria-disabled="true"');
+  // Do not navigate to external forms or the live calculator during an isolated review.
+  html = html.replace(/\bhref\s*=\s*("https?:\/\/[^"\s]+"|'https?:\/\/[^'\s]+')/gi, (match, value) => /(?:docs\.google\.com\/forms|forms\.gle|SolarEX-ROI-Calculator\/)/i.test(value) ? 'href="#" aria-disabled="true"' : match);
   const output = fileFor(route, dest);
   fs.mkdirSync(path.dirname(output), {recursive:true});
   fs.writeFileSync(output, html);

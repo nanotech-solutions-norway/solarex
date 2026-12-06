@@ -12,7 +12,7 @@ test('valid source fixture and negative mutations', () => {
     for (let i=0;i<c.expected.length;i++) {
       const r=c.expected[i], p=c.fileFor(r,dir);
       fs.mkdirSync(path.dirname(p),{recursive:true});
-      fs.writeFileSync(p,'<html><head><title>Page '+i+'</title><meta name="description" content="Description '+i+'"><link rel="canonical" href="'+c.origin+r+'"></head><body><h1>Page</h1><a href="/contact/">Contact</a></body></html>');
+      fs.writeFileSync(p,'<html><head><title>Page '+i+'</title><meta name="description" content="Description '+i+'"><link rel="canonical" href="'+c.canonicalFor(r)+'"></head><body><h1>Page</h1><a href="/contact/">Contact</a></body></html>');
     }
     assert.deepEqual(c.routeErrors(dir),[]);
     assert.deepEqual(c.seoErrors(dir),[]);

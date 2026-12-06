@@ -4,6 +4,8 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const origin = 'https://www.solarex.no';
 const expected = ['/', '/technology/', '/quartz/', '/titan/', '/applications/', '/applications/desert-and-dust/', '/applications/coastal-and-salt/', '/applications/commercial-rooftop/', '/applications/utility-scale/', '/markets/', '/markets/europe/', '/markets/middle-east-gcc/', '/markets/nordics/', '/proof-results/', '/projects/', '/case-studies/', '/documentation/', '/faq/', '/partners/', '/technical-review/', '/roi-calculator/', '/contact/'];
+const roiCanonical = 'https://nanotech-solutions-norway.github.io/SolarEX-ROI-Calculator/';
+function canonicalFor(route) { return route === '/roi-calculator/' ? roiCanonical : origin + route; }
 function fileFor(route, dir = root) {
   return path.join(dir, route.replace(/^\/+/, ''), 'index.html');
 }
@@ -35,7 +37,7 @@ function seoErrors(dir = root) {
     const canon = tags(html, 'link').filter(a => a.rel?.toLowerCase().split(/\s+/).includes('canonical'));
     if (title.length !== 1 || !title[0]) errors.push(route + ': requires exactly one nonempty title');
     if (desc.length !== 1 || !desc[0]?.content?.trim()) errors.push(route + ': requires exactly one nonempty description');
-    if (canon.length !== 1 || canon[0]?.href !== origin + route) errors.push(route + ': canonical mismatch');
+    if (canon.length !== 1 || canon[0]?.href !== canonicalFor(route)) errors.push(route + ': canonical mismatch');
     if ((html.match(/<h1(?:\s|>)/gi) || []).length !== 1) errors.push(route + ': requires exactly one H1');
     for (const [map, value, label] of [[titles, title[0], 'title'], [descriptions, desc[0]?.content, 'description']]) {
       if (!value) continue;
@@ -81,4 +83,4 @@ function report(label, errors) {
   console.log(label + ': ' + (errors.length ? 'FAIL (' + errors.length + ')' : 'PASS') + ' — static source checks only');
   if (errors.length) process.exitCode = 1;
 }
-module.exports = { root, origin, expected, fileFor, read, attrs, tags, sitemap, routeErrors, seoErrors, localTarget, linkErrors, report };
+module.exports = { root, origin, expected, canonicalFor, fileFor, read, attrs, tags, sitemap, routeErrors, seoErrors, localTarget, linkErrors, report };
