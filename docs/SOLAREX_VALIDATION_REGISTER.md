@@ -1,0 +1,18 @@
+# SolarEX Validation Register — 11:10, 11.12.2026 Europe/Madrid
+
+**Work ID:** SOLAREX-1  
+**Baseline:** main b2c35225a373d11544ba79f4931463e1864bf701  
+**Scope:** source provenance and current public test-site desktop observation only.
+
+| ID | Check | Result | Evidence / limit |
+|---|---|---|---|
+| V-001 | Confirm required learning-register paths on current main | PASS — all eight paths were absent. | Recursive GitHub tree readback at the exact main commit. |
+| V-002 | Confirm named recovery ZIP availability | BLOCKED — no matching file in current workspace source list, NTSN Drive search or Library title search. | Current provider search/read results; previous issue #1 entry is historical and does not provide current binary bytes. |
+| V-003 | Hash supplied source ZIPs and Home source-reference PNGs | PASS — the two SolarEX-pres.zip attachments match each other; source PNG hashes are recorded in PROJECT_LEARNING_LOG.md. | SHA-256 computed over supplied ZIP bytes and selected ZIP members. Does not verify the separate recovery ZIP or recovered photograph. |
+| V-004 | Verify Home visual placeholders remain pending | PASS — the published source plan lists eight target paths as pending binary upload/layout treatment; assets/img/home is absent on main. | GitHub main source readback; not a visual acceptance result. |
+| V-005 | Observe public GitHub Pages Home | PARTIAL — page loads with SolarEX title, navigation, accessible heading/text and visible Quartz SiO₂ / Titan TiO₂ pathway distinction. The hero image is absent and the observed layout differs from the approved hero reference. | Cloud Browser desktop viewport only; current test endpoint, not production. No persistent screenshot artifact was added to the public repository. |
+| V-006 | Responsive and functional acceptance | NOT RUN / NOT ACCEPTED. | Native computer APIs and viewport resizing were unavailable. No route, form submission, download, animation, ROI interaction or metadata crawl was completed. |
+
+## Acceptance boundary
+
+A source read, CI result or single desktop page load does not establish tablet/mobile, functional, visual, production or owner acceptance. Keep the eight visual gates and production/backend HOLDs open.
