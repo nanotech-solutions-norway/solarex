@@ -1,0 +1,19 @@
+# SolarEX Source Authority Map — 11:16, 11.12.2026 Europe/Madrid
+
+**Work ID:** SOLAREX-1  
+**Purpose:** Record source roles and prevent silent substitution. Private Drive IDs and private file paths are intentionally excluded from this public repository.
+
+| Priority | Source | Authority role | Current-session status |
+|---:|---|---|---|
+| 1 | Current explicit user instruction and current SolarEX project rules | Binding active scope, protected HOLDs, visual fidelity and acceptance boundaries | Applied. This record does not replace the unrecovered native SolarEX v5.0 Project instruction text. |
+| 2 | Latest approved SolarEX canonical sources, including issue #1 and restart governance | Current rebuild decisions, source roles, current work record and known gates | Read from the owning repository; issue #1 remains the canonical SOLAREX-1 event record. |
+| 3 | Current GitHub implementation, when verified against deployment or screenshot evidence | Actual website source state | main b2c35225a373d11544ba79f4931463e1864bf701. Main is not assumed to be the production site. |
+| 4 | Current live/test render and screenshots | Evidence of rendered state; not a replacement for approved design authority | Public GitHub Pages Home viewed in Cloud Browser at desktop size only. |
+| 5 | Approved playbook and visual-source package | Process and visual/layout authority for matched page components | Playbook SHA-256 0b2f9fa31b8814368c8fd62b85acba35f0b80d886c4cef829430516d0984c25f. Supplied SolarEX-pres.zip copies match at SHA-256 da67ff5a1086f7756209ec4ccccc634b090a48794702ef72244ce8bee22b4ec3. |
+| 6 | SEO/AEO/GEO strategy and implementation plans | Search architecture, metadata, answer-block, governance and release requirements | Supplied plans dated 24.05.2026 and 12.06.2026; page-level compliance remains unverified. |
+| 7 | Current product/evidence sources | Technical and empirical claim evidence | Current approved product files were not re-read in this session; no numeric claim is accepted here. |
+| 8 | Older chats, summaries and screenshots not explicitly adopted as current | Supporting historical context only | The prior issue #1 recovery entry remains historical evidence and is not current binary readback. |
+
+## Source asset identity
+
+Home reference PNGs in the supplied archive have SHA-256 aeb46563ea4fa9ca808ba21f467c7d046ec75f505a8bb8f2c0e48807a5c25ee5 and 66057f25cb1a106612714cfd897f22b636a0f1522d261594f3e4cc589e6ff88a. The prior issue #1 checkpoint reports a recovered hero photograph at SHA-256 054754ff2e6684f4902963138e7994e435c20d12b3ee797c9677a7be04153800. The named recovery ZIP was unavailable here, so its binary identity and transfer are unverified.
