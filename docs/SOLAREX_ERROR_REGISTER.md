@@ -1,4 +1,4 @@
-# SolarEX Error Register — 11:10, 11.12.2026 Europe/Madrid
+# SolarEX Error Register — 11:16, 11.12.2026 Europe/Madrid
 
 **Work ID:** SOLAREX-1  
 **Record state:** Current-session issues and still-open prior gates; source-only, no production effects.
@@ -11,3 +11,25 @@
 | E-004 | VALIDATION_ERROR | Route targets are visible in Home navigation, but navigation destinations, forms, downloads, animations, ROI Calculator and SEO/AEO/GEO behavior were not exercised in this session. | OPEN / run the approved focused checks after the visual source is restored; do not infer acceptance from the desktop page load. |
 
 No error in SolarEX-Final-recreate, SQL/backend service or production configuration was investigated or changed.
+
+## Required error categories
+
+Use the playbook categories when adding future records:
+
+- LAYOUT_ERROR
+- MOBILE_ERROR
+- DESKTOP_ERROR
+- HERO_SECTION_ERROR
+- IMAGE_PLACEHOLDER_ERROR
+- CTA_ERROR
+- MENU_FOOTER_ERROR
+- FORM_ERROR
+- LINK_ERROR
+- SEO_ERROR
+- AEO_GEO_ERROR
+- PRODUCT_CLAIM_ERROR
+- EMAIL_ADDRESS_ERROR
+- DEPLOYMENT_ERROR
+- GITHUB_ACTIONS_ERROR
+- SOURCE_CONTRADICTION
+- USER_CORRECTION

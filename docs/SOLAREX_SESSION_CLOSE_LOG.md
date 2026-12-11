@@ -1,4 +1,4 @@
-# SolarEX Session Close Log — 11:10, 11.12.2026 Europe/Madrid
+# SolarEX Session Close Log — 11:16, 11.12.2026 Europe/Madrid
 
 **Work ID:** SOLAREX-1  
 **Status:** OPEN / PARTIAL; eligible learning-register work is being staged in a review branch.  
@@ -12,6 +12,12 @@
 - Reconciled the supplied learning setup playbook and seeded the eight required register files with factual, redacted current records.
 - Verified supplied visual source ZIP identity and Home reference PNG hashes; compared the approved Home hero reference with the public test-site desktop view.
 - Recorded the named recovery ZIP as unavailable for current transfer. No extraction was repeated and no binary asset or website code was uploaded.
+
+## Review and CI
+
+- Draft PR #34: https://github.com/nanotech-solutions-norway/solarex/pull/34
+- Initial branch head cd43fd9ac845ec155f45c1c4ca228c45a9898f98 passed Security baseline, CodeQL and Dependency review. See checks 48761512515, 48761512469 and 48761512408. These are repository checks, not site acceptance.
+- PR #33 remains separately open/draft and unchanged. Main remains unchanged.
 
 ## Acceptance and HOLDs
 

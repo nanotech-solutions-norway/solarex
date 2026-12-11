@@ -1,4 +1,4 @@
-# SolarEX Validation Register — 11:10, 11.12.2026 Europe/Madrid
+# SolarEX Validation Register — 11:16, 11.12.2026 Europe/Madrid
 
 **Work ID:** SOLAREX-1  
 **Baseline:** main b2c35225a373d11544ba79f4931463e1864bf701  
@@ -12,6 +12,8 @@
 | V-004 | Verify Home visual placeholders remain pending | PASS — the published source plan lists eight target paths as pending binary upload/layout treatment; assets/img/home is absent on main. | GitHub main source readback; not a visual acceptance result. |
 | V-005 | Observe public GitHub Pages Home | PARTIAL — page loads with SolarEX title, navigation, accessible heading/text and visible Quartz SiO₂ / Titan TiO₂ pathway distinction. The hero image is absent and the observed layout differs from the approved hero reference. | Cloud Browser desktop viewport only; current test endpoint, not production. No persistent screenshot artifact was added to the public repository. |
 | V-006 | Responsive and functional acceptance | NOT RUN / NOT ACCEPTED. | Native computer APIs and viewport resizing were unavailable. No route, form submission, download, animation, ROI interaction or metadata crawl was completed. |
+
+| V-007 | GitHub CI on initial documentation PR head | PASS — Security baseline, CodeQL and Dependency review succeeded at cd43fd9ac845ec155f45c1c4ca228c45a9898f98. | Runs 48761512515, 48761512469 and 48761512408. These checks do not exercise website visual, responsive or user-flow acceptance. |
 
 ## Acceptance boundary
 
