@@ -18,3 +18,16 @@
 ## Acceptance boundary
 
 A source read, CI result or single desktop page load does not establish tablet/mobile, functional, visual, production or owner acceptance. Keep the eight visual gates and production/backend HOLDs open.
+
+
+## 15:54, 11.12.2026 — Continuation source preflight
+
+| ID | Check | Result |
+|---|---|---|
+| V-008 | Learning-register merge readback | PASS — PR #34 merged at `3920dd7d9dc13f4c8afe4f3450049bd799d16fa0`; all eight required files read. |
+| V-009 | Recovery archive and original media identity | PASS — ZIP CRC; 3/3 manifest SHA-256 values match original stored media. |
+| V-010 | Smaller binary write response | PASS — evidence blob `8c176c680c5938859f032457da2e839dc95c833e`, process blob `b86b08b518c45c1d2f44e0f2485a3736418de8d3`; independent path/byte readback required after commit. |
+| V-011 | Original hero transfer | FAILED — body-read transport error and exact expected blob 404; original remains intact locally. |
+| V-012 | Current browser connector | BLOCKED — originating browser context unavailable; prior desktop observation remains historical evidence only. |
+
+No final visual slot, rendered layout, functional flow or release accepted by these checks.

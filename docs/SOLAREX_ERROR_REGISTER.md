@@ -33,3 +33,11 @@ Use the playbook categories when adding future records:
 - GITHUB_ACTIONS_ERROR
 - SOURCE_CONTRADICTION
 - USER_CORRECTION
+
+
+## 15:54, 11.12.2026 — Continuation delta
+
+- E-001 archive availability: RESOLVED in this session; do not reopen extraction. Exact named archive and all three original component hashes verified.
+- E-005 IMAGE_PLACEHOLDER_ERROR / binary transport: two smaller original PNG blob writes returned expected hashes. Original hero transfer (7,645,468 bytes; Base64 10,193,960 characters) failed with HTTP/2 body-read error; exact Git object lookup returned 404. Root cause limited to the failed large-payload transport; no service-wide outage or exact size limit established. Use a qualified authenticated binary host for the unchanged original. Do not retry blindly or substitute imagery.
+- E-006 GITHUB_ACTIONS_ERROR: draft PR #33 exact head `0ced5f52c2830efd0cec69dbf7a77b37a85df4f3` reports CodeQL failure; other observed job checks succeed. Investigate separately; no inference that the analysis itself failed.
+- E-002 visual reference correction: text is left-aligned within the full-bleed hero composition. Existing two-column workflow cards must not be mistaken for approved hero layout. Preserve content and CTAs in an accessible layout when the hero can be transferred.

@@ -17,3 +17,8 @@
 ## Source asset identity
 
 Home reference PNGs in the supplied archive have SHA-256 aeb46563ea4fa9ca808ba21f467c7d046ec75f505a8bb8f2c0e48807a5c25ee5 and 66057f25cb1a106612714cfd897f22b636a0f1522d261594f3e4cc589e6ff88a. The prior issue #1 checkpoint reports a recovered hero photograph at SHA-256 054754ff2e6684f4902963138e7994e435c20d12b3ee797c9677a7be04153800. The named recovery ZIP was unavailable here, so its binary identity and transfer are unverified.
+
+
+## 15:54, 11.12.2026 — Recovery archive readback delta
+
+The exact recovery ZIP is now available. The previously recorded hero SHA-256 `054754ff2e6684f4902963138e7994e435c20d12b3ee797c9677a7be04153800` is confirmed against original presentation media. Original evidence and workflow layer SHA-256 values are `7c92019aa57b21b67c3cbc421ffbe8cd8950c8bed6383672b0af2c0b5fb95d62` and `daa4bdfccaa43886e8f3806a04500da111fff5c7715fd6fb96845fb7dde2a38d`. These unlabelled components are not complete section PNGs and must not replace accessible text, evidence or workflow labels. Source reference classification does not authorize production publication.
