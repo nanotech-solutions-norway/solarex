@@ -53,26 +53,44 @@ function seoErrors(dir = root) {
   }
   return errors;
 }
-function localTarget(href, route, dir = root) {
+// Index only regular files in public route/asset roots. Untrusted link text is
+// compared with this inventory, never passed to a filesystem operation.
+function publicFileIndex(dir = root) {
+  const files = new Set();
+  const roots = new Set(['assets', ...expected.filter(r => r !== '/').map(r => r.split('/')[1])]);
+  const rootFiles = new Set(['index.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'llms.txt', 'llms-full.txt', 'favicon.ico']);
+  function walk(folder, prefix = '') {
+    for (const entry of fs.readdirSync(folder, {withFileTypes: true})) {
+      if (entry.isSymbolicLink()) continue;
+      if (!prefix && !roots.has(entry.name) && !rootFiles.has(entry.name)) continue;
+      if (prefix && entry.name.startsWith('.')) continue;
+      const key = prefix ? prefix + '/' + entry.name : entry.name;
+      if (entry.isDirectory()) walk(path.join(folder, entry.name), key);
+      else if (entry.isFile()) files.add(key);
+    }
+  }
+  walk(dir);
+  return files;
+}
+function localTarget(href, route, dir = root, files = publicFileIndex(dir)) {
   if (!href || /^(?:mailto:|tel:|data:|javascript:|#)/i.test(href)) return null;
   let u;
   try { u = new URL(href, origin + route); } catch { return false; }
   if (u.origin !== origin && u.origin !== 'https://solarex.no') return null;
   let relative;
-  try { relative = decodeURIComponent(u.pathname).replace(/^\/+/, ''); } catch { return false; }
-  const target = path.resolve(dir, relative);
-  const rel = path.relative(dir, target);
-  if (rel.startsWith('..') || path.isAbsolute(rel)) return false;
-  return [target, path.join(target, 'index.html')].some(p => fs.existsSync(p) && fs.statSync(p).isFile());
+  try { relative = decodeURIComponent(u.pathname).replace(/^\/+|\/+$/g, ''); } catch { return false; }
+  if (/[\\\u0000-\u001f\u007f]/.test(relative) || relative.split('/').some(part => part === '.' || part === '..')) return false;
+  return files.has(relative) || files.has(relative ? relative + '/index.html' : 'index.html');
 }
 function linkErrors(dir = root) {
   const errors = new Set();
+  const files = publicFileIndex(dir);
   for (const route of expected) {
     if (!fs.existsSync(fileFor(route, dir))) { errors.add(route + ': missing'); continue; }
     const html = read(route, dir);
     for (const name of ['a','link','script','img','source','video','iframe']) {
       for (const a of tags(html, name)) {
-        for (const ref of [a.href, a.src, a.poster]) if (ref && localTarget(ref, route, dir) === false) errors.add(route + ': unresolved ' + ref);
+        for (const ref of [a.href, a.src, a.poster]) if (ref && localTarget(ref, route, dir, files) === false) errors.add(route + ': unresolved ' + ref);
       }
     }
   }
