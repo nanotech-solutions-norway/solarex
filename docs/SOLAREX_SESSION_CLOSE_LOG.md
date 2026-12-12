@@ -26,3 +26,8 @@ Visual asset integration and complete site QA are NOT ACCEPTED. Only a desktop p
 ## Follow-up
 
 Review the draft PR and its CI at the exact head. Make the named recovery archive available through an authorized project source, then verify source hashes, rights, component mapping, responsive rendering and functionality. Keep the work ID OPEN until the owner acceptance gates are independently satisfied.
+
+
+## 15:54, 11.12.2026 — Continuation checkpoint (OPEN / PARTIAL)
+
+PR #34 merged; eight learning registers present. Existing issue #1 remains canonical ledger. Named recovery archive and three original media identities verified; two smaller candidate assets prepared for source-only staging. Original hero transport failed and exact blob absent; no blind retry. Current browser context is unavailable. PR #33 remains separately draft; exact-head CodeQL failure requires diagnosis. No website route, public claim, production/DNS, live form, backend or schedule change. Complete binary readback, label/layout integration and full QA before any release decision. Evidence: existing issue #1 write-ahead comment 7624421545 and subsequent outcome record.

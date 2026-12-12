@@ -36,3 +36,12 @@ Make the named recovery ZIP available through the authorized project source path
 ### Confidentiality check
 
 No credentials, customer records, financial data or private Drive identifiers are recorded.
+
+
+## 15:54, 11.12.2026 — Recovery continuation
+
+**Status:** AUTO_APPROVED verified source facts; visual acceptance PENDING_REVIEW.
+**Category:** Evidence / Error / Correction / Validation.
+**Subsystem:** Home / original assets / GitHub transfer.
+
+The named recovery archive is available in the continuation session. CRC and manifest checks passed; the three recovered PNGs exactly match the stored media bytes in the original presentation, SHA-256 `999b959c95da05690e4a405d43e07857e9434e85f388361edcf1924bf6d095bf`. The two unlabelled diagram layers were accepted by GitHub at their precomputed Git blob identities. The 7,645,468-byte hero PNG upload failed with an HTTP/2 body-read transport error; exact expected blob lookup returned 404. No blind retry or generated replacement. The source reference hero is vertically centered as a composition but text is left-aligned; retain semantic headings, badges, copy and CTAs. Keep the two unlabelled layers as reference components until the original labels and responsive layout are qualified; do not expose empty diagram shapes in the site. No claim/SEO or publication changes. No credentials or private payloads stored. All eight final visual slots remain pending.
