@@ -22,3 +22,8 @@ Home reference PNGs in the supplied archive have SHA-256 aeb46563ea4fa9ca808ba21
 ## 15:54, 11.12.2026 — Recovery archive readback delta
 
 The exact recovery ZIP is now available. The previously recorded hero SHA-256 `054754ff2e6684f4902963138e7994e435c20d12b3ee797c9677a7be04153800` is confirmed against original presentation media. Original evidence and workflow layer SHA-256 values are `7c92019aa57b21b67c3cbc421ffbe8cd8950c8bed6383672b0af2c0b5fb95d62` and `daa4bdfccaa43886e8f3806a04500da111fff5c7715fd6fb96845fb7dde2a38d`. These unlabelled components are not complete section PNGs and must not replace accessible text, evidence or workflow labels. Source reference classification does not authorize production publication.
+
+
+## 23:12, 15.12.2026 — Owner-approved recreated Home hero
+
+The owner accepted the generated recreation of the original photovoltaic glass photograph. Uploaded PNG identity: Git blob `f098b6c38c074517e28887132c2b6071884c9259`, SHA-256 `8ba9781aee646825cde31b2625253252c0bb8833ad8a5634e86d0599c6583320`, 1672 × 941 pixels, 2,050,051 bytes. This is a generated illustrative visual, not original photographic evidence or empirical performance documentation. The original 3840 × 2160 source remains separately verified and is not replaced in the source archive. Existing PR #37 normalizes the filename to `assets/img/home/solar-ex-home-hero-pv-glass.png`, connects it to the Home hero, and preserves the existing route summary immediately below the hero. No new technical claims. Final responsive visual acceptance remains pending; no production publication approval implied.

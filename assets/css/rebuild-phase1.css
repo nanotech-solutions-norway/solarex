@@ -146,3 +146,21 @@ body.rebuild-home {
   .rx-footer-grid { grid-template-columns: 1fr; }
   .visual-placeholder::after { position: static; display: inline-flex; margin: 0.4rem 0 0.8rem; }
 }
+
+/* Home only: owner-approved recreated hero, retaining semantic HTML and route summary. */
+.rebuild-home .rx-hero { min-height: clamp(590px, 52vw, 760px); isolation: isolate; }
+.rebuild-home .rx-home-hero-image { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
+.rebuild-home .rx-hero::before { background: linear-gradient(90deg, rgba(3,12,24,.88), rgba(4,15,28,.73) 55%, rgba(4,15,28,.55)); pointer-events: none; }
+.rebuild-home .rx-hero-grid { grid-template-columns: minmax(0,1fr); align-items: center; padding: clamp(4.5rem,8vw,7rem) 0; }
+.rebuild-home .rx-hero-copy { max-width: 1050px; }
+.rebuild-home .rx-hero-copy h1 { max-width: 25ch; font-size: clamp(2.5rem,4.6vw,4.6rem); letter-spacing: -.035em; color: var(--rx-blue); }
+.rebuild-home .rx-home-route-summary { padding: 1.5rem 0; border-bottom: 1px solid var(--rx-line); background: var(--rx-bg-2); }
+.rebuild-home .rx-home-route-summary .rx-hero-panel { grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; max-width: none; }
+@media (max-width: 760px) {
+  .rebuild-home .rx-hero { min-height: auto; }
+  .rebuild-home .rx-hero-grid { padding: 4rem 0 3.5rem; }
+  .rebuild-home .rx-home-hero-image { object-position: 60% center; }
+  .rebuild-home .rx-hero::before { background: rgba(3,12,24,.76); }
+  .rebuild-home .rx-hero-copy h1 { font-size: clamp(2rem,8vw,3.1rem); max-width: none; overflow-wrap: break-word; }
+  .rebuild-home .rx-home-route-summary .rx-hero-panel { grid-template-columns: minmax(0,1fr); }
+}
