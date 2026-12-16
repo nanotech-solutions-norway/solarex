@@ -166,13 +166,13 @@ body.rebuild-home {
 }
 
 /* Home visual recovery: approved reference layout, readable native content. */
-.home-visual-refined #primary-nav a.rx-nav-cta {
+body.rebuild-home.home-visual-refined #primary-nav.primary-nav a.rx-nav-cta {
   background: #61c7ff !important;
   color: #021220 !important;
   border: 1px solid #61c7ff !important;
 }
-.home-visual-refined #primary-nav a.rx-nav-cta:hover,
-.home-visual-refined #primary-nav a.rx-nav-cta:focus-visible {
+body.rebuild-home.home-visual-refined #primary-nav.primary-nav a.rx-nav-cta:hover,
+body.rebuild-home.home-visual-refined #primary-nav.primary-nav a.rx-nav-cta:focus-visible {
   background: #b2e6ff !important;
   color: #021220 !important;
   outline: 2px solid #fff;
