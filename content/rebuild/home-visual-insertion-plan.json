@@ -1,9 +1,9 @@
 {
   "generated": "2026-06-15 Europe/Oslo",
   "route": "/",
-  "status": "VISUAL_INSERTION_PLANNED_WITH_MANUAL_ASSET_TAGS",
-  "binary_asset_connector_status": "PENDING_MANUAL_UPLOAD",
-  "note": "The current GitHub connector supports text-file edits. Binary PNG/PPTX/PDF visual insertion was therefore not performed. Existing placeholders are retained and mapped to manual insertion tags.",
+  "status": "PARTIAL_VISUAL_RECOVERY_REVIEW_REQUIRED",
+  "binary_asset_connector_status": "EXISTING_VERIFIED_ASSETS_REUSED",
+  "note": "Owner accepted merged Home hero on 16.12.2026. Six other sections use source-aligned accessible HTML/CSS, with original evidence component reused. Process remains pending review of the workflow labels. New work requires responsive rendered acceptance.",
   "source_authority": [
     "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/1_SolarEX-Surface-Engineering-for-PV-Glass.png",
     "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/2_Why-Surface-Engineering-Matters.png",
@@ -17,7 +17,8 @@
       "source_file": "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/1_SolarEX-Surface-Engineering-for-PV-Glass.png",
       "target_path": "assets/img/home/solar-ex-home-hero-pv-glass.png",
       "public_use": "Hero background with dark overlay and PV glass water-droplet visual.",
-      "status": "PENDING_BINARY_UPLOAD"
+      "status": "OWNER_ACCEPTED_MERGED",
+      "implementation_path": "assets/img/home/solar-ex-home-hero-pv-glass.png"
     },
     {
       "placeholder_id": "VIS-HOME-SURFACE-001",
@@ -25,7 +26,8 @@
       "source_file": "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/2_Why-Surface-Engineering-Matters.png",
       "target_path": "assets/img/home/home-surface-engineering-matters.png",
       "public_use": "Reference crop/layout for Why Surface Engineering Matters section.",
-      "status": "PENDING_BINARY_UPLOAD_OR_LAYOUT_RECREATION"
+      "status": "IMPLEMENTED_ON_REVIEW_BRANCH_PENDING_RENDERED_QA",
+      "implementation_path": "index.html + assets/css/rebuild-phase1.css"
     },
     {
       "placeholder_id": "VIS-HOME-PATHWAYS-001",
@@ -33,7 +35,8 @@
       "source_file": "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/2_Why-Surface-Engineering-Matters.png",
       "target_path": "assets/img/home/home-two-pathways-quartz-titan.png",
       "public_use": "Reference crop/layout for Quartz SiO2 and Titan TiO2 split.",
-      "status": "PENDING_BINARY_UPLOAD_OR_LAYOUT_RECREATION"
+      "status": "IMPLEMENTED_ON_REVIEW_BRANCH_PENDING_RENDERED_QA",
+      "implementation_path": "index.html + assets/css/rebuild-phase1.css"
     },
     {
       "placeholder_id": "VIS-HOME-PARAMETERS-001",
@@ -41,7 +44,8 @@
       "source_file": "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/2_Why-Surface-Engineering-Matters.png",
       "target_path": "assets/img/home/home-validated-technical-parameters.png",
       "public_use": "Reference crop/layout for validated technical parameter blocks.",
-      "status": "PENDING_BINARY_UPLOAD_OR_LAYOUT_RECREATION"
+      "status": "IMPLEMENTED_ON_REVIEW_BRANCH_PENDING_RENDERED_QA",
+      "implementation_path": "index.html + assets/css/rebuild-phase1.css"
     },
     {
       "placeholder_id": "VIS-HOME-FIT-MATRIX-001",
@@ -49,7 +53,8 @@
       "source_file": "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/2_Why-Surface-Engineering-Matters.png",
       "target_path": "assets/img/home/home-pathway-fit-matrix.png",
       "public_use": "Reference crop/layout for pathway fit matrix.",
-      "status": "PENDING_BINARY_UPLOAD_OR_LAYOUT_RECREATION"
+      "status": "IMPLEMENTED_ON_REVIEW_BRANCH_PENDING_RENDERED_QA",
+      "implementation_path": "index.html + assets/css/rebuild-phase1.css"
     },
     {
       "placeholder_id": "VIS-HOME-EVIDENCE-001",
@@ -57,7 +62,9 @@
       "source_file": "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/2_Why-Surface-Engineering-Matters.png",
       "target_path": "assets/img/home/home-evidence-commercial-value.png",
       "public_use": "Reference crop/layout for evidence classification and commercial value section.",
-      "status": "PENDING_BINARY_UPLOAD_OR_LAYOUT_RECREATION"
+      "status": "IMPLEMENTED_ON_REVIEW_BRANCH_PENDING_RENDERED_QA",
+      "implementation_path": "index.html + assets/css/rebuild-phase1.css",
+      "existing_component": "assets/img/home/reference-components/evidence-diagram-unlabelled.png"
     },
     {
       "placeholder_id": "VIS-HOME-PROCESS-001",
@@ -65,7 +72,8 @@
       "source_file": "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering.pptx",
       "target_path": "assets/img/home/home-site-assessment-workflow.png",
       "public_use": "Reference for compact site assessment to evidence review workflow.",
-      "status": "PENDING_BINARY_UPLOAD_OR_LAYOUT_RECREATION"
+      "status": "PENDING_REVIEW_WORKFLOW_SOURCE_CONFLICT",
+      "review_note": "Presentation includes Cure & Activation as fourth stage and Monitoring & Review at centre; current HTML fourth stage is Monitoring and review. Existing text and placeholder retained pending reconciliation."
     },
     {
       "placeholder_id": "VIS-HOME-FAQ-001",
@@ -73,7 +81,8 @@
       "source_file": "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering.pptx",
       "target_path": "assets/img/home/home-technical-questions.png",
       "public_use": "Reference for technical questions and answer blocks.",
-      "status": "PENDING_BINARY_UPLOAD_OR_LAYOUT_RECREATION"
+      "status": "IMPLEMENTED_ON_REVIEW_BRANCH_PENDING_RENDERED_QA",
+      "implementation_path": "index.html + assets/css/rebuild-phase1.css"
     }
   ]
 }
