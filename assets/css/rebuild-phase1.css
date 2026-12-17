@@ -98,7 +98,8 @@ body.rebuild-home {
 .rx-evidence-card span { display: inline-flex; margin-bottom: 0.8rem; color: var(--rx-gold); font-family: system-ui, sans-serif; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .rx-doc-list { display: grid; gap: 0.75rem; }
 .rx-doc-list a { padding: 1rem 1.1rem; border: 1px solid var(--rx-line); background: rgba(255,255,255,0.04); border-radius: 14px; text-decoration: none; color: #eef8ff; }
-.rx-process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.rx-process { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 1060px) { .rx-process { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .rx-faq-grid { display: grid; gap: 0.8rem; }
 .rx-faq-grid summary { cursor: pointer; font-weight: 700; color: #f7fbff; }
 .rx-faq-grid p { margin: 0.8rem 0 0; }
