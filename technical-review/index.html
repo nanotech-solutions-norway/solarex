@@ -49,7 +49,7 @@
           <p class="rx-eyebrow">SolarEX technical review</p>
           <h1 id="review-title">Route the project before specifying the coating.</h1>
           <p class="rx-lead">Use technical review to clarify site conditions, contamination profile, UV context, cleaning model and commercial objective before selecting SolarEX Quartz SiO₂, SolarEX Titan TiO₂, ROI modeling or a controlled pilot.</p>
-          <div class="rx-actions"><a class="rx-btn rx-btn-primary" href="#review-form">Start review form</a><a class="rx-btn rx-btn-secondary" href="/technology/">Compare Quartz and Titan</a><a class="rx-btn rx-btn-secondary" href="/documentation/">Review documentation</a></div>
+          <div class="rx-actions"><a class="rx-btn rx-btn-primary" href="#review-form">Prepare review inquiry</a><a class="rx-btn rx-btn-secondary" href="/technology/">Compare Quartz and Titan</a><a class="rx-btn rx-btn-secondary" href="/documentation/">Review documentation</a></div>
         </div>
         <aside class="review-hero-panel" aria-label="Technical review summary">
           <div><span>Purpose</span><strong>Mechanism-led route selection</strong><p>Confirm whether Quartz, Titan, split review, documentation or ROI modeling is most relevant.</p></div>
@@ -93,18 +93,8 @@
 
     <section class="rx-section rx-section-muted" id="review-form">
       <div class="rx-shell review-form-shell">
-        <div><p class="rx-eyebrow">Technical review form</p><h2>Submit the information needed for routing.</h2><p>This structure is prepared for backend submission, but live form posting remains deferred until SQL/backend activation and endpoint validation are approved.</p><p class="review-form-note">Current phase: structure and field mapping only. Do not enter confidential or customer-sensitive material in the test page until backend tracking is activated.</p></div>
-        <div class="review-form-panel visual-placeholder" data-placeholder-id="VIS-REVIEW-FORM-001">
-          <form action="#" method="post" aria-label="SolarEX technical review form preview">
-            <div class="review-field"><label for="name">Name / company</label><input id="name" name="name" type="text" placeholder="Company and contact person" disabled></div>
-            <div class="review-field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="name@company.com" disabled></div>
-            <div class="review-field"><label for="asset-type">PV asset type</label><select id="asset-type" name="asset_type" disabled><option>Utility-scale PV</option><option>Commercial rooftop</option><option>Industrial rooftop</option><option>Solar farm / pilot asset</option><option>Other / unknown</option></select></div>
-            <div class="review-field"><label for="route">Initial route interest</label><select id="route" name="route" disabled><option>Not sure — need technical review</option><option>Quartz SiO₂</option><option>Titan TiO₂</option><option>Compare Quartz and Titan</option><option>ROI / pilot planning</option></select></div>
-            <div class="review-field"><label for="context">Site and contamination context</label><textarea id="context" name="context" placeholder="Location, climate, soiling type, cleaning method, UV exposure and project objective" disabled></textarea></div>
-            <div class="review-checkbox"><input id="consent" name="consent" type="checkbox" disabled><label for="consent">I understand this test-page form is not yet connected to backend tracking.</label></div>
-            <button class="rx-btn rx-btn-primary" type="button" disabled>Backend activation pending</button>
-          </form>
-        </div>
+        <div><p class="rx-eyebrow">Technical review inquiry</p><h2>Send the information needed for routing.</h2><p>Email a brief non-confidential description of the site, environment and assessment objective. You do not need to select Quartz or Titan before requesting review.</p><p class="review-form-note">Agree an appropriate channel before sending sensitive site details or customer information.</p></div>
+        <article class="review-form-panel" data-visual-id="VIS-REVIEW-FORM-001"><h3>Technical review checklist</h3><ul><li>Company and contact information</li><li>PV asset type and broad operating environment</li><li>Contamination and cleaning context</li><li>Initial route interest or project objective</li></ul><p>Send only non-confidential information initially. Your email application opens a draft; nothing is submitted by this website.</p><a class="rx-btn rx-btn-primary" href="mailto:info@solarex.no?subject=SolarEX%20Technical%20Review">Email Technical Review</a></article>
       </div>
     </section>
 
@@ -123,10 +113,10 @@
 
     <section class="rx-section rx-section-dark" id="backend-status">
       <div class="rx-shell rx-two-col">
-        <div><p class="rx-eyebrow">Backend status</p><h2>Submission handling remains gated.</h2><p>The test page includes the field structure needed for Technical Review, but live submission must wait for SQL/backend activation, endpoint validation and confidentiality review.</p></div>
+        <div><p class="rx-eyebrow">Review handling</p><h2>Request a project-specific review by email.</h2><p>The initial inquiry establishes the technical context and the appropriate next step.</p></div>
         <div class="review-two visual-placeholder" data-placeholder-id="VIS-REVIEW-BACKEND-001">
-          <article class="review-route-card"><h3>Current state</h3><p>Static form preview. No customer records are submitted from this page in the current phase.</p></article>
-          <article class="review-route-card"><h3>Required before activation</h3><p>Validated endpoint, server-side validation, SQL table mapping, admin review path and safe email handling.</p></article>
+          <article class="review-route-card"><h3>Initial context</h3><p>Provide non-confidential site and operating requirements.</p></article>
+          <article class="review-route-card"><h3>Detailed assessment</h3><p>Agree the appropriate information and communication route before sharing sensitive material.</p></article>
         </div>
       </div>
     </section>
@@ -137,15 +127,15 @@
           <article class="review-faq-card"><h3>Can I submit a review without choosing Quartz or Titan?</h3><p>Yes. That is the preferred route when the technical fit is not yet clear.</p></article>
           <article class="review-faq-card"><h3>Will review replace a controlled pilot?</h3><p>No. Review can define whether a pilot is needed and what it should measure.</p></article>
           <article class="review-faq-card"><h3>Can ROI be assessed from review data?</h3><p>Yes, if the inputs are sufficient. ROI remains assumption-based until site-specific data is validated.</p></article>
-          <article class="review-faq-card"><h3>Is this form live?</h3><p>No. The structure is prepared, but backend submission is intentionally deferred until SQL and endpoint validation are approved.</p></article>
+          <article class="review-faq-card"><h3>How do I request technical review?</h3><p>Use the technical review email link. Nothing is submitted or stored by this website.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="review-final-route"><div class="rx-shell rx-final-grid"><div><p class="rx-eyebrow">Next controlled step</p><h2>Use technical review before pilot or commercial specification.</h2><p>Once backend submission is activated, this route will become the controlled intake point for SolarEX project review.</p></div><div class="rx-final-actions"><a class="rx-btn rx-btn-primary" href="/technology/">Compare Quartz and Titan</a><a class="rx-btn rx-btn-secondary" href="/documentation/">Review Documentation</a><a class="rx-btn rx-btn-secondary" href="/roi-calculator/">Open ROI Calculator</a></div></div></section>
+    <section class="review-final-route"><div class="rx-shell rx-final-grid"><div><p class="rx-eyebrow">Next controlled step</p><h2>Use technical review before pilot or commercial specification.</h2><p>Start with an email inquiry to establish the scope and information needed for SolarEX project review.</p></div><div class="rx-final-actions"><a class="rx-btn rx-btn-primary" href="/technology/">Compare Quartz and Titan</a><a class="rx-btn rx-btn-secondary" href="/documentation/">Review Documentation</a><a class="rx-btn rx-btn-secondary" href="/roi-calculator/">Open ROI Calculator</a></div></div></section>
   </main>
 
-  <footer class="rx-footer"><div class="rx-shell rx-footer-grid"><div><strong>SolarEX</strong><p>PV glass surface engineering by NanoTech Solutions Norway AS.</p><p class="rx-small">© 2026 SolarEX. All rights reserved.</p></div><div><span>Technology</span><a href="/technology/">Technology</a><a href="/quartz/">Quartz SiO₂</a><a href="/titan/">Titan TiO₂</a></div><div><span>Evidence</span><a href="/proof-results/">Proof</a><a href="/projects/">Projects</a><a href="/case-studies/">Case Studies</a><a href="/documentation/">Documentation</a><a href="/faq/">FAQ</a></div><div><span>Commercial</span><a href="/technical-review/">Technical Review</a><a href="/roi-calculator/">ROI Calculator</a><a href="/partners/">Partners</a><a href="/contact/">Contact</a></div><div><span>Operations</span><a href="/markets/">Markets</a><a href="/applications/">Applications</a><a class="rx-admin" href="https://forms.nanotech-solutions.com/solarex_admin/">Admin</a></div></div></footer>
+  <footer class="rx-footer"><div class="rx-shell rx-footer-grid"><div><strong>SolarEX</strong><p>PV glass surface engineering by NanoTech Solutions Norway AS.</p><p class="rx-small">© 2026 SolarEX. All rights reserved.</p></div><div><span>Technology</span><a href="/technology/">Technology</a><a href="/quartz/">Quartz SiO₂</a><a href="/titan/">Titan TiO₂</a></div><div><span>Evidence</span><a href="/proof-results/">Proof</a><a href="/projects/">Projects</a><a href="/case-studies/">Case Studies</a><a href="/documentation/">Documentation</a><a href="/faq/">FAQ</a></div><div><span>Commercial</span><a href="/technical-review/">Technical Review</a><a href="/roi-calculator/">ROI Calculator</a><a href="/partners/">Partners</a><a href="/contact/">Contact</a></div><div><span>Operations</span><a href="/markets/">Markets</a><a href="/applications/">Applications</a></div></div></footer>
   <script src="/assets/js/navigation.js" defer></script>
 </body>
 </html>
