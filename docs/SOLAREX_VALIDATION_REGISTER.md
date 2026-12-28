@@ -31,3 +31,15 @@ A source read, CI result or single desktop page load does not establish tablet/m
 | V-012 | Current browser connector | BLOCKED — originating browser context unavailable; prior desktop observation remains historical evidence only. |
 
 No final visual slot, rendered layout, functional flow or release accepted by these checks.
+
+## 28.12.2026 — PR #39 post-merge responsive and preview verification
+
+Baseline tested: `b94a25f2dcbb53d7ca9823890a6014852d7272ba` (PR #39). Three main push workflows passed (Security baseline 52343999816, CodeQL 52343999829, preview deployment 52343999817). No production or backend change.
+
+| Check | Result and evidence |
+|---|---|
+| Exact preview HTML | PASS — 22/22 staging route HTTP responses 200, byte-identical to main HTML after the current workflow's root-path rewrite. Home SHA-256 `91bbe9406c6ea70ad2a97928af61e95edaf320d534166d823ad92baf1172f8ea`. Live rebuild CSS SHA-256 `837d7abca0c89e029b366e4ca01efdeaeaa58a778ee4414e3889708c02195de0` equals source. |
+| Home responsive local | PASS (bounded Chromium 158) — 320, 375, 390, 760, 768, 1024, 1060, 1061, 1440px; no document or process-card horizontal overflow, correct five ordered stages, 1/3/5-column breakpoints, seven implemented native visual slots and hero loaded; mobile navigation open/close/Escape and FAQ expansion checked. Evidence image intentionally replaced by stacked HTML at narrow widths; image loaded at tablet/desktop. Full-page desktop/tablet/mobile screenshots inspected; no formal owner visual-parity sign-off. |
+| Other local routes | 42/44 render attempts across all 22 routes at 390 and 1440px passed HTTP, one H1, document width and no observed page/request errors. Two ROI handoff attempts could not render external target in isolated browser (ERR_EMPTY_RESPONSE); independently confirmed the canonical standalone target returned HTTP 200. Calculator inputs/results remain untested. |
+| Source validation entry point | Prior `npm run validate` failed because three referenced scripts were absent. Restore checks against current sitemap and actual HTML (not stale June package mappings): routes 22, unique titles/metas/canonical 22, local links/assets/fragments 1,172, ROI redirect and fallback present. Three negative controls reject missing route, duplicate title and missing local link. The validators do not assess live external links, form submissions or technical claims. |
+| Remaining acceptance | Cross-browser, reference parity and individual on-site user flows, exact current claims/grades/rights and publication consent remain outstanding. No real form submissions, calculator completion, DNS or backend activation. |

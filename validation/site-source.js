@@ -1,0 +1,13 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const origin = 'https://www.solarex.no';
+const roi = 'https://nanotech-solutions-norway.github.io/SolarEX-ROI-Calculator/';
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const sitemap = read('sitemap.xml');
+const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]));
+const routeFile = route => path.posix.join(route.pathname, 'index.html').slice(1);
+const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(m => [m[1].toLowerCase(), m[2] ?? m[3]]));
+const tags = (html, name) => [...html.matchAll(new RegExp('<'+name+'\\b[^>]*>', 'gi'))].map(m => attrs(m[0]));
+const fail = errors => { if (errors.length) { console.error(errors.join('\n')); process.exit(1); } };
+module.exports = {root,origin,roi,read,routes,routeFile,tags,fail};
