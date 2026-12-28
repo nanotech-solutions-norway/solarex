@@ -3,7 +3,7 @@
   "route": "/",
   "status": "PARTIAL_VISUAL_RECOVERY_REVIEW_REQUIRED",
   "binary_asset_connector_status": "EXISTING_VERIFIED_ASSETS_REUSED",
-  "note": "Owner accepted merged Home hero on 16.12.2026. Six other sections use source-aligned accessible HTML/CSS, with original evidence component reused. Process remains pending review of the workflow labels. New work requires responsive rendered acceptance.",
+  "note": "Owner accepted merged Home hero on 16.12.2026. Six other sections use source-aligned accessible HTML/CSS, with original evidence component reused. Process uses separate readiness and monitoring stages. New work requires responsive rendered acceptance.",
   "source_authority": [
     "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/1_SolarEX-Surface-Engineering-for-PV-Glass.png",
     "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering/2_Why-Surface-Engineering-Matters.png",
@@ -72,8 +72,8 @@
       "source_file": "SolarEX-pres/SolarEX-PV-Glass-Coatings-or-SiO-and-TiO-Surface-Engineering.pptx",
       "target_path": "assets/img/home/home-site-assessment-workflow.png",
       "public_use": "Reference for compact site assessment to evidence review workflow.",
-      "status": "PENDING_REVIEW_WORKFLOW_SOURCE_CONFLICT",
-      "review_note": "Presentation includes Cure & Activation as fourth stage and Monitoring & Review at centre; current HTML fourth stage is Monitoring and review. Existing text and placeholder retained pending reconciliation."
+      "status": "IMPLEMENTED_ON_REVIEW_BRANCH_PENDING_RENDERED_QA",
+      "review_note": "Source cues reconciled as fourth-stage product-specific readiness and fifth-stage monitoring. Native accessible HTML/CSS; original unlabelled layer retained as a reference, not a required image."
     },
     {
       "placeholder_id": "VIS-HOME-FAQ-001",
