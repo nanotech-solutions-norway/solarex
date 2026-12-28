@@ -11,21 +11,25 @@ GitHub Pages test URL:
 
 https://nanotech-solutions-norway.github.io/solarex/
 
-The deployment workflow unpacks `SolarEX_v5_website_build_package_20260612_2200.zip` into the GitHub Pages artifact and rewrites root-relative paths for the `/solarex/` test route.
+The current deployment workflow builds the preview from the main working tree, excluding repository/validation/internal files, and rewrites root-relative HTML paths for the `/solarex/` test route. The historical ZIP is not the deployment source.
 
 ## Runtime
 
 - Static GitHub Pages-compatible website
-- Public forms route to Domeneshop endpoint references only
+- Contact, technical-review and partner forms remain disabled in the preview; use the approved email route until backend qualification.
 - No credentials or private backend configuration included
 - ROI calculator is a frontend screening tool
-- Animation integrated as iframe plus fallback and requires live validation
+- Visual and source-claim acceptance remain separate from static route QA.
 
 ## Validation
 
 ```bash
 npm run validate
+node --test validation/build-release-candidate.test.cjs
+node validation/build-release-candidate.cjs > candidate-manifest.json
 ```
+
+The final command creates a new temporary **QA-only** root-domain candidate using an explicit file allowlist. It never publishes, uses the root-relative source unchanged, records exact file SHA-256 values and lists observed placeholder, form and admin-link review gates. Review the output directory and manifest; do not upload it until all release criteria and the owner’s explicit publication approval are satisfied.
 
 ## Publication rule
 
