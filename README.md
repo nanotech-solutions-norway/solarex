@@ -26,7 +26,7 @@ The current deployment workflow builds the preview from the main working tree, e
 ```bash
 npm run validate
 node --test validation/build-release-candidate.test.cjs
-node validation/build-release-candidate.cjs > candidate-manifest.json
+node validation/build-release-candidate.cjs > /tmp/solarex-candidate-manifest.json
 ```
 
 The final command creates a new temporary **QA-only** root-domain candidate using an explicit file allowlist. It never publishes, uses the root-relative source unchanged, records exact file SHA-256 values and lists observed placeholder, form and admin-link review gates. Review the output directory and manifest; do not upload it until all release criteria and the owner’s explicit publication approval are satisfied.
