@@ -35,6 +35,9 @@ jobs:
             --exclude '.git' \
             --exclude '.github' \
             --exclude 'docs' \
+            --exclude 'content' \
+            --exclude 'README.md' \
+            --exclude 'SECURITY.md' \
             --exclude 'reports' \
             --exclude 'project-memory' \
             --exclude 'backend-domeneshop' \
@@ -54,6 +57,9 @@ jobs:
           test -f _site/index.html
           test -d _site/assets
           test ! -d _site/backend-domeneshop
+          test ! -d _site/content
+          test ! -f _site/README.md
+          test ! -f _site/SECURITY.md
           ! grep -RniE "(api[_-]?key[[:space:]]*=|db_password[[:space:]]*=|password[[:space:]]*=|secret[[:space:]]*=|token[[:space:]]*=|BEGIN .*PRIVATE KEY|config.local.php)" _site || exit 1
 
           echo "SolarEX main preview artifact prepared."
