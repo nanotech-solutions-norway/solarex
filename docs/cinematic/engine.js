@@ -116,9 +116,10 @@ export function createScene(canvas,key,callbacks={}){
   const rivulets=[];if(kind==='roof'){for(let j=0;j<5;j++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(44*3),3));const ix=[];for(let k=0;k<21;k++){let a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}geo.setIndex(ix);const material=mat(0xc1e9f4,.0,.08,{transparent:true,opacity:.54,depthWrite:false,side:THREE.DoubleSide,clearcoat:1});const mesh=new THREE.Mesh(geo,material);mesh.renderOrder=8;mesh.visible=false;parent.add(mesh);rivulets.push(mesh)}}
   const quartzFlow=[],uvSpots=[];let dropletSet=[],fallingDrops=null,settledDrops=null,grainContacts=[];
   if(product==='quartz'){
-   dropletSet=makeSmallRain(11231+[...key].reduce((a,c)=>a+c.charCodeAt(0)*31,0),86);
+   dropletSet=makeSmallRain(11231+[...key].reduce((a,c)=>a+c.charCodeAt(0)*31,0),1000,.10);
    const liquid=mat(0xd1eaf4,0,.035,{transmission:.89,thickness:.055,ior:1.333,transparent:true,opacity:.9,depthWrite:false,clearcoat:1,clearcoatRoughness:.025});
-   const sphere=new THREE.SphereGeometry(1,20,14),cap=new THREE.LatheGeometry(profile,26);
+   // 1,000 micro-droplets: reduced tessellation for the subpixel-sized geometry, with only two instanced draws.
+   const sphere=new THREE.SphereGeometry(1,10,6),microProfile=profile.filter((_,i)=>i%4===0||i===profile.length-1),cap=new THREE.LatheGeometry(microProfile,12);
    fallingDrops=new THREE.InstancedMesh(sphere,liquid,dropletSet.length);settledDrops=new THREE.InstancedMesh(cap,liquid,dropletSet.length);
    for(const m of [fallingDrops,settledDrops]){m.frustumCulled=false;m.renderOrder=6;m.count=0;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);parent.add(m)}
    grainContacts=dust.map((d,i)=>smallRainContact(d,i,dropletSet));
