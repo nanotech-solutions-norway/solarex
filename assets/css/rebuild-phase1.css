@@ -275,3 +275,43 @@ body.rebuild-home #primary-nav.primary-nav a.rx-nav-cta:focus-visible {
 
 /* Prevent long technical terms from overflowing narrow native cards. */
 [data-native-review-id] { overflow-wrap: anywhere; }
+
+/* Shared reading rhythm: stack card labels, headlines and supporting copy.
+   Match the semantic sibling structure, not route-specific class names.
+   Keep side-by-side matrix cells and the compact numbered process rail intact. */
+body.rebuild-home main div:has(> span:first-child + strong + p) {
+  display: grid;
+  row-gap: .6rem;
+  align-content: start;
+  min-width: 0;
+}
+body.rebuild-home main div:has(> span:first-child + strong + p) > :is(span, strong, p) {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.rebuild-home main div:has(> span:first-child + strong + p) > strong {
+  line-height: 1.3;
+}
+body.rebuild-home main article:not(.rx-process article) > span:first-child:has(+ h3) {
+  display: inline-block;
+  margin-block-end: .55rem;
+}
+body.rebuild-home main article:not(.rx-process article) > span:first-child + h3 {
+  margin-block-start: .25rem;
+}
+@media (min-width: 761px) {
+  body.rebuild-home main .rx-process article > span:first-child:has(+ h3) {
+    display: inline-block;
+    margin-block-end: .55rem;
+  }
+  body.rebuild-home main .rx-process article > span:first-child + h3 {
+    margin-block-start: .25rem;
+  }
+}
+@media (max-width: 760px) {
+  body.rebuild-home main .rx-process article {
+    row-gap: .6rem;
+  }
+}
