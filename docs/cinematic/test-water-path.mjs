@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 const source=readFileSync(new URL('./water-path.js',import.meta.url),'utf8');
 const {quartzWater,quartzGrain,titanState}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 let n=0;
+for(let lane=0;lane<3;lane++){let past=Infinity;for(let k=0;k<150;k++){const q=k/1000,w=quartzWater(q,lane);assert(w.altitude>=0);assert(w.altitude<=past+1e-9);if(!w.grounded)assert(!quartzGrain(q,{x:-3.7,z:w.z,size:.02},1).carried);else assert.equal(w.altitude,0);past=w.altitude;n++;}}
 for (let i=0;i<54;i++){
  const d={x:-3.8+(i%9)*.9,z:-2.1+(i%7)*.68,size:.03};
  let caught=false,last=-100;
