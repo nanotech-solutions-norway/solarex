@@ -21,3 +21,6 @@ Replaces the earlier rain-fed strip illustration at owner's request. Many indepe
 
 ## Dense micro-rain revision
 At owner direction, the illustrated droplet population is exactly 1,000 and each sampled radius/diameter is scaled by 0.10 relative to the prior radius distribution. These are animation design parameters, not a measured raindrop size distribution, test volume or cleaning efficacy. Existing direct contact, pinned grains, downhill travel and staggered timing retained. See the earlier NASA and experimental hydrophobic dust-cleaning references for the qualitative mechanism.
+
+## Denser rain refinement
+Owner-directed visual revision: 2,000 droplets per Quartz scene, diameter and radius 50% larger than #58. Staggered entrance and exit, direct-contact soil transport, pinned residue, and Titan UV and calm-film sequence remain unchanged. Illustrative geometry, not a quantified product claim or physical droplet-size measurement.

@@ -29,3 +29,6 @@ Bundle SHA-256: 932b6287ab7b3e822b00a497b3b085f69c72a183c8336cb9e59d6e8fa56021b0
 
 ## 1,000 micro-droplet revision
 Bundle SHA-256: a5dcc49ba376b058712f0c2c061780919a7242b5394fe559f59be3a2f7125d29. Each Quartz scene now uses exactly 1,000 staggered droplets and a 0.10 radius multiplier (diameter also one-tenth) relative to #57. Two instanced draws, lower tessellation at micro scale. Original static fallbacks present representative snapshots. Titan and contextual motion unchanged.
+
+## 2,000-droplet refinement
+Bundle SHA-256: 4e8e436a404e2825e734f364bb1e767cc0ddc30158eba33fc2c98dd4781c8d1b. Each Quartz scene now uses exactly 2,000 staggered droplets at radius multiplier 0.15 (1.5× diameter and radius relative to #58). The same two instanced draws, contact paths, pinned residue, and independent Titan scenes are retained. Static boards represent the denser population.
