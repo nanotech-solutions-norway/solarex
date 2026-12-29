@@ -1,0 +1,10 @@
+# Distinct coating identities and UV exposure
+29 December 2026 — source candidate, not a production-grade performance claim.
+- Home, Technology and FAQ comparison sections contain **two individually controlled, separately looping** product figures, each with an independent 3D scene and readable SVG fallback. Product-specific pages also retain their separate scenes.
+- Every contextual animation carries an explicit label stating it represents environmental/evaluation context, not a named product effect. Every product animation and its fallback is labeled SolarEX Quartz (SiO₂) or SolarEX Titan (TiO₂), independently of 3D availability.
+- Quartz is a passive, UV-independent mechanism concept; it does not show photochemical activation. Titan starts with visibly represented UV exposure, continues through UV-supported reaction of susceptible organic material, and then shows spreading water/rinse. Violet moving pulses schematically indicate otherwise invisible UV, not its real color, energy, exposure time or wavelength. UV status remains labeled during both activation/reaction phases and changes to water rinse after UV. No numeric performance, dosage, thickness, yield or complete removal claim.
+- Evidence: independent silica dust/water experiments and TiO₂ UV, organic degradation and hydrophilic wetting experiments in the existing evidence mapping; exact finished product identity and measurements still require release qualification. No user or supplier record is disclosed.
+- All existing contact gates, ROI calculator, 2D fallback, source/claims controls and DNS remain unchanged.
+- Bundle build: Three.js 0.188.0 (previous verified integrity), esbuild 0.28.2; SHA-256 d618f2962c40814ca97304cb260fc4064be761e18b90faaab43ef9c6878495ee. Sources in this directory.
+
+Use test-coating-labels.py for this revision; the prior test-integration.py is retained as the #52 one-figure-per-route baseline test. The new test checks figure identity, separate comparison controls, UV phase labels, reduced-motion and disabled WebGL product fallbacks.
