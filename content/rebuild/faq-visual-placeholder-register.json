@@ -11,13 +11,88 @@
     "SolarEX Titan Edition - Application Instructions"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-FAQ-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-FAQ-HERO-001","target_path":"assets/img/faq/faq-hero-quartz-titan.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":"assets/img/faq/faq-hero-questions.webp","preview_background":null,"preview_asset_class":"REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS","publication_status":"PRODUCTION_HOLD","preview_asset_sha256":"aaa7a27f9efe35a70036cabf1277f1d5bab4d6848a308cda58ddfd69179f2c56"},
-    {"placeholder_id":"VIS-FAQ-PRINCIPLE-001","section":"FAQ principle","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-PRINCIPLE-001","target_path":"assets/img/faq/faq-principle.webp"},
-    {"placeholder_id":"VIS-FAQ-QUICK-ANSWERS-001","section":"Quick answers","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-QUICK-ANSWERS-001","target_path":"assets/img/faq/faq-quick-answers.webp"},
-    {"placeholder_id":"VIS-FAQ-QUARTZ-001","section":"Quartz FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-QUARTZ-001","target_path":"assets/img/faq/faq-quartz.webp"},
-    {"placeholder_id":"VIS-FAQ-TITAN-001","section":"Titan FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-TITAN-001","target_path":"assets/img/faq/faq-titan.webp"},
-    {"placeholder_id":"VIS-FAQ-EVIDENCE-001","section":"Evidence FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-EVIDENCE-001","target_path":"assets/img/faq/faq-evidence.webp"},
-    {"placeholder_id":"VIS-FAQ-APPLICATION-001","section":"Application FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-APPLICATION-001","target_path":"assets/img/faq/faq-application.webp"},
-    {"placeholder_id":"VIS-FAQ-COMMERCIAL-001","section":"Commercial FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-COMMERCIAL-001","target_path":"assets/img/faq/faq-commercial.webp"}
+    {
+      "placeholder_id": "VIS-FAQ-HERO-001",
+      "section": "Hero",
+      "status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-FAQ-HERO-001",
+      "target_path": "assets/img/faq/faq-hero-quartz-titan.webp",
+      "prior_visual_status": "PENDING_VISUAL_INSERTION",
+      "preview_asset_path": "assets/img/faq/faq-hero-questions.webp",
+      "preview_background": null,
+      "preview_asset_class": "REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "aaa7a27f9efe35a70036cabf1277f1d5bab4d6848a308cda58ddfd69179f2c56"
+    },
+    {
+      "placeholder_id": "VIS-FAQ-PRINCIPLE-001",
+      "section": "FAQ principle",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-FAQ-PRINCIPLE-001",
+      "target_path": "assets/img/faq/faq-principle.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-FAQ-QUICK-ANSWERS-001",
+      "section": "Quick answers",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-FAQ-QUICK-ANSWERS-001",
+      "target_path": "assets/img/faq/faq-quick-answers.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-FAQ-QUARTZ-001",
+      "section": "Quartz FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-FAQ-QUARTZ-001",
+      "target_path": "assets/img/faq/faq-quartz.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-FAQ-TITAN-001",
+      "section": "Titan FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-FAQ-TITAN-001",
+      "target_path": "assets/img/faq/faq-titan.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-FAQ-EVIDENCE-001",
+      "section": "Evidence FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-FAQ-EVIDENCE-001",
+      "target_path": "assets/img/faq/faq-evidence.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-FAQ-APPLICATION-001",
+      "section": "Application FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-FAQ-APPLICATION-001",
+      "target_path": "assets/img/faq/faq-application.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-FAQ-COMMERCIAL-001",
+      "section": "Commercial FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-FAQ-COMMERCIAL-001",
+      "target_path": "assets/img/faq/faq-commercial.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    }
   ]
 }

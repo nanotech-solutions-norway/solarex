@@ -9,15 +9,108 @@
     "SolarEX-pres/SolarEX-Quartz-SiO-Coating-or-Passive-PV-Glass-Protection.pdf"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-QUARTZ-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-QUARTZ-HERO-001","target_path":"assets/img/quartz/quartz-hero-passive-sio2.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":"assets/img/quartz/quartz-hero-passive-sio2.webp","preview_background":null,"preview_asset_class":"REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS","publication_status":"PRODUCTION_HOLD","preview_asset_sha256":"dfb80936eb07c8765dfda56efd15ad98c5944904c50cbb307b2152e1fb47c868"},
-    {"placeholder_id":"VIS-QUARTZ-PATHWAY-001","section":"Passive pathway","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-QUARTZ-PATHWAY-001","target_path":"assets/img/quartz/quartz-passive-pathway.webp"},
-    {"placeholder_id":"VIS-QUARTZ-MECHANISM-001","section":"How Quartz works","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-QUARTZ-MECHANISM-001","target_path":"assets/img/quartz/quartz-mechanism.webp"},
-    {"placeholder_id":"VIS-QUARTZ-TECHNICAL-PROFILE-001","section":"Technical profile","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-QUARTZ-TECHNICAL-PROFILE-001","target_path":"assets/img/quartz/quartz-technical-profile.webp"},
-    {"placeholder_id":"VIS-QUARTZ-FIT-001","section":"Where Quartz performs best","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-QUARTZ-FIT-001","target_path":"assets/img/quartz/quartz-fit.webp"},
-    {"placeholder_id":"VIS-QUARTZ-EVIDENCE-001","section":"Contextualized evidence","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-QUARTZ-EVIDENCE-001","target_path":"assets/img/quartz/quartz-evidence.webp"},
-    {"placeholder_id":"VIS-QUARTZ-ROI-001","section":"Europe ROI model","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-QUARTZ-ROI-001","target_path":"assets/img/quartz/quartz-roi-model.webp"},
-    {"placeholder_id":"VIS-QUARTZ-APPLICATION-001","section":"Application and preparation","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-QUARTZ-APPLICATION-001","target_path":"assets/img/quartz/quartz-application.webp"},
-    {"placeholder_id":"VIS-QUARTZ-SELECTION-001","section":"Pathway selection","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-QUARTZ-SELECTION-001","target_path":"assets/img/quartz/quartz-selection.webp"},
-    {"placeholder_id":"VIS-QUARTZ-FAQ-001","section":"FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-QUARTZ-FAQ-001","target_path":"assets/img/quartz/quartz-faq.webp"}
+    {
+      "placeholder_id": "VIS-QUARTZ-HERO-001",
+      "section": "Hero",
+      "status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-HERO-001",
+      "target_path": "assets/img/quartz/quartz-hero-passive-sio2.webp",
+      "prior_visual_status": "PENDING_VISUAL_INSERTION",
+      "preview_asset_path": "assets/img/quartz/quartz-hero-passive-sio2.webp",
+      "preview_background": null,
+      "preview_asset_class": "REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "dfb80936eb07c8765dfda56efd15ad98c5944904c50cbb307b2152e1fb47c868"
+    },
+    {
+      "placeholder_id": "VIS-QUARTZ-PATHWAY-001",
+      "section": "Passive pathway",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-PATHWAY-001",
+      "target_path": "assets/img/quartz/quartz-passive-pathway.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-QUARTZ-MECHANISM-001",
+      "section": "How Quartz works",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-MECHANISM-001",
+      "target_path": "assets/img/quartz/quartz-mechanism.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-QUARTZ-TECHNICAL-PROFILE-001",
+      "section": "Technical profile",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-TECHNICAL-PROFILE-001",
+      "target_path": "assets/img/quartz/quartz-technical-profile.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-QUARTZ-FIT-001",
+      "section": "Where Quartz performs best",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-FIT-001",
+      "target_path": "assets/img/quartz/quartz-fit.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-QUARTZ-EVIDENCE-001",
+      "section": "Contextualized evidence",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-EVIDENCE-001",
+      "target_path": "assets/img/quartz/quartz-evidence.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-QUARTZ-ROI-001",
+      "section": "Europe ROI model",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-ROI-001",
+      "target_path": "assets/img/quartz/quartz-roi-model.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-QUARTZ-APPLICATION-001",
+      "section": "Application and preparation",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-APPLICATION-001",
+      "target_path": "assets/img/quartz/quartz-application.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-QUARTZ-SELECTION-001",
+      "section": "Pathway selection",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-SELECTION-001",
+      "target_path": "assets/img/quartz/quartz-selection.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-QUARTZ-FAQ-001",
+      "section": "FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-QUARTZ-FAQ-001",
+      "target_path": "assets/img/quartz/quartz-faq.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    }
   ]
 }

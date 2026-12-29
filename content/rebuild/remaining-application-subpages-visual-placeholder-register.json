@@ -30,7 +30,11 @@
       "required_visual": "Three-part salt/humidity/mixed-contamination route graphic",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/coastal-salt-principle.webp",
-      "alt_text": "SolarEX coastal salt route principle for PV glass"
+      "alt_text": "SolarEX coastal salt route principle for PV glass",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-COASTAL-FACTORS-001",
@@ -39,7 +43,11 @@
       "required_visual": "Coastal review factor card visual",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/coastal-salt-factors.webp",
-      "alt_text": "SolarEX coastal salt review factors for PV glass"
+      "alt_text": "SolarEX coastal salt review factors for PV glass",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-COASTAL-PATHWAY-001",
@@ -48,7 +56,11 @@
       "required_visual": "Quartz SiO₂ and Titan TiO₂ coastal pathway decision visual",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/coastal-salt-pathway.webp",
-      "alt_text": "SolarEX coastal salt pathway selection for Quartz SiO₂ and Titan TiO₂"
+      "alt_text": "SolarEX coastal salt pathway selection for Quartz SiO₂ and Titan TiO₂",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-COASTAL-PILOT-001",
@@ -57,7 +69,11 @@
       "required_visual": "Coastal treated/control pilot setup visual",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/coastal-salt-pilot.webp",
-      "alt_text": "SolarEX coastal salt pilot framing for treated and control PV glass areas"
+      "alt_text": "SolarEX coastal salt pilot framing for treated and control PV glass areas",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-ROOFTOP-HERO-001",
@@ -81,7 +97,11 @@
       "required_visual": "Three-part access, contamination and ROI route graphic",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/commercial-rooftop-principle.webp",
-      "alt_text": "SolarEX commercial rooftop route principle for PV glass"
+      "alt_text": "SolarEX commercial rooftop route principle for PV glass",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-ROOFTOP-FACTORS-001",
@@ -90,7 +110,11 @@
       "required_visual": "Commercial rooftop review factor card visual",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/commercial-rooftop-factors.webp",
-      "alt_text": "SolarEX commercial rooftop review factors for PV glass"
+      "alt_text": "SolarEX commercial rooftop review factors for PV glass",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-ROOFTOP-PATHWAY-001",
@@ -99,7 +123,11 @@
       "required_visual": "Quartz SiO₂ and Titan TiO₂ rooftop pathway decision visual",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/commercial-rooftop-pathway.webp",
-      "alt_text": "SolarEX commercial rooftop pathway selection for Quartz SiO₂ and Titan TiO₂"
+      "alt_text": "SolarEX commercial rooftop pathway selection for Quartz SiO₂ and Titan TiO₂",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-ROOFTOP-PILOT-001",
@@ -108,7 +136,11 @@
       "required_visual": "Commercial rooftop treated/control and ROI pilot setup visual",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/commercial-rooftop-pilot.webp",
-      "alt_text": "SolarEX commercial rooftop pilot framing for treated and control PV glass areas"
+      "alt_text": "SolarEX commercial rooftop pilot framing for treated and control PV glass areas",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-UTILITY-HERO-001",
@@ -132,7 +164,11 @@
       "required_visual": "Three-part scale, evidence and route-control graphic",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/utility-scale-principle.webp",
-      "alt_text": "SolarEX utility-scale route principle for PV glass"
+      "alt_text": "SolarEX utility-scale route principle for PV glass",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-UTILITY-FACTORS-001",
@@ -141,7 +177,11 @@
       "required_visual": "Utility-scale review factor card visual",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/utility-scale-factors.webp",
-      "alt_text": "SolarEX utility-scale review factors for PV glass"
+      "alt_text": "SolarEX utility-scale review factors for PV glass",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-UTILITY-PATHWAY-001",
@@ -150,7 +190,11 @@
       "required_visual": "Quartz SiO₂ and Titan TiO₂ utility-scale pathway decision visual",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/utility-scale-pathway.webp",
-      "alt_text": "SolarEX utility-scale pathway selection for Quartz SiO₂ and Titan TiO₂"
+      "alt_text": "SolarEX utility-scale pathway selection for Quartz SiO₂ and Titan TiO₂",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-UTILITY-PILOT-001",
@@ -159,7 +203,11 @@
       "required_visual": "Utility-scale treated/control pilot and scale-up decision visual",
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/utility-scale-pilot.webp",
-      "alt_text": "SolarEX utility-scale pilot framing for treated and control PV glass areas"
+      "alt_text": "SolarEX utility-scale pilot framing for treated and control PV glass areas",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     }
   ],
   "safety_notes": [

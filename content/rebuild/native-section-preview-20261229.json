@@ -1,0 +1,476 @@
+{
+  "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+  "source_base": "20546a2f6f456679a243a47899248ee3fb48fb65",
+  "scope": "Existing populated native sections; no added technical claims; preview only; production HOLD",
+  "sections": [
+    {
+      "id": "VIS-TITAN-PATHWAY-001",
+      "path": "titan/index.html"
+    },
+    {
+      "id": "VIS-TITAN-MECHANISM-001",
+      "path": "titan/index.html"
+    },
+    {
+      "id": "VIS-TITAN-TECHNICAL-PROFILE-001",
+      "path": "titan/index.html"
+    },
+    {
+      "id": "VIS-TITAN-FIT-001",
+      "path": "titan/index.html"
+    },
+    {
+      "id": "VIS-TITAN-EVIDENCE-001",
+      "path": "titan/index.html"
+    },
+    {
+      "id": "VIS-TITAN-SEQUENCE-001",
+      "path": "titan/index.html"
+    },
+    {
+      "id": "VIS-TITAN-APPLICATION-001",
+      "path": "titan/index.html"
+    },
+    {
+      "id": "VIS-TITAN-SELECTION-001",
+      "path": "titan/index.html"
+    },
+    {
+      "id": "VIS-TITAN-FAQ-001",
+      "path": "titan/index.html"
+    },
+    {
+      "id": "VIS-TECH-PRINCIPLE-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-PATHWAYS-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-COMPARISON-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-SURFACE-SCIENCE-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-DEEP-DIVE-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-UV-DECISION-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-APPLICATION-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-EVIDENCE-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-VALIDATION-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-DECISION-TABLE-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-TECH-FAQ-001",
+      "path": "technology/index.html"
+    },
+    {
+      "id": "VIS-REVIEW-PRINCIPLE-001",
+      "path": "technical-review/index.html"
+    },
+    {
+      "id": "VIS-REVIEW-ROUTES-001",
+      "path": "technical-review/index.html"
+    },
+    {
+      "id": "VIS-REVIEW-WORKFLOW-001",
+      "path": "technical-review/index.html"
+    },
+    {
+      "id": "VIS-REVIEW-INPUTS-001",
+      "path": "technical-review/index.html"
+    },
+    {
+      "id": "VIS-REVIEW-BACKEND-001",
+      "path": "technical-review/index.html"
+    },
+    {
+      "id": "VIS-REVIEW-FAQ-001",
+      "path": "technical-review/index.html"
+    },
+    {
+      "id": "VIS-QUARTZ-PATHWAY-001",
+      "path": "quartz/index.html"
+    },
+    {
+      "id": "VIS-QUARTZ-MECHANISM-001",
+      "path": "quartz/index.html"
+    },
+    {
+      "id": "VIS-QUARTZ-TECHNICAL-PROFILE-001",
+      "path": "quartz/index.html"
+    },
+    {
+      "id": "VIS-QUARTZ-FIT-001",
+      "path": "quartz/index.html"
+    },
+    {
+      "id": "VIS-QUARTZ-EVIDENCE-001",
+      "path": "quartz/index.html"
+    },
+    {
+      "id": "VIS-QUARTZ-ROI-001",
+      "path": "quartz/index.html"
+    },
+    {
+      "id": "VIS-QUARTZ-APPLICATION-001",
+      "path": "quartz/index.html"
+    },
+    {
+      "id": "VIS-QUARTZ-SELECTION-001",
+      "path": "quartz/index.html"
+    },
+    {
+      "id": "VIS-QUARTZ-FAQ-001",
+      "path": "quartz/index.html"
+    },
+    {
+      "id": "VIS-PROOF-PRINCIPLE-001",
+      "path": "proof-results/index.html"
+    },
+    {
+      "id": "VIS-PROOF-EVIDENCE-MAP-001",
+      "path": "proof-results/index.html"
+    },
+    {
+      "id": "VIS-PROOF-RESULTS-TABLE-001",
+      "path": "proof-results/index.html"
+    },
+    {
+      "id": "VIS-PROOF-QUARTZ-001",
+      "path": "proof-results/index.html"
+    },
+    {
+      "id": "VIS-PROOF-TITAN-001",
+      "path": "proof-results/index.html"
+    },
+    {
+      "id": "VIS-PROOF-VALIDATION-METHOD-001",
+      "path": "proof-results/index.html"
+    },
+    {
+      "id": "VIS-PROOF-CLAIM-BOUNDARY-001",
+      "path": "proof-results/index.html"
+    },
+    {
+      "id": "VIS-PROOF-FAQ-001",
+      "path": "proof-results/index.html"
+    },
+    {
+      "id": "VIS-PROJECTS-PRINCIPLE-001",
+      "path": "projects/index.html"
+    },
+    {
+      "id": "VIS-PROJECTS-ROUTES-001",
+      "path": "projects/index.html"
+    },
+    {
+      "id": "VIS-PROJECTS-WORKFLOW-001",
+      "path": "projects/index.html"
+    },
+    {
+      "id": "VIS-PROJECTS-PATHWAY-TABLE-001",
+      "path": "projects/index.html"
+    },
+    {
+      "id": "VIS-PROJECTS-PILOT-DESIGN-001",
+      "path": "projects/index.html"
+    },
+    {
+      "id": "VIS-PROJECTS-EVIDENCE-001",
+      "path": "projects/index.html"
+    },
+    {
+      "id": "VIS-PROJECTS-DELIVERABLES-001",
+      "path": "projects/index.html"
+    },
+    {
+      "id": "VIS-PROJECTS-FAQ-001",
+      "path": "projects/index.html"
+    },
+    {
+      "id": "VIS-PARTNERS-PRINCIPLE-001",
+      "path": "partners/index.html"
+    },
+    {
+      "id": "VIS-PARTNERS-FIT-001",
+      "path": "partners/index.html"
+    },
+    {
+      "id": "VIS-PARTNERS-MODEL-001",
+      "path": "partners/index.html"
+    },
+    {
+      "id": "VIS-PARTNERS-PRODUCT-ROUTES-001",
+      "path": "partners/index.html"
+    },
+    {
+      "id": "VIS-PARTNERS-REGIONAL-001",
+      "path": "partners/index.html"
+    },
+    {
+      "id": "VIS-PARTNERS-PROCESS-001",
+      "path": "partners/index.html"
+    },
+    {
+      "id": "VIS-PARTNERS-KIT-001",
+      "path": "partners/index.html"
+    },
+    {
+      "id": "VIS-PARTNERS-FAQ-001",
+      "path": "partners/index.html"
+    },
+    {
+      "id": "VIS-MARKETS-PRINCIPLE-001",
+      "path": "markets/index.html"
+    },
+    {
+      "id": "VIS-MARKETS-FACTORS-001",
+      "path": "markets/index.html"
+    },
+    {
+      "id": "VIS-FAQ-PRINCIPLE-001",
+      "path": "faq/index.html"
+    },
+    {
+      "id": "VIS-FAQ-QUICK-ANSWERS-001",
+      "path": "faq/index.html"
+    },
+    {
+      "id": "VIS-FAQ-QUARTZ-001",
+      "path": "faq/index.html"
+    },
+    {
+      "id": "VIS-FAQ-TITAN-001",
+      "path": "faq/index.html"
+    },
+    {
+      "id": "VIS-FAQ-EVIDENCE-001",
+      "path": "faq/index.html"
+    },
+    {
+      "id": "VIS-FAQ-APPLICATION-001",
+      "path": "faq/index.html"
+    },
+    {
+      "id": "VIS-FAQ-COMMERCIAL-001",
+      "path": "faq/index.html"
+    },
+    {
+      "id": "VIS-DOC-PRINCIPLE-001",
+      "path": "documentation/index.html"
+    },
+    {
+      "id": "VIS-DOC-LIBRARY-001",
+      "path": "documentation/index.html"
+    },
+    {
+      "id": "VIS-DOC-MATRIX-001",
+      "path": "documentation/index.html"
+    },
+    {
+      "id": "VIS-DOC-DOWNLOAD-CONTROL-001",
+      "path": "documentation/index.html"
+    },
+    {
+      "id": "VIS-DOC-REVIEW-FLOW-001",
+      "path": "documentation/index.html"
+    },
+    {
+      "id": "VIS-DOC-FAQ-001",
+      "path": "documentation/index.html"
+    },
+    {
+      "id": "VIS-CONTACT-PRINCIPLE-001",
+      "path": "contact/index.html"
+    },
+    {
+      "id": "VIS-CONTACT-ROUTES-001",
+      "path": "contact/index.html"
+    },
+    {
+      "id": "VIS-CONTACT-INPUTS-001",
+      "path": "contact/index.html"
+    },
+    {
+      "id": "VIS-CONTACT-BACKEND-001",
+      "path": "contact/index.html"
+    },
+    {
+      "id": "VIS-CONTACT-FAQ-001",
+      "path": "contact/index.html"
+    },
+    {
+      "id": "VIS-CASE-PRINCIPLE-001",
+      "path": "case-studies/index.html"
+    },
+    {
+      "id": "VIS-CASE-LIBRARY-001",
+      "path": "case-studies/index.html"
+    },
+    {
+      "id": "VIS-CASE-MATRIX-001",
+      "path": "case-studies/index.html"
+    },
+    {
+      "id": "VIS-CASE-TITAN-001",
+      "path": "case-studies/index.html"
+    },
+    {
+      "id": "VIS-CASE-QUARTZ-001",
+      "path": "case-studies/index.html"
+    },
+    {
+      "id": "VIS-CASE-PILOT-METHOD-001",
+      "path": "case-studies/index.html"
+    },
+    {
+      "id": "VIS-CASE-CONVERSION-001",
+      "path": "case-studies/index.html"
+    },
+    {
+      "id": "VIS-CASE-FAQ-001",
+      "path": "case-studies/index.html"
+    },
+    {
+      "id": "VIS-APPLICATIONS-PRINCIPLE-001",
+      "path": "applications/index.html"
+    },
+    {
+      "id": "VIS-APPLICATIONS-ROUTES-001",
+      "path": "applications/index.html"
+    },
+    {
+      "id": "VIS-APPLICATIONS-ROUTE-SELECTION-001",
+      "path": "applications/index.html"
+    },
+    {
+      "id": "VIS-APPLICATIONS-FACTORS-001",
+      "path": "applications/index.html"
+    },
+    {
+      "id": "VIS-NORDICS-PRINCIPLE-001",
+      "path": "markets/nordics/index.html"
+    },
+    {
+      "id": "VIS-NORDICS-PATHWAY-001",
+      "path": "markets/nordics/index.html"
+    },
+    {
+      "id": "VIS-GCC-PRINCIPLE-001",
+      "path": "markets/middle-east-gcc/index.html"
+    },
+    {
+      "id": "VIS-GCC-PATHWAY-001",
+      "path": "markets/middle-east-gcc/index.html"
+    },
+    {
+      "id": "VIS-EUROPE-PRINCIPLE-001",
+      "path": "markets/europe/index.html"
+    },
+    {
+      "id": "VIS-EUROPE-PATHWAY-001",
+      "path": "markets/europe/index.html"
+    },
+    {
+      "id": "VIS-UTILITY-PRINCIPLE-001",
+      "path": "applications/utility-scale/index.html"
+    },
+    {
+      "id": "VIS-UTILITY-FACTORS-001",
+      "path": "applications/utility-scale/index.html"
+    },
+    {
+      "id": "VIS-UTILITY-PATHWAY-001",
+      "path": "applications/utility-scale/index.html"
+    },
+    {
+      "id": "VIS-UTILITY-PILOT-001",
+      "path": "applications/utility-scale/index.html"
+    },
+    {
+      "id": "VIS-DESERT-PRINCIPLE-001",
+      "path": "applications/desert-and-dust/index.html"
+    },
+    {
+      "id": "VIS-DESERT-FACTORS-001",
+      "path": "applications/desert-and-dust/index.html"
+    },
+    {
+      "id": "VIS-DESERT-PATHWAY-001",
+      "path": "applications/desert-and-dust/index.html"
+    },
+    {
+      "id": "VIS-DESERT-PILOT-001",
+      "path": "applications/desert-and-dust/index.html"
+    },
+    {
+      "id": "VIS-ROOFTOP-PRINCIPLE-001",
+      "path": "applications/commercial-rooftop/index.html"
+    },
+    {
+      "id": "VIS-ROOFTOP-FACTORS-001",
+      "path": "applications/commercial-rooftop/index.html"
+    },
+    {
+      "id": "VIS-ROOFTOP-PATHWAY-001",
+      "path": "applications/commercial-rooftop/index.html"
+    },
+    {
+      "id": "VIS-ROOFTOP-PILOT-001",
+      "path": "applications/commercial-rooftop/index.html"
+    },
+    {
+      "id": "VIS-COASTAL-PRINCIPLE-001",
+      "path": "applications/coastal-and-salt/index.html"
+    },
+    {
+      "id": "VIS-COASTAL-FACTORS-001",
+      "path": "applications/coastal-and-salt/index.html"
+    },
+    {
+      "id": "VIS-COASTAL-PATHWAY-001",
+      "path": "applications/coastal-and-salt/index.html"
+    },
+    {
+      "id": "VIS-COASTAL-PILOT-001",
+      "path": "applications/coastal-and-salt/index.html"
+    }
+  ],
+  "registers": [
+    "content/rebuild/technology-visual-placeholder-register.json",
+    "content/rebuild/remaining-application-subpages-visual-placeholder-register.json",
+    "content/rebuild/quartz-visual-placeholder-register.json",
+    "content/rebuild/documentation-visual-placeholder-register.json",
+    "content/rebuild/applications-visual-placeholder-register.json",
+    "content/rebuild/markets-visual-placeholder-register.json",
+    "content/rebuild/partners-visual-placeholder-register.json",
+    "content/rebuild/technical-review-visual-placeholder-register.json",
+    "content/rebuild/case-studies-visual-placeholder-register.json",
+    "content/rebuild/proof-results-visual-placeholder-register.json",
+    "content/rebuild/projects-visual-placeholder-register.json",
+    "content/rebuild/faq-visual-placeholder-register.json",
+    "content/rebuild/contact-visual-placeholder-register.json",
+    "content/rebuild/titan-visual-placeholder-register.json",
+    "content/rebuild/desert-dust-visual-placeholder-register.json"
+  ]
+}

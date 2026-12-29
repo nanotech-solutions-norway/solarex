@@ -12,14 +12,98 @@
     "SolarEX - Titan - PV3 Experts - Solar Module Study.pdf"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-PROJECTS-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-PROJECTS-HERO-001","target_path":"assets/img/projects/projects-hero-pilot-review.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":"assets/img/projects/projects-hero-pilot-review.webp","preview_background":null,"preview_asset_class":"REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS","publication_status":"PRODUCTION_HOLD","preview_asset_sha256":"c4933776426f8d6df81bd3b22bd8804ef81a1ca53220bbc7eca30a31a51fa8c4"},
-    {"placeholder_id":"VIS-PROJECTS-PRINCIPLE-001","section":"Project principle","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-PRINCIPLE-001","target_path":"assets/img/projects/projects-principle.webp"},
-    {"placeholder_id":"VIS-PROJECTS-ROUTES-001","section":"Project routes","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-ROUTES-001","target_path":"assets/img/projects/projects-routes.webp"},
-    {"placeholder_id":"VIS-PROJECTS-WORKFLOW-001","section":"Project workflow","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-WORKFLOW-001","target_path":"assets/img/projects/projects-workflow.webp"},
-    {"placeholder_id":"VIS-PROJECTS-PATHWAY-TABLE-001","section":"Pathway table","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-PATHWAY-TABLE-001","target_path":"assets/img/projects/projects-pathway-table.webp"},
-    {"placeholder_id":"VIS-PROJECTS-PILOT-DESIGN-001","section":"Pilot design","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-PILOT-DESIGN-001","target_path":"assets/img/projects/projects-pilot-design.webp"},
-    {"placeholder_id":"VIS-PROJECTS-EVIDENCE-001","section":"Evidence integration","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-EVIDENCE-001","target_path":"assets/img/projects/projects-evidence.webp"},
-    {"placeholder_id":"VIS-PROJECTS-DELIVERABLES-001","section":"Project deliverables","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-DELIVERABLES-001","target_path":"assets/img/projects/projects-deliverables.webp"},
-    {"placeholder_id":"VIS-PROJECTS-FAQ-001","section":"FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-FAQ-001","target_path":"assets/img/projects/projects-faq.webp"}
+    {
+      "placeholder_id": "VIS-PROJECTS-HERO-001",
+      "section": "Hero",
+      "status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-PROJECTS-HERO-001",
+      "target_path": "assets/img/projects/projects-hero-pilot-review.webp",
+      "prior_visual_status": "PENDING_VISUAL_INSERTION",
+      "preview_asset_path": "assets/img/projects/projects-hero-pilot-review.webp",
+      "preview_background": null,
+      "preview_asset_class": "REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "c4933776426f8d6df81bd3b22bd8804ef81a1ca53220bbc7eca30a31a51fa8c4"
+    },
+    {
+      "placeholder_id": "VIS-PROJECTS-PRINCIPLE-001",
+      "section": "Project principle",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-PROJECTS-PRINCIPLE-001",
+      "target_path": "assets/img/projects/projects-principle.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-PROJECTS-ROUTES-001",
+      "section": "Project routes",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-PROJECTS-ROUTES-001",
+      "target_path": "assets/img/projects/projects-routes.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-PROJECTS-WORKFLOW-001",
+      "section": "Project workflow",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-PROJECTS-WORKFLOW-001",
+      "target_path": "assets/img/projects/projects-workflow.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-PROJECTS-PATHWAY-TABLE-001",
+      "section": "Pathway table",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-PROJECTS-PATHWAY-TABLE-001",
+      "target_path": "assets/img/projects/projects-pathway-table.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-PROJECTS-PILOT-DESIGN-001",
+      "section": "Pilot design",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-PROJECTS-PILOT-DESIGN-001",
+      "target_path": "assets/img/projects/projects-pilot-design.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-PROJECTS-EVIDENCE-001",
+      "section": "Evidence integration",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-PROJECTS-EVIDENCE-001",
+      "target_path": "assets/img/projects/projects-evidence.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-PROJECTS-DELIVERABLES-001",
+      "section": "Project deliverables",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-PROJECTS-DELIVERABLES-001",
+      "target_path": "assets/img/projects/projects-deliverables.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-PROJECTS-FAQ-001",
+      "section": "FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-PROJECTS-FAQ-001",
+      "target_path": "assets/img/projects/projects-faq.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    }
   ]
 }

@@ -15,13 +15,84 @@
     "SolarEX_Admin_Dashboard_Blueprint"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-REVIEW-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-REVIEW-HERO-001","target_path":"assets/img/technical-review/review-hero-pilot-assessment.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":null,"preview_background":"#1f2733","preview_asset_class":"SOURCE_GUIDED_PLAIN_BACKGROUND","publication_status":"PRODUCTION_HOLD"},
-    {"placeholder_id":"VIS-REVIEW-PRINCIPLE-001","section":"Review principle","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-REVIEW-PRINCIPLE-001","target_path":"assets/img/technical-review/review-principle.webp"},
-    {"placeholder_id":"VIS-REVIEW-ROUTES-001","section":"Review routes","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-REVIEW-ROUTES-001","target_path":"assets/img/technical-review/review-routes.webp"},
-    {"placeholder_id":"VIS-REVIEW-WORKFLOW-001","section":"Review workflow","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-REVIEW-WORKFLOW-001","target_path":"assets/img/technical-review/review-workflow.webp"},
-    {"placeholder_id":"VIS-REVIEW-FORM-001","section":"Form preview","status":"STRUCTURE_ONLY_DISABLED_FORM","manual_asset_tag":"MANUAL-ASSET-REVIEW-FORM-001","target_path":"assets/img/technical-review/review-form-preview.webp"},
-    {"placeholder_id":"VIS-REVIEW-INPUTS-001","section":"Required inputs","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-REVIEW-INPUTS-001","target_path":"assets/img/technical-review/review-inputs.webp"},
-    {"placeholder_id":"VIS-REVIEW-BACKEND-001","section":"Backend status","status":"STRUCTURE_ONLY_PENDING_BACKEND_ACTIVATION","manual_asset_tag":"MANUAL-ASSET-REVIEW-BACKEND-001","target_path":"assets/img/technical-review/review-backend-status.webp"},
-    {"placeholder_id":"VIS-REVIEW-FAQ-001","section":"FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-REVIEW-FAQ-001","target_path":"assets/img/technical-review/review-faq.webp"}
+    {
+      "placeholder_id": "VIS-REVIEW-HERO-001",
+      "section": "Hero",
+      "status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-REVIEW-HERO-001",
+      "target_path": "assets/img/technical-review/review-hero-pilot-assessment.webp",
+      "prior_visual_status": "PENDING_VISUAL_INSERTION",
+      "preview_asset_path": null,
+      "preview_background": "#1f2733",
+      "preview_asset_class": "SOURCE_GUIDED_PLAIN_BACKGROUND",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-REVIEW-PRINCIPLE-001",
+      "section": "Review principle",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-REVIEW-PRINCIPLE-001",
+      "target_path": "assets/img/technical-review/review-principle.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-REVIEW-ROUTES-001",
+      "section": "Review routes",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-REVIEW-ROUTES-001",
+      "target_path": "assets/img/technical-review/review-routes.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-REVIEW-WORKFLOW-001",
+      "section": "Review workflow",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-REVIEW-WORKFLOW-001",
+      "target_path": "assets/img/technical-review/review-workflow.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-REVIEW-FORM-001",
+      "section": "Form preview",
+      "status": "STRUCTURE_ONLY_DISABLED_FORM",
+      "manual_asset_tag": "MANUAL-ASSET-REVIEW-FORM-001",
+      "target_path": "assets/img/technical-review/review-form-preview.webp"
+    },
+    {
+      "placeholder_id": "VIS-REVIEW-INPUTS-001",
+      "section": "Required inputs",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-REVIEW-INPUTS-001",
+      "target_path": "assets/img/technical-review/review-inputs.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-REVIEW-BACKEND-001",
+      "section": "Backend status",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-REVIEW-BACKEND-001",
+      "target_path": "assets/img/technical-review/review-backend-status.webp",
+      "prior_visual_status": "STRUCTURE_ONLY_PENDING_BACKEND_ACTIVATION",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-REVIEW-FAQ-001",
+      "section": "FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-REVIEW-FAQ-001",
+      "target_path": "assets/img/technical-review/review-faq.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    }
   ]
 }

@@ -28,7 +28,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/desert-dust-principle.webp",
       "alt_text": "SolarEX desert route principle for dust soiling operations and Quartz first review",
-      "fallback": "Card-grid placeholder"
+      "fallback": "Card-grid placeholder",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-DESERT-FACTORS-001",
@@ -38,7 +42,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/desert-dust-factors.webp",
       "alt_text": "SolarEX desert and dust review factors for PV glass",
-      "fallback": "Structured factor card grid"
+      "fallback": "Structured factor card grid",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-DESERT-PATHWAY-001",
@@ -48,7 +56,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/desert-dust-pathway.webp",
       "alt_text": "SolarEX desert dust pathway selection for Quartz SiO₂ and Titan TiO₂",
-      "fallback": "Two-card pathway block"
+      "fallback": "Two-card pathway block",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-DESERT-PILOT-001",
@@ -58,7 +70,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/applications/desert-dust-pilot.webp",
       "alt_text": "SolarEX desert dust pilot framing for treated and control PV glass areas",
-      "fallback": "Two-card pilot block"
+      "fallback": "Two-card pilot block",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     }
   ],
   "safety_notes": [

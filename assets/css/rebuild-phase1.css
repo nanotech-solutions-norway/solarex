@@ -257,3 +257,21 @@ body.rebuild-home #primary-nav.primary-nav a.rx-nav-cta:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
+
+/* Mobile comparison cards: restore column context hidden with the desktop header. */
+.rx-mobile-table-label { display: none; }
+@media (max-width: 760px) {
+  body.rebuild-home .rx-mobile-table-label {
+    display: block;
+    color: #a9b8c7;
+    font-family: system-ui, sans-serif;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    line-height: 1.35;
+    margin-bottom: .12rem;
+  }
+}
+
+/* Prevent long technical terms from overflowing narrow native cards. */
+[data-native-review-id] { overflow-wrap: anywhere; }

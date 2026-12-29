@@ -28,7 +28,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/partners/partners-principle-routes.webp",
       "alt_text": "SolarEX partner messaging routes separating Quartz SiO₂, Titan TiO₂ and technical review",
-      "fallback": "Card-grid placeholder with manual tag"
+      "fallback": "Card-grid placeholder with manual tag",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-PARTNERS-FIT-001",
@@ -38,7 +42,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/partners/partners-fit-segments.webp",
       "alt_text": "SolarEX partner fit segments for distributors EPC installers O&M providers and solar advisors",
-      "fallback": "Structured card grid"
+      "fallback": "Structured card grid",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-PARTNERS-MODEL-001",
@@ -48,7 +56,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/partners/partners-commercial-model.webp",
       "alt_text": "SolarEX controlled channel model for approved messaging regional enablement lead routing and pilot validation",
-      "fallback": "Structured card grid"
+      "fallback": "Structured card grid",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-PARTNERS-PRODUCT-ROUTES-001",
@@ -58,7 +70,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/partners/partners-product-routes.webp",
       "alt_text": "SolarEX partner product routes for Quartz SiO₂ and Titan TiO₂",
-      "fallback": "Two-card product route block"
+      "fallback": "Two-card product route block",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-PARTNERS-REGIONAL-001",
@@ -68,7 +84,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/partners/partners-regional-enablement.webp",
       "alt_text": "SolarEX regional partner enablement for Europe Middle East GCC and Nordics",
-      "fallback": "Structured regional card grid"
+      "fallback": "Structured regional card grid",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-PARTNERS-PROCESS-001",
@@ -78,7 +98,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/partners/partners-process.webp",
       "alt_text": "SolarEX partner process from regional role definition to pilot pipeline",
-      "fallback": "Four-step process placeholder"
+      "fallback": "Four-step process placeholder",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-PARTNERS-KIT-001",
@@ -88,7 +112,11 @@
       "source_status": "pending_manual_asset",
       "target_asset": "assets/img/partners/partners-kit.webp",
       "alt_text": "SolarEX partner kit with partner deck region pack claim guide and documentation controls",
-      "fallback": "Two-card controlled documentation placeholder"
+      "fallback": "Two-card controlled documentation placeholder",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     },
     {
       "placeholder_id": "VIS-PARTNERS-INQUIRY-001",
@@ -108,7 +136,11 @@
       "source_status": "implemented_as_card_layout",
       "target_asset": "assets/img/partners/partners-faq.webp",
       "alt_text": "SolarEX partner FAQ for commercial route claim control and inquiry handling",
-      "fallback": "FAQ card layout"
+      "fallback": "FAQ card layout",
+      "prior_visual_status": null,
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
     }
   ],
   "safety_notes": [
