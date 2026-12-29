@@ -274,3 +274,7 @@ body.partners-page {
   .partners-page .rx-btn { width: 100%; justify-content: center; }
   .partners-page .partners-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved original illustration for test preview; not site evidence. */
+.partners-page .partners-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-partners-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.partners-page .partners-hero-visual.reference-hero::after { content: none !important; display: none !important; }

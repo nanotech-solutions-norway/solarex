@@ -13,9 +13,15 @@
       "route": "/applications/coastal-and-salt/",
       "section": "Hero",
       "required_visual": "Coastal PV glass environment with salt/humidity route overlay",
-      "source_status": "pending_manual_asset",
+      "source_status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
       "target_asset": "assets/img/applications/coastal-salt-hero.webp",
-      "alt_text": "SolarEX coastal and salt PV glass application route"
+      "alt_text": "SolarEX coastal and salt PV glass application route",
+      "prior_visual_status": "pending_manual_asset",
+      "preview_asset_path": "assets/img/concepts/vis-coastal-hero-001.svg",
+      "preview_background": null,
+      "preview_asset_class": "ORIGINAL_VECTOR_NOT_SITE_EVIDENCE",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "dd2714b207b6af0b394610f2472175c64b16ef582d67f51a31ba4b68736ee82a"
     },
     {
       "placeholder_id": "VIS-COASTAL-PRINCIPLE-001",
@@ -58,9 +64,15 @@
       "route": "/applications/commercial-rooftop/",
       "section": "Hero",
       "required_visual": "Commercial rooftop PV glass environment with access and cleaning-route overlay",
-      "source_status": "pending_manual_asset",
+      "source_status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
       "target_asset": "assets/img/applications/commercial-rooftop-hero.webp",
-      "alt_text": "SolarEX commercial rooftop PV glass application route"
+      "alt_text": "SolarEX commercial rooftop PV glass application route",
+      "prior_visual_status": "pending_manual_asset",
+      "preview_asset_path": "assets/img/concepts/vis-rooftop-hero-001.svg",
+      "preview_background": null,
+      "preview_asset_class": "ORIGINAL_VECTOR_NOT_SITE_EVIDENCE",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "5e06cc9f77bc30a83bc18456711f94873da4ddf92b7f7e275a3d80a255730dc0"
     },
     {
       "placeholder_id": "VIS-ROOFTOP-PRINCIPLE-001",
@@ -103,9 +115,15 @@
       "route": "/applications/utility-scale/",
       "section": "Hero",
       "required_visual": "Utility-scale PV plant route visual with pilot and O&M planning overlay",
-      "source_status": "pending_manual_asset",
+      "source_status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
       "target_asset": "assets/img/applications/utility-scale-hero.webp",
-      "alt_text": "SolarEX utility-scale PV glass application route"
+      "alt_text": "SolarEX utility-scale PV glass application route",
+      "prior_visual_status": "pending_manual_asset",
+      "preview_asset_path": "assets/img/concepts/vis-utility-hero-001.svg",
+      "preview_background": null,
+      "preview_asset_class": "ORIGINAL_VECTOR_NOT_SITE_EVIDENCE",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "c0d19e2acd852a68a979a05a6bbaa9d41236eea19c204d61dae9960332896548"
     },
     {
       "placeholder_id": "VIS-UTILITY-PRINCIPLE-001",

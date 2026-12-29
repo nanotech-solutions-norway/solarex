@@ -9,10 +9,16 @@
       "section": "Hero",
       "role": "Applications hero visual",
       "required_visual": "PV glass operating environment visual showing route selection by contamination and site conditions",
-      "source_status": "pending_manual_asset",
+      "source_status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
       "target_asset": "assets/img/applications/applications-hero.webp",
       "alt_text": "SolarEX PV glass application routes for operating environment and contamination profile",
-      "fallback": "Dark technical placeholder with VIS-APPLICATIONS-HERO-001 tag"
+      "fallback": "Dark technical placeholder with VIS-APPLICATIONS-HERO-001 tag",
+      "prior_visual_status": "pending_manual_asset",
+      "preview_asset_path": "assets/img/concepts/vis-applications-hero-001.svg",
+      "preview_background": null,
+      "preview_asset_class": "ORIGINAL_VECTOR_NOT_SITE_EVIDENCE",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "67581a35f0ef18ffd0ed6cb0702e285f45ca7e3333933874ad5d8e2ba94e916d"
     },
     {
       "placeholder_id": "VIS-APPLICATIONS-PRINCIPLE-001",

@@ -186,3 +186,7 @@ body.case-studies-page {
   }
   .case-studies-page .case-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved reference background for test preview. */
+.case-studies-page .case-hero-visual.reference-hero { background: #071424 url("../img/case-studies/case-hero-evidence-contexts.webp") center / cover no-repeat; pointer-events: none; }
+.case-studies-page .case-hero-visual.reference-hero::after { content: none !important; display: none !important; }

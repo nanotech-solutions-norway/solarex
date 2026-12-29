@@ -186,3 +186,7 @@ body.projects-page {
   }
   .projects-page .projects-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved reference background for test preview. */
+.projects-page .projects-hero-visual.reference-hero { background: #071424 url("../img/projects/projects-hero-pilot-review.webp") center / cover no-repeat; pointer-events: none; }
+.projects-page .projects-hero-visual.reference-hero::after { content: none !important; display: none !important; }

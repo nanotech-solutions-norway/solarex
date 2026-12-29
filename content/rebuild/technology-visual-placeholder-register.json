@@ -9,7 +9,7 @@
     "SolarEX-pres/SolarEX-Technology-or-SolarEX-Quartz-and-Titan.pdf"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-TECH-HERO-001","section":"Hero","status":"PENDING_VISUAL_INSERTION","manual_asset_tag":"MANUAL-ASSET-TECH-HERO-001","target_path":"assets/img/technology/technology-hero-surface-science.webp"},
+    {"placeholder_id":"VIS-TECH-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-TECH-HERO-001","target_path":"assets/img/technology/technology-hero-surface-science.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":"assets/img/technology/technology-hero-surface-science.webp","preview_background":null,"preview_asset_class":"REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS","publication_status":"PRODUCTION_HOLD","preview_asset_sha256":"8d11eeaa916e5cfc7f84da2c1f6b596c7234f74379926a2cb4563ed864c3b922"},
     {"placeholder_id":"VIS-TECH-PRINCIPLE-001","section":"Engineering principle","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-PRINCIPLE-001","target_path":"assets/img/technology/technology-engineering-principle.webp"},
     {"placeholder_id":"VIS-TECH-PATHWAYS-001","section":"Platform overview","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-PATHWAYS-001","target_path":"assets/img/technology/technology-two-pathways.webp"},
     {"placeholder_id":"VIS-TECH-COMPARISON-001","section":"Mechanism comparison","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-COMPARISON-001","target_path":"assets/img/technology/technology-mechanism-comparison.webp"},

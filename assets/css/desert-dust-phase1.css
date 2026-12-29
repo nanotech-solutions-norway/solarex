@@ -172,3 +172,7 @@ body.desert-dust-page {
   .desert-dust-page .rx-btn { width: 100%; justify-content: center; }
   .desert-dust-page .desert-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved original illustration for test preview; not site evidence. */
+.desert-dust-page .desert-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-desert-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.desert-dust-page .desert-hero-visual.reference-hero::after { content: none !important; display: none !important; }

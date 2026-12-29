@@ -104,3 +104,19 @@ body.markets-page, body.market-subpage {
   body.markets-page .rx-btn, body.market-subpage .rx-btn { width: 100%; justify-content: center; }
   .market-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved original illustration for test preview; not site evidence. */
+.markets-page .market-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-markets-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.markets-page .market-hero-visual.reference-hero::after { content: none !important; display: none !important; }
+
+/* Approved original illustration for test preview; not site evidence. */
+.europe-page .market-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-europe-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.europe-page .market-hero-visual.reference-hero::after { content: none !important; display: none !important; }
+
+/* Approved original illustration for test preview; not site evidence. */
+.middle-east-gcc-page .market-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-gcc-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.middle-east-gcc-page .market-hero-visual.reference-hero::after { content: none !important; display: none !important; }
+
+/* Approved original illustration for test preview; not site evidence. */
+.nordics-page .market-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-nordics-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.nordics-page .market-hero-visual.reference-hero::after { content: none !important; display: none !important; }

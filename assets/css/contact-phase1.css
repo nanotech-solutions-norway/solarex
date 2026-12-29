@@ -242,3 +242,7 @@ body.contact-page {
   .contact-page .rx-btn { width: 100%; justify-content: center; }
   .contact-page .contact-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved reference background for test preview. */
+.contact-page .contact-hero-visual.reference-hero { background: #1f2733; pointer-events: none; }
+.contact-page .contact-hero-visual.reference-hero::after { content: none !important; display: none !important; }

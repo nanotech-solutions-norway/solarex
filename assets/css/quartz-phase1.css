@@ -190,3 +190,7 @@ body.quartz-page {
   }
   .quartz-page .quartz-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved reference background for test preview. */
+.quartz-page .quartz-hero-visual.reference-hero { background: #071424 url("../img/quartz/quartz-hero-passive-sio2.webp") center / cover no-repeat; pointer-events: none; }
+.quartz-page .quartz-hero-visual.reference-hero::after { content: none !important; display: none !important; }

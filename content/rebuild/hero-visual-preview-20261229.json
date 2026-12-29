@@ -1,0 +1,228 @@
+{
+  "classification": "Owner-approved reference visuals for existing test preview only; production release remains held",
+  "owner_confirmation": "2026-12-29 05:00 CET: confirmed NTSN public reproduction rights for four distinct reference photos and approved proposed visual direction and preview merge. No production/DNS or claim approval.",
+  "source_baseline": "94cd0515cd04609b1c3a2686ebb94dcdfa94a672",
+  "visual_placements": [
+    {
+      "placeholder": "VIS-TECH-HERO-001",
+      "page": "technology",
+      "asset": "assets/img/technology/technology-hero-surface-science.webp",
+      "background": null,
+      "asset_sha256": "8d11eeaa916e5cfc7f84da2c1f6b596c7234f74379926a2cb4563ed864c3b922",
+      "source_image_sha256": "4573b65abaf535495d4e388ccbb79c5002ff4435cdf7553905315414a3224b46",
+      "source_pdf_sha256": "52782ef7ffb89cfb26d1354a16a977fe99996226e9832787c8fe39bf5f6a95c1",
+      "classification": "OWNER_CONFIRMED_PHOTO_RIGHTS",
+      "mapping": "direct SolarEX-pres reference"
+    },
+    {
+      "placeholder": "VIS-QUARTZ-HERO-001",
+      "page": "quartz",
+      "asset": "assets/img/quartz/quartz-hero-passive-sio2.webp",
+      "background": null,
+      "asset_sha256": "dfb80936eb07c8765dfda56efd15ad98c5944904c50cbb307b2152e1fb47c868",
+      "source_image_sha256": "734be846af241940f47b234e2a6cfb001b08e3623bf0115f632103bcafa2162d",
+      "source_pdf_sha256": "fe25e4a296581e3ec4acf20cc3e6ca16293f8ed13fb24d46fb2a8ff3657eae04",
+      "classification": "OWNER_CONFIRMED_PHOTO_RIGHTS",
+      "mapping": "direct SolarEX-pres reference"
+    },
+    {
+      "placeholder": "VIS-TITAN-HERO-001",
+      "page": "titan",
+      "asset": "assets/img/titan/titan-hero-active-tio2.webp",
+      "background": null,
+      "asset_sha256": "dfb80936eb07c8765dfda56efd15ad98c5944904c50cbb307b2152e1fb47c868",
+      "source_image_sha256": "734be846af241940f47b234e2a6cfb001b08e3623bf0115f632103bcafa2162d",
+      "source_pdf_sha256": "6ac4b142fd68ea670edae8467a790f3ba670e7336eb720c179063173240826e7",
+      "classification": "OWNER_CONFIRMED_PHOTO_RIGHTS",
+      "mapping": "direct SolarEX-pres reference"
+    },
+    {
+      "placeholder": "VIS-PROJECTS-HERO-001",
+      "page": "projects",
+      "asset": "assets/img/projects/projects-hero-pilot-review.webp",
+      "background": null,
+      "asset_sha256": "c4933776426f8d6df81bd3b22bd8804ef81a1ca53220bbc7eca30a31a51fa8c4",
+      "source_image_sha256": "dcff2c40a789dededbfcf41d5550e68ebcc92210281eeaa8d8d383dcc32c4faa",
+      "source_pdf_sha256": "36f4e9360a6b779a1b36cde9565279e83437aaf329f914a21beaae36e0163cd0",
+      "classification": "OWNER_CONFIRMED_PHOTO_RIGHTS",
+      "mapping": "direct"
+    },
+    {
+      "placeholder": "VIS-PROOF-HERO-001",
+      "page": "proof-results",
+      "asset": "assets/img/proof-results/proof-hero-evidence.webp",
+      "background": null,
+      "asset_sha256": "c4933776426f8d6df81bd3b22bd8804ef81a1ca53220bbc7eca30a31a51fa8c4",
+      "source_image_sha256": "dcff2c40a789dededbfcf41d5550e68ebcc92210281eeaa8d8d383dcc32c4faa",
+      "source_pdf_sha256": "36f4e9360a6b779a1b36cde9565279e83437aaf329f914a21beaae36e0163cd0",
+      "classification": "OWNER_CONFIRMED_PHOTO_RIGHTS",
+      "mapping": "source plan explicitly references Projects Evidence"
+    },
+    {
+      "placeholder": "VIS-CASE-HERO-001",
+      "page": "case-studies",
+      "asset": "assets/img/case-studies/case-hero-evidence-contexts.webp",
+      "background": null,
+      "asset_sha256": "c4933776426f8d6df81bd3b22bd8804ef81a1ca53220bbc7eca30a31a51fa8c4",
+      "source_image_sha256": "dcff2c40a789dededbfcf41d5550e68ebcc92210281eeaa8d8d383dcc32c4faa",
+      "source_pdf_sha256": "36f4e9360a6b779a1b36cde9565279e83437aaf329f914a21beaae36e0163cd0",
+      "classification": "OWNER_CONFIRMED_PHOTO_RIGHTS",
+      "mapping": "evidence-reference candidate; exact separate case-studies photo not identified"
+    },
+    {
+      "placeholder": "VIS-DOC-HERO-001",
+      "page": "documentation",
+      "asset": "assets/img/documentation/documentation-hero-technical-files.webp",
+      "background": null,
+      "asset_sha256": "c4933776426f8d6df81bd3b22bd8804ef81a1ca53220bbc7eca30a31a51fa8c4",
+      "source_image_sha256": "dcff2c40a789dededbfcf41d5550e68ebcc92210281eeaa8d8d383dcc32c4faa",
+      "source_pdf_sha256": "e4b00ee4022334b651ee812fa55cfe65224a59fae78139c0634ab923af26dc57",
+      "classification": "OWNER_CONFIRMED_PHOTO_RIGHTS",
+      "mapping": "direct"
+    },
+    {
+      "placeholder": "VIS-FAQ-HERO-001",
+      "page": "faq",
+      "asset": "assets/img/faq/faq-hero-questions.webp",
+      "background": null,
+      "asset_sha256": "aaa7a27f9efe35a70036cabf1277f1d5bab4d6848a308cda58ddfd69179f2c56",
+      "source_image_sha256": "2465566fa98a5f99d514af90fba7f1844df323c85d5749e86b4c525da3a892a1",
+      "source_pdf_sha256": "1f0f93e672f5ee495f09d19d6d3d33d50b3d258660ab8144ef83fb13c71078a4",
+      "classification": "OWNER_CONFIRMED_PHOTO_RIGHTS",
+      "mapping": "direct"
+    },
+    {
+      "placeholder": "VIS-CONTACT-HERO-001",
+      "page": "contact",
+      "asset": null,
+      "background": "#1f2733",
+      "asset_sha256": null,
+      "source_image_sha256": null,
+      "source_pdf_sha256": "12b00a2047a1238a0190a4a78eafa914ff90efd2beca56607310a3bae28dbde3",
+      "classification": "SOURCE_PLAIN_BACKGROUND",
+      "mapping": "plain source cover; no raster image"
+    },
+    {
+      "placeholder": "VIS-REVIEW-HERO-001",
+      "page": "technical-review",
+      "asset": null,
+      "background": "#1f2733",
+      "asset_sha256": null,
+      "source_image_sha256": null,
+      "source_pdf_sha256": "12b00a2047a1238a0190a4a78eafa914ff90efd2beca56607310a3bae28dbde3",
+      "classification": "SOURCE_PLAIN_BACKGROUND",
+      "mapping": "plain combined source cover; no raster image"
+    },
+    {
+      "placeholder": "VIS-APPLICATIONS-HERO-001",
+      "page": "applications",
+      "asset": "assets/img/concepts/vis-applications-hero-001.svg",
+      "background": null,
+      "asset_sha256": "67581a35f0ef18ffd0ed6cb0702e285f45ca7e3333933874ad5d8e2ba94e916d",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    },
+    {
+      "placeholder": "VIS-COASTAL-HERO-001",
+      "page": "applications/coastal-and-salt",
+      "asset": "assets/img/concepts/vis-coastal-hero-001.svg",
+      "background": null,
+      "asset_sha256": "dd2714b207b6af0b394610f2472175c64b16ef582d67f51a31ba4b68736ee82a",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    },
+    {
+      "placeholder": "VIS-ROOFTOP-HERO-001",
+      "page": "applications/commercial-rooftop",
+      "asset": "assets/img/concepts/vis-rooftop-hero-001.svg",
+      "background": null,
+      "asset_sha256": "5e06cc9f77bc30a83bc18456711f94873da4ddf92b7f7e275a3d80a255730dc0",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    },
+    {
+      "placeholder": "VIS-DESERT-HERO-001",
+      "page": "applications/desert-and-dust",
+      "asset": "assets/img/concepts/vis-desert-hero-001.svg",
+      "background": null,
+      "asset_sha256": "bd468e46c2fddad9f8765ce5d9856a32b8b2b815a5f15a910e5b037b50ed0539",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    },
+    {
+      "placeholder": "VIS-UTILITY-HERO-001",
+      "page": "applications/utility-scale",
+      "asset": "assets/img/concepts/vis-utility-hero-001.svg",
+      "background": null,
+      "asset_sha256": "c0d19e2acd852a68a979a05a6bbaa9d41236eea19c204d61dae9960332896548",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    },
+    {
+      "placeholder": "VIS-MARKETS-HERO-001",
+      "page": "markets",
+      "asset": "assets/img/concepts/vis-markets-hero-001.svg",
+      "background": null,
+      "asset_sha256": "b070ffc2b463316f382a417df6637c893afbaf015154a6355bfdbcdceb2ce3eb",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    },
+    {
+      "placeholder": "VIS-EUROPE-HERO-001",
+      "page": "markets/europe",
+      "asset": "assets/img/concepts/vis-europe-hero-001.svg",
+      "background": null,
+      "asset_sha256": "5eedb05ba4e165a3dcbb35fee2653493128c53ac4c599d7a9af02e88574f3c08",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    },
+    {
+      "placeholder": "VIS-GCC-HERO-001",
+      "page": "markets/middle-east-gcc",
+      "asset": "assets/img/concepts/vis-gcc-hero-001.svg",
+      "background": null,
+      "asset_sha256": "a5acfc78390825f597822cbb250fae8df86c1d1c5de58b239d26096f4a7a0e7b",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    },
+    {
+      "placeholder": "VIS-NORDICS-HERO-001",
+      "page": "markets/nordics",
+      "asset": "assets/img/concepts/vis-nordics-hero-001.svg",
+      "background": null,
+      "asset_sha256": "a7268a7e71d1e58a75fb21cabbf60570d5f2597d93f60768c3949252c027a6e4",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    },
+    {
+      "placeholder": "VIS-PARTNERS-HERO-001",
+      "page": "partners",
+      "asset": "assets/img/concepts/vis-partners-hero-001.svg",
+      "background": null,
+      "asset_sha256": "16c011c162c92d3c1a73068e8bc6c239f39a95d44c932935add6cdb9ed8e2d34",
+      "source_image_sha256": null,
+      "source_pdf_sha256": null,
+      "classification": "ORIGINAL_VECTOR_ILLUSTRATIVE_NOT_EVIDENCE",
+      "mapping": "Original illustrative concept, not a recovered photograph or evidence; visual substitution requires approval."
+    }
+  ],
+  "preapproval_private_qa": "60/60 responsive checks (20 routes × 390/768/1440); no broken images, errors, overflow or external requests. 113 remaining nonhero placeholders populated with native content, individualized visual review pending."
+}

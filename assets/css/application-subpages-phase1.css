@@ -176,3 +176,15 @@ body.app-subpage {
   .app-subpage .rx-btn { width: 100%; justify-content: center; }
   .app-subpage .app-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved original illustration for test preview; not site evidence. */
+.coastal-salt-page .app-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-coastal-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.coastal-salt-page .app-hero-visual.reference-hero::after { content: none !important; display: none !important; }
+
+/* Approved original illustration for test preview; not site evidence. */
+.commercial-rooftop-page .app-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-rooftop-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.commercial-rooftop-page .app-hero-visual.reference-hero::after { content: none !important; display: none !important; }
+
+/* Approved original illustration for test preview; not site evidence. */
+.utility-scale-page .app-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-utility-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.utility-scale-page .app-hero-visual.reference-hero::after { content: none !important; display: none !important; }

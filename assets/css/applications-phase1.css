@@ -182,3 +182,7 @@ body.applications-page {
   .applications-page .rx-btn { width: 100%; justify-content: center; }
   .applications-page .applications-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved original illustration for test preview; not site evidence. */
+.applications-page .applications-hero-visual.reference-hero { background: #071424 url("../img/concepts/vis-applications-hero-001.svg") center / cover no-repeat; pointer-events: none; }
+.applications-page .applications-hero-visual.reference-hero::after { content: none !important; display: none !important; }

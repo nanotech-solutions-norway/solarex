@@ -270,3 +270,7 @@ body.technology-page {
     padding: 2.65rem 0 !important;
   }
 }
+
+/* Approved reference background for test preview. */
+.technology-page .tech-hero-visual.reference-hero { background: #071424 url("../img/technology/technology-hero-surface-science.webp") center / cover no-repeat; pointer-events: none; }
+.technology-page .tech-hero-visual.reference-hero::after { content: none !important; display: none !important; }
