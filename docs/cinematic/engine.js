@@ -6,7 +6,7 @@ const v=x=>new THREE.Vector3(...x);
 function seed(n){return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
 const random=key=>seed([...key].reduce((a,c)=>(Math.imul(31,a)+c.charCodeAt(0))>>>0,23847));
 export function createScene(canvas,key,callbacks={}){
- const cfg=recipes[key];if(!cfg)throw Error('Unknown stage');
+ const cfg=recipes[key];if(!cfg)throw Error('Unknown stage');const product=cfg.product||key;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  let renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});
  renderer.setClearColor(cfg.back);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
@@ -67,7 +67,7 @@ export function createScene(canvas,key,callbacks={}){
  const rayMaterial=new THREE.MeshBasicMaterial({color:0xa48dff,transparent:true,opacity:.17,depthWrite:false,blending:THREE.AdditiveBlending});
  const effects=[];
  for(let pi=0;pi<panels.length;pi++){
-  const P=panels[pi],parent=P.surface,dust=[],water=[],molecules=[],rays=[],rain=[],salt=[],dews=[],glows=[];
+  const P=panels[pi],parent=P.surface,dust=[],water=[],molecules=[],rays=[],uvPulses=[],rain=[],salt=[],dews=[],glows=[];
   const detail=panels.length===1?1:panels.length>3?.32:.55;
   for(let i=0;i<Math.round(54*detail);i++){const mesh=new THREE.Mesh(dustGeo,dustMats[i%4]);const size=.018+rand()*.075,x=-3.8+rand()*7.6,z=-2.11+rand()*4.22;mesh.scale.set(size,size*(.55+rand()*.4),size*(.6+rand()*.5));mesh.rotation.set(rand()*4,rand()*4,rand()*4);mesh.castShadow=panels.length===1;parent.add(mesh);dust.push({mesh,size,x,z,pick:i%4!==0&&Math.abs(z-.40)<.9})}
   for(let i=0;i<3;i++){const o=new THREE.Mesh(waterGeo,waterMat.clone());o.renderOrder=6;o.castShadow=true;parent.add(o);water.push(o)}
@@ -79,13 +79,15 @@ export function createScene(canvas,key,callbacks={}){
    g.position.set(x,.085,z);parent.add(g);molecules.push({g,x,z,pts,nodes,connectors,i})
   }
   for(let i=0;i<Math.round(11*detail);i++){const o=new THREE.Mesh(new THREE.CylinderGeometry(.014,.045,2.1,8,1,true),rayMaterial);o.position.set(-3.35+i*6.7/Math.max(1,Math.round(11*detail)-1),1.6,-1.05+(i%4)*.7);o.rotation.z=-.36;parent.add(o);rays.push(o)}
+  if(product==='titan'){for(let i=0;i<rays.length;i++){const o=new THREE.Mesh(new THREE.SphereGeometry(.045,12,9),new THREE.MeshBasicMaterial({color:0xc7a6ff,transparent:true,opacity:.80,depthWrite:false,blending:THREE.AdditiveBlending}));o.renderOrder=8;parent.add(o);uvPulses.push(o)}}
   for(let i=0;i<Math.round(22*detail);i++){const o=new THREE.Mesh(nodeGeo,glow);o.scale.setScalar(.036);parent.add(o);glows.push(o)}
   for(let i=0;i<Math.round(24*detail);i++){const o=new THREE.Mesh(waterGeo,waterMat);o.scale.set(.025,.065,.025);parent.add(o);rain.push({o,x:-3.95+rand()*7.9,z:-2.2+rand()*4.4,offset:rand()})}
   for(let i=0;i<Math.round(18*detail);i++){const o=new THREE.Mesh(nodeGeo,waterMat);parent.add(o);dews.push({o,x:-3.7+rand()*7.4,z:-2.1+rand()*4.2,size:.025+rand()*.06})}
+
   for(let i=0;i<Math.round(22*detail);i++){const o=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),white);o.rotation.set(rand()*2,rand()*2,rand()*2);parent.add(o);salt.push({o,x:-3.5+rand()*7,z:-2.0+rand()*4,size:.015+rand()*.05})}
   const scan=box(parent,.05,.025,4.5,0,.035,0,glow);scan.renderOrder=8;
   const brush=new THREE.Group();box(brush,.35,.17,3.65,0,.25,0,blue);for(let j=0;j<14;j++)box(brush,.12,.19,.10,0,.12,-1.7+j*.26,wire);parent.add(brush);
-  effects.push({P,dust,water,film,filmMat,waterGeom,initial,molecules,rays,glows,rain,salt,dews,scan,brush})
+  effects.push({P,dust,water,film,filmMat,waterGeom,initial,molecules,rays,uvPulses,glows,rain,salt,dews,scan,brush})
  }
  const state={time:0,paused:false,inView:false,lost:false,destroyed:false,dragX:0,dragY:0,last:0,active:false};
  let width=1,height=1,frameCount=0,loop=null;
@@ -101,11 +103,11 @@ export function createScene(canvas,key,callbacks={}){
  }
  function updateActors(f,t,phase,local,pi){
   const a=actionFor(t,pi,phase),q=t/cfg.duration,reset=S((q-.91)/.09),fade=1-reset;
-  const isQuartz=a==='quartz'||a==='runoff',isOrg=a==='uv'||a==='reaction'||(a==='film'&&['titan','compare','tech'].includes(key)),isFilm=a==='film'||a==='runoff',wind=a==='wind'||a==='aerosol',isDew=a==='dew'||a==='season',isSalt=a==='salt'||a==='aerosol'||(kind==='coast'&&a==='film'),isRain=a==='rain'||a==='runoff',scanning=['scan','record','optics','baseline','sample'].includes(a),isBrush=a==='brush';
+  const isQuartz=a==='quartz'||a==='runoff',isOrg=a==='uv'||a==='reaction'||(a==='film'&&['titan','compare','tech'].includes(product)),isFilm=a==='film'||a==='runoff',wind=a==='wind'||a==='aerosol',isDew=a==='dew'||a==='season',isSalt=a==='salt'||a==='aerosol'||(kind==='coast'&&a==='film'),isRain=a==='rain'||a==='runoff',scanning=['scan','record','optics','baseline','sample'].includes(a),isBrush=a==='brush';
   // Primary product timelines are continuous across their stages; other routes depict distinct scenarios.
-  const sweep=(key==='quartz'||kind==='dual'||kind==='comparison'||kind==='faq')?S((q-.24)/.62):S(local),dropX=-3.25+6.55*sweep;
-  const progress=(key==='titan'||kind==='dual'||kind==='comparison')?S((q-.12)/.50):S(local);
-  const filming=(key==='titan'||kind==='dual'||kind==='comparison')?S((q-.60)/.27)*fade:S(local)*fade;
+  const sweep=(product==='quartz'||kind==='dual'||kind==='comparison'||kind==='faq')?S((q-.24)/.62):S(local),dropX=-3.25+6.55*sweep;
+  const progress=(product==='titan'||kind==='dual'||kind==='comparison')?S((q-.12)/.50):S(local);
+  const filming=(product==='titan'||kind==='dual'||kind==='comparison')?S((q-.60)/.27)*fade:S(local)*fade;
   let organicVisible=isOrg||a==='mixed'||a==='reaction';
   for(let i=0;i<f.dust.length;i++){const d=f.dust[i],u=(q*2.2+(i*.173)%1)%1;
    const attached=isQuartz&&d.pick?C((dropX-d.x+.36)/.77)*fade:0;
@@ -115,7 +117,7 @@ export function createScene(canvas,key,callbacks={}){
    d.mesh.visible=!['record','sample','baseline','optics'].includes(a)&&(!organicVisible||i%3===0);
   }
   for(let i=0;i<f.water.length;i++){
-   const o=f.water[i],sz=[.42,.31,.25][i],arrival=key==='quartz'?S((q-.15-i*.025)/.13):S(local*2);
+   const o=f.water[i],sz=[.42,.31,.25][i],arrival=product==='quartz'?S((q-.15-i*.025)/.13):S(local*2);
    o.visible=isQuartz&&arrival>.015&&fade>.02;
    const scale=Math.max(.001,arrival*fade),x=i===2?Math.min(dropX-.76,-.55):dropX-.38*i;
    o.scale.set(sz*scale,sz*.77*scale,sz*scale);
@@ -130,6 +132,10 @@ export function createScene(canvas,key,callbacks={}){
   }
   for(const o of f.molecules){o.g.visible=organicVisible;let p=(a==='reaction'||a==='film'?progress:0)*fade,washed=isFilm?C((-3.85+7.7*filming-o.x+.35)/.9)*p:0;o.g.position.set(o.x+washed*.6,.075,o.z+washed*.12*Math.sin(o.i));o.nodes.forEach((node,j)=>{const pt=o.pts[j];node.position.set(pt[0]*(1+p*.9),pt[1]+p*.15*(j%2),pt[2]*(1+p*.7));node.scale.setScalar((.075-j*.009)*(1-p*.43))});o.connectors.forEach((c,j)=>c.visible=p<.45+j*.14)}
   for(let i=0;i<f.rays.length;i++){const o=f.rays[i];o.visible=a==='uv'||a==='reaction'||a==='optics';o.position.y=1.5+Math.sin(t*2+i*.31)*.22}
+  for(let i=0;i<f.uvPulses.length;i++){
+   const p=f.uvPulses[i],r=f.rays[i],exposure=a==='uv'||a==='reaction';p.visible=exposure;
+   if(exposure){const u=(t*.48+i*.137)%1;p.position.set(r.position.x+(u-.5)*-.69,2.48-2.25*u,r.position.z);}
+  }
   for(let i=0;i<f.glows.length;i++){const o=f.glows[i],m=f.molecules[i%f.molecules.length];o.visible=(a==='reaction'||a==='uv')&&!!m;if(m)o.position.set(m.x+.26*Math.sin(i+t*1.9),.1+.30*Math.abs(Math.sin(t*1.8+i*.4)),m.z+.26*Math.cos(i+t*1.8))}
   for(const r of f.rain){r.o.visible=isRain;r.o.position.set(r.x,.15+3.2*(1-((q*3.2+r.offset)%1)),r.z)}
   for(const r of f.dews){r.o.visible=isDew;const s=r.size*(.18+.82*Math.sin(Math.PI*S(local)));r.o.scale.set(s,.48*s,s);r.o.position.set(r.x,.025+s*.3,r.z)}
@@ -140,7 +146,7 @@ export function createScene(canvas,key,callbacks={}){
   const q=t/cfg.duration;let phase=Math.min(2,Math.floor(q*3)),local=(q*3)-phase;
   let from=phase===0?0:phase-1,to=phase;const mix=S(local*2.75),reset=S((q-.91)/.09);
   let cp=v(cfg.cam[from]).lerp(v(cfg.cam[to]),mix),fp=v(cfg.focus[from]).lerp(v(cfg.focus[to]),mix);
-  if(key==='quartz'){const x=-3.25+6.55*S((q-.24)/.62);if(phase>0){fp.x=L(fp.x,x,.65);cp.x=L(cp.x,x+3.4,.45)}}
+  if(product==='quartz'){const x=-3.25+6.55*S((q-.24)/.62);if(phase>0){fp.x=L(fp.x,x,.65);cp.x=L(cp.x,x+3.4,.45)}}
   if(reset>0){cp.lerp(v(cfg.cam[0]),reset);fp.lerp(v(cfg.focus[0]),reset)}
   // Camera always returns to its original view; physical process itself is not run backwards.
   const fit=camera.aspect<1.4?1.20:1;cp.multiplyScalar(fit);cp.x+=state.dragX+.16*Math.sin(q*2*Math.PI);cp.y=Math.max(1.4,cp.y+state.dragY+.09*Math.sin(q*2*Math.PI));
@@ -151,11 +157,11 @@ export function createScene(canvas,key,callbacks={}){
   if(state.lost||state.destroyed)return;
   const t=((at%cfg.duration)+cfg.duration)%cfg.duration,{phase,local,reset}=pose(t);
   if(kind==='gcc'||kind==='season'){sun.intensity=L(2.6,1.1,Math.sin(Math.PI*C(t/cfg.duration)));fill.intensity=1.4+Math.sin(t/cfg.duration*Math.PI)*.6}
-  rayMaterial.opacity=.13+.09*(.5+.5*Math.sin(t*Math.PI*.75));
+  rayMaterial.opacity=(product==='titan'?.27:.13)+.09*(.5+.5*Math.sin(t*Math.PI*.75));
   for(let i=0;i<effects.length;i++)updateActors(effects[i],t,phase,local,i);
   for(let i=0;i<aux.length;i++){const a=aux[i];a.marker.visible=(cfg.actions[phase]==='record'||cfg.actions[phase]==='sample'||cfg.actions[phase]==='scan'||cfg.actions[phase]==='optics');a.marker.material.opacity=.22+.22*(.5+.5*Math.sin(t*2+i));if(a.type==='sample')a.marker.position.z=-.56+1.08*S(local)}
   renderer.render(scene,camera);frameCount++;
-  callbacks.frame?.({phase,time:t,progress:t/cfg.duration,reset:reset>.05,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles});
+  callbacks.frame?.({phase,uvExposure:product==='titan'&&phase<2&&reset<=.05,time:t,progress:t/cfg.duration,reset:reset>.05,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles});
  }
  function resize(){const r=canvas.getBoundingClientRect(),w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));if(w!==width||h!==height){width=w;height=h;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(state.inView&&!state.active)draw(state.time)}}
  function cancel(){if(loop!==null){cancelAnimationFrame(loop);loop=null}state.active=false;state.last=0}

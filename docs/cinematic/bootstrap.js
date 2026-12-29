@@ -4,8 +4,8 @@ const figures=[...document.querySelectorAll('[data-em-scene]')];
 let bundle;
 for(const fig of figures){
  const shell=fig.querySelector('[data-cinematic-shell]');if(!shell)continue;
- const canvas=shell.querySelector('canvas'),button=shell.querySelector('[data-cin-pause]'),replay=shell.querySelector('[data-cin-replay]'),slider=shell.querySelector('[data-cin-slider]'),label=shell.querySelector('[data-cin-label]'),progress=shell.querySelector('[data-cin-progress]'),fallback=fig.querySelector('[data-em-toggle]');
- let control=null,visible=false,failed=false,loading=false,paused=false,phase=-1,lastStats=0;
+ const uv=shell.querySelector('[data-cin-uv]');const canvas=shell.querySelector('canvas'),button=shell.querySelector('[data-cin-pause]'),replay=shell.querySelector('[data-cin-replay]'),slider=shell.querySelector('[data-cin-slider]'),label=shell.querySelector('[data-cin-label]'),progress=shell.querySelector('[data-cin-progress]'),fallback=fig.querySelector('[data-em-toggle]');
+ let control=null,visible=false,failed=false,loading=false,paused=false,phase=-1,uvState='',lastStats=0;
  function showFallback(reason,permanent=false){
   control?.dispose();control=null;fig.classList.remove('cinematic-active');shell.hidden=true;fig.dataset.cinematicState=reason;failed=permanent;loading=false;
  }
@@ -20,7 +20,7 @@ for(const fig of figures){
    if(!visible||preference.matches||document.hidden){loading=false;fig.dataset.cinematicState='fallback';return}
    shell.hidden=false;
    control=engine.createScene(canvas,fig.dataset.emScene,{frame:info=>{
-    const cfg=engine.recipes[fig.dataset.emScene];if(info.reset){if(phase!==3){phase=3;label.textContent='Illustration resets for the next cycle';}}
+    const cfg=engine.recipes[fig.dataset.emScene];if(uv){const active=info.uvExposure, next=info.reset?'LOOP RESET':active?'UV EXPOSURE · ILLUSTRATIVE':'WATER RINSE · AFTER UV';if(next!==uvState){uvState=next;uv.textContent=next;uv.classList.toggle('uv-active',active);fig.dataset.uvExposure=String(active)}}if(info.reset){if(phase!==3){phase=3;label.textContent='Illustration resets for the next cycle';}}
     else if(phase!==info.phase){phase=info.phase;label.textContent=cfg.steps[phase];}
     slider.setAttribute('aria-valuenow',String(Math.floor(info.progress*1000)));slider.setAttribute('aria-valuetext',info.reset?'Loop reset':cfg.steps[info.phase]);slider.querySelector('[data-cin-thumb]').style.left=(info.progress*100).toFixed(2)+'%';progress.style.width=(info.progress*100).toFixed(2)+'%';
     if(performance.now()-lastStats>500){lastStats=performance.now();fig.dataset.cinematicCalls=String(info.drawCalls);fig.dataset.cinematicTriangles=String(info.triangles);}
