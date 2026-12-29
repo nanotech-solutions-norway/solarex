@@ -44,9 +44,9 @@ with sync_playwright() as p:
     assert fig.locator('canvas').is_visible() and not fig.locator('.em-board').is_visible()
     btn=fig.locator('[data-cin-pause]');btn.click();assert btn.get_attribute('aria-pressed')=='true'
     if typ=='titan':
-     for n,uv in [(180,True),(500,True),(780,False)]:
+     for n,uv in [(180,False),(500,True),(780,False)]:
       scrub(fig,n);assert fig.get_attribute('data-uv-exposure')==str(uv).lower(),(path,w,n,fig.get_attribute('data-uv-exposure'))
-      label=fig.locator('[data-cin-uv]').inner_text();assert ('UV EXPOSURE' in label if uv else 'AFTER UV' in label)
+      label=fig.locator('[data-cin-uv]').inner_text();assert ('UV EXPOSURE' in label if uv else 'WATER FIRST' in label if n==180 else 'AFTER UV' in label)
       if w==390 and path in ('','titan/'):
        fig.locator('.cinematic-stage').screenshot(path=str(S/((path.replace('/','_') or 'home')+f'-{typ}-{n}.png')),animations='allow')
       uv_checks.append([path,w,n,uv])

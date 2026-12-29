@@ -13,3 +13,7 @@ Independent rebuild using the official npm package and esbuild command reproduce
 
 ## Coating-identity revision
 The previous bundle hash above belongs to PR #52. The separate Quartz and Titan variant scenes for Home, Technology and FAQ are now built from the updated engine.js and recipes.js. Three.js version/integrity and esbuild version unchanged. New bundle SHA-256 d618f2962c40814ca97304cb260fc4064be761e18b90faaab43ef9c6878495ee, independently reproduced byte-for-byte. See COATING-IDENTITY.md.
+
+## Water-first mechanism refinement
+The previous hash belongs to #53. New bundle SHA-256: 220de93c0a7362519fb66c19ecebd8268c22e703d841a71c7e4272849cd209d8.
+Pure trajectory module water-path.js is bundled locally; run `node docs/cinematic/test-water-path.mjs` for deterministic contact and timing regression. The same 8 product scenes share physical rules with distinct camera routes. Context scenes retain prior actions. No changes to product claim copy, provider integrations, form handling or production.
