@@ -34,7 +34,7 @@ export function createScene(canvas,key,callbacks={}){
  function box(parent,w,h,d,x,y,z,material,sh=false){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;parent.add(o);return o}
  function instanced(parent,g,m,matrices){const o=new THREE.InstancedMesh(g,m,matrices.length);matrices.forEach((p,i)=>o.setMatrixAt(i,M.makeTranslation(...p)));o.instanceMatrix.needsUpdate=true;o.receiveShadow=true;parent.add(o);return o}
  function panel(x,z,scale=1,tilt=0,role='sample'){
-  const g=new THREE.Group();g.position.set(x,.16,z);g.scale.setScalar(scale);g.rotation.x=tilt;main.add(g);
+  const g=new THREE.Group();g.position.set(x,.16,z);g.scale.setScalar(scale);if(macro){g.rotation.z=-.07;}else{g.rotation.x=tilt;}main.add(g); // product +X water path follows downhill slope
   box(g,8.76,.23,5.1,0,-.23,0,dark,true);box(g,8.74,.08,5.08,0,-.07,0,metal);
   const cell=[],bus=[],finger=[];
   // Module-scale context: 60 cells (10 x 6). Product view instead represents a magnified glass coupon over a single wafer region.
@@ -153,8 +153,8 @@ export function createScene(canvas,key,callbacks={}){
   f.water.forEach((o,i)=>{const spread=S((qq-.02-i*.025)/.23);o.visible=qq<.28&&qq>.02+i*.025;o.position.set(-2.4+i*2.35,(1-spread)*.28,-.6+(i%2)*1.3);o.scale.set(.20+spread*.46,.45*(1-spread)+.012,.20+spread*.46);o.material.color.set(0xc5edf8);o.material.transmission=.94;o.material.opacity=.82});
   f.rain.forEach(r=>rainMotion(r,qq,qq>.02&&qq<.22,true));
   f.film.visible=m.film>.025;
-  if(f.film.visible){const a=f.waterGeom.attributes.position;for(let i=0;i<a.count;i++){const u=(f.initial[i*3]+3.85)/7.7,z=f.initial[i*3+2],front=-3.85+7.7*m.wet;const x=-3.85+(front+3.85)*u;a.setXYZ(i,x,.012*Math.sin(x*6-t*5)+.01*Math.cos(z*7-t*4),z)}a.needsUpdate=true;f.waterGeom.computeVertexNormals();f.film.position.y=.028;f.filmMat.color.set(0xc0e8f5);f.filmMat.transmission=.72;f.filmMat.opacity=.36*(1-.66*m.rinse);}
-  for(let k=0;k<f.ripples.length;k++){const line=f.ripples[k];line.visible=f.film.visible;line.material.opacity=.22*(1-m.rinse);const a=line.geometry.attributes.position,z=-1.8+k*.72;for(let j=0;j<a.count;j++){const x=-3.85+7.7*m.wet*j/(a.count-1);a.setXYZ(j,x,.040+.004*Math.sin(x*5-t*3+k),z+.08*Math.sin(x*3-t*1.7+k))}a.needsUpdate=true;line.geometry.computeBoundingSphere()}
+  if(f.film.visible){const a=f.waterGeom.attributes.position;for(let i=0;i<a.count;i++){const u=(f.initial[i*3]+3.85)/7.7,z=f.initial[i*3+2],front=-3.85+7.7*m.wet+Math.sin(Math.PI*m.wet)*(.18*Math.sin(z*3.3+t*.8)+.08*Math.cos(z*7.4-t*.6));const x=-3.85+(front+3.85)*u;a.setXYZ(i,x,.012*Math.sin(x*6-t*5)+.01*Math.cos(z*7-t*4),z)}a.needsUpdate=true;f.waterGeom.computeVertexNormals();f.film.position.y=.028;f.filmMat.color.set(0xc0e8f5);f.filmMat.transmission=.72;f.filmMat.opacity=.36*(1-.66*m.rinse);}
+  for(let k=0;k<f.ripples.length;k++){const line=f.ripples[k];line.visible=f.film.visible;line.material.opacity=.22*(1-m.rinse);const a=line.geometry.attributes.position,z=-1.8+k*.72;for(let j=0;j<a.count;j++){const span=7.7*m.wet+Math.sin(Math.PI*m.wet)*(.18*Math.sin(z*3.3+t*.8)+.08*Math.cos(z*7.4-t*.6));const x=-3.85+span*j/(a.count-1);a.setXYZ(j,x,.040+.004*Math.sin(x*5-t*3+k),z+.08*Math.sin(x*3-t*1.7+k))}a.needsUpdate=true;line.geometry.computeBoundingSphere()}
   // Mineral grains stay put: no UV degradation of mineral dust.
   f.dust.forEach((d,i)=>{d.mesh.visible=i%5===0;d.mesh.position.set(d.x,d.size*.55,d.z)});
   f.molecules.forEach(o=>updateStain(o,m.react,m.rinse*m.react));
