@@ -243,3 +243,17 @@ body.rebuild-home.home-visual-refined #primary-nav.primary-nav a.rx-nav-cta:focu
   .home-visual-refined .rx-evidence-node { position:static; transform:none; width:auto; padding:1rem; background:#145a9e; border-radius:12px; font-size:1rem; }
   .home-visual-refined .rx-evidence-centre { grid-row:1; background:#81bafa; }
 }
+
+/* Shared navigation CTA: preserve readable contrast in normal, hover and keyboard focus states. */
+body.rebuild-home #primary-nav.primary-nav a.rx-nav-cta {
+  background: #61c7ff !important;
+  color: #021220 !important;
+  border: 1px solid #61c7ff !important;
+}
+body.rebuild-home #primary-nav.primary-nav a.rx-nav-cta:hover,
+body.rebuild-home #primary-nav.primary-nav a.rx-nav-cta:focus-visible {
+  background: #b2e6ff !important;
+  color: #021220 !important;
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
