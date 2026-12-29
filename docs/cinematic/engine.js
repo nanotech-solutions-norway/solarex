@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {recipes} from './recipes.js';
-import {quartzWater,quartzGrain,titanState} from './water-path.js';
+import {quartzWater,quartzGrain,titanState,quartzRainTrack,quartzRainGrain,organicResponse} from './water-path.js';
 export {recipes};
 const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),S=v=>{v=C(v);return v*v*(3-2*v)},L=(a,b,x)=>a+(b-a)*x;
 const v=x=>new THREE.Vector3(...x);
@@ -114,9 +114,12 @@ export function createScene(canvas,key,callbacks={}){
   for(let i=0;i<Math.round(22*detail);i++){const o=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),white);o.rotation.set(rand()*2,rand()*2,rand()*2);parent.add(o);salt.push({o,x:-3.5+rand()*7,z:-2.0+rand()*4,size:.005+rand()*.020})}
   // Roof runoff is downslope in local -Z; thin ribbons represent moving water, not arrows or dirt displacement.
   const rivulets=[];if(kind==='roof'){for(let j=0;j<5;j++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(44*3),3));const ix=[];for(let k=0;k<21;k++){let a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}geo.setIndex(ix);const material=mat(0xc1e9f4,.0,.08,{transparent:true,opacity:.54,depthWrite:false,side:THREE.DoubleSide,clearcoat:1});const mesh=new THREE.Mesh(geo,material);mesh.renderOrder=8;mesh.visible=false;parent.add(mesh);rivulets.push(mesh)}}
+  const quartzFlow=[],uvSpots=[];
+  if(product==='quartz'){for(let j=0;j<7;j++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(50*3),3));const ix=[];for(let k=0;k<24;k++){let n=k*2;ix.push(n,n+1,n+2,n+1,n+3,n+2)}geo.setIndex(ix);const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x9bdcf1,transparent:true,opacity:.20,depthWrite:false,side:THREE.DoubleSide}));mesh.renderOrder=5;mesh.visible=false;parent.add(mesh);quartzFlow.push(mesh)}}
+  if(product==='titan'){const pix=new Uint8Array(32*32*4);for(let y=0;y<32;y++)for(let x=0;x<32;x++){const u=(y*32+x)*4,r=Math.hypot((x-15.5)/15.5,(y-15.5)/15.5);pix[u]=198;pix[u+1]=160;pix[u+2]=255;pix[u+3]=Math.round(255*Math.pow(Math.max(0,1-r),1.6));}const glowMap=new THREE.DataTexture(pix,32,32,THREE.RGBAFormat);glowMap.needsUpdate=true;glowMap.magFilter=THREE.LinearFilter;for(const stain of molecules){const ring=new THREE.Mesh(new THREE.PlaneGeometry(.62,.62),new THREE.MeshBasicMaterial({map:glowMap,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));ring.rotation.x=-Math.PI/2;ring.renderOrder=9;ring.visible=false;parent.add(ring);uvSpots.push(ring)}}
   const scan=box(parent,.05,.025,4.5,0,.035,0,glow);scan.renderOrder=8;
   const brush=new THREE.Group();box(brush,.35,.17,3.65,0,.25,0,blue);for(let j=0;j<42;j++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.008,.012,.18,5),dark);b.position.set((j%3-1)*.09,.12,-1.7+Math.floor(j/3)*.26);brush.add(b)}parent.add(brush);
-  effects.push({P,soil,dust,water,film,filmMat,waterGeom,initial,ripples,rivulets,molecules,rays,uvPulses,glows,rain,salt,dews,scan,brush})
+  effects.push({P,soil,dust,water,film,filmMat,waterGeom,initial,ripples,rivulets,quartzFlow,uvSpots,molecules,rays,uvPulses,glows,rain,salt,dews,scan,brush})
  }
  const state={time:0,paused:false,inView:false,lost:false,destroyed:false,dragX:0,dragY:0,last:0,active:false};
  let width=1,height=1,frameCount=0,loop=null;
@@ -145,24 +148,30 @@ export function createScene(canvas,key,callbacks={}){
   // All primary actor states are deterministic from time. No attraction field, particle teleportation or reverse chemistry.
   [...f.rays,...f.uvPulses,...f.glows,...f.dews.map(x=>x.o),...f.rain.flatMap(x=>[x.o,x.ring]),...f.salt.map(x=>x.o),f.scan,f.brush].forEach(o=>o.visible=false);
   if(product==='quartz'){
-   f.film.visible=false;f.molecules.forEach(o=>o.g.visible=false);
-   f.dust.forEach((d,i)=>{const g=quartzGrain(qq,d,i);d.mesh.position.set(g.x,g.y,g.z);d.mesh.rotation.y=d.spin+(g.carried?g.x-d.x:0)*1.4;d.mesh.visible=g.visible});
-   f.water.forEach((o,i)=>{const w=quartzWater(qq,i);o.visible=w.visible;o.geometry=w.grounded?capGeo:waterGeo;o.position.set(w.x,w.altitude+.002+(w.grounded?0:w.height*.58),w.z);const damped=w.grounded?Math.exp(-Math.max(0,qq-.115-i*.021)*15)*Math.sin(Math.max(0,qq-.115-i*.021)*58):0;const wobble=1+.035*Math.sin(t*6+i*1.8)*Math.sin(Math.PI*C((qq-.07)/.73))+.095*damped;o.scale.set(w.radius*(w.grounded?1:.67),w.height*wobble*(w.grounded?1:.62),w.radius*(w.grounded?1:.67));const collected=f.dust.filter((d,j)=>quartzGrain(qq,d,j).carried&&Math.abs(d.z-w.z)<w.radius).length;const tint=C(collected/55)*.11;o.material.color.set(0xc3efff).lerp(new THREE.Color(0xb9aa8d),tint);o.material.roughness=.025+tint*.10;o.material.transmission=.95-tint*.25;o.material.opacity=.89;o.material.depthWrite=false});
+   f.film.visible=false;f.molecules.forEach(o=>o.g.visible=false);f.water.forEach(o=>o.visible=false);
+   // Fine rain streaks rather than large stationary or rolling water domes.
+   f.rain.forEach((r,i)=>{const u=(qq*7.6*r.speed+r.offset)%1,active=qq>.025&&qq<.79;r.o.visible=active&&u<.88;r.ring.visible=false;r.o.position.set(r.x-.09*(1-u),.045+1.7*(1-u),r.z);r.o.scale.set(.009+(i%3)*.002,.10+(i%3)*.03,.009+(i%3)*.002)});
+   f.quartzFlow.forEach((o,i)=>{const w=quartzRainTrack(qq,i),a=o.geometry.attributes.position,front=Math.min(w.front,4.28),tail=Math.max(w.tail,-4.22);o.visible=w.wet&&front>tail&&w.front>-4.22&&w.tail<4.28;if(!o.visible)return;
+    for(let j=0;j<25;j++){const f=j/24,x=L(tail,front,f),shape=Math.sqrt(C((w.front-x)/.15))*Math.sqrt(C((x-w.tail)/.10)),z=w.z,width=w.halfWidth*shape;a.setXYZ(j*2,x,.011,z-width);a.setXYZ(j*2+1,x,.011,z+width)}a.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere();o.material.opacity=.18+.04*Math.sin(t*2.2+i)});
+   f.dust.forEach((d,i)=>{const g=quartzRainGrain(qq,d,i);d.mesh.position.set(g.x,g.y,g.z);d.mesh.rotation.y=d.spin+(g.carried?g.x-d.x:0)*.4;d.mesh.visible=g.visible});
    return;
   }
   const m=titanState(qq);
-  // Rain arrives first and spreads over the polluted interface; UV is visibly off until phase 2.
-  f.water.forEach((o,i)=>{const spread=S((qq-.02-i*.025)/.23);o.visible=qq<.28&&qq>.02+i*.025;o.position.set(-2.4+i*2.35,(1-spread)*.28,-.6+(i%2)*1.3);o.scale.set(.20+spread*.46,.45*(1-spread)+.012,.20+spread*.46);o.material.color.set(0xc5edf8);o.material.transmission=.94;o.material.opacity=.82});
-  f.rain.forEach(r=>rainMotion(r,qq,qq>.02&&qq<.22,true));
+  // Wetting first: flat, calm film. No oscillatory geometry or animated ripple/wave lines.
+  f.water.forEach(o=>o.visible=false);
+  f.rain.forEach((r,i)=>{const u=(qq*6.7*r.speed+r.offset)%1;r.o.visible=qq>.02&&qq<.21&&u<.87;r.ring.visible=false;r.o.position.set(r.x,.035+1.55*(1-u),r.z);r.o.scale.set(.012,.10,.012)});
   f.film.visible=m.film>.025;
-  if(f.film.visible){const a=f.waterGeom.attributes.position;for(let i=0;i<a.count;i++){const u=(f.initial[i*3]+3.85)/7.7,z=f.initial[i*3+2],front=-3.85+7.7*m.wet+Math.sin(Math.PI*m.wet)*(.18*Math.sin(z*3.3+t*.8)+.08*Math.cos(z*7.4-t*.6));const x=-3.85+(front+3.85)*u;a.setXYZ(i,x,.012*Math.sin(x*6-t*5)+.01*Math.cos(z*7-t*4),z)}a.needsUpdate=true;f.waterGeom.computeVertexNormals();f.film.position.y=.028;f.filmMat.color.set(0xc0e8f5);f.filmMat.transmission=.72;f.filmMat.opacity=.36*(1-.66*m.rinse);}
-  for(let k=0;k<f.ripples.length;k++){const line=f.ripples[k];line.visible=f.film.visible;line.material.opacity=.22*(1-m.rinse);const a=line.geometry.attributes.position,z=-1.8+k*.72;for(let j=0;j<a.count;j++){const span=7.7*m.wet+Math.sin(Math.PI*m.wet)*(.18*Math.sin(z*3.3+t*.8)+.08*Math.cos(z*7.4-t*.6));const x=-3.85+span*j/(a.count-1);a.setXYZ(j,x,.040+.004*Math.sin(x*5-t*3+k),z+.08*Math.sin(x*3-t*1.7+k))}a.needsUpdate=true;line.geometry.computeBoundingSphere()}
-  // Mineral grains stay put: no UV degradation of mineral dust.
+  if(f.film.visible){const a=f.waterGeom.attributes.position;for(let i=0;i<a.count;i++){const u=(f.initial[i*3]+3.85)/7.7,z=f.initial[i*3+2],front=-3.85+7.7*m.wet+.12*Math.sin(Math.PI*m.wet)*Math.sin(z*3.1);const x=-3.85+(front+3.85)*u;a.setXYZ(i,x,0,z)}a.needsUpdate=true;f.waterGeom.computeVertexNormals();f.film.position.y=.020;f.filmMat.color.set(0xb5dfee);f.filmMat.transmission=.76;f.filmMat.opacity=.30*(1-.58*m.rinse);}
+  f.ripples.forEach(line=>line.visible=false);
+  // Mineral grains do not react. Organic islands remain fixed until the rinse; UV-driven visible change happens BEFORE water removes products.
   f.dust.forEach((d,i)=>{d.mesh.visible=i%5===0;d.mesh.position.set(d.x,d.size*.55,d.z)});
-  f.molecules.forEach(o=>updateStain(o,m.react,m.rinse*m.react));
-  f.rays.forEach((o,i)=>{o.visible=m.uv;o.position.y=1.5+Math.sin(t*2+i*.31)*.22});
-  f.uvPulses.forEach((o,i)=>{o.visible=m.uv;const r=f.rays[i],u=(t*.48+i*.137)%1;o.position.set(r.position.x+(u-.5)*-.69,2.48-2.25*u,r.position.z)});
-  f.glows.forEach((o,i)=>{const a=f.molecules[i%f.molecules.length];o.visible=m.uv&&!!a&&i%2===0;if(a){o.scale.setScalar(.013);o.position.set(a.x+.08*Math.sin(i+t*1.9),.035+.018*Math.abs(Math.sin(t*1.8+i*.4)),a.z+.08*Math.cos(i+t*1.8))}});
+  f.molecules.forEach((o,i)=>{const st=organicResponse(qq,i),p=st.p,drift=st.drift*p,x=L(o.x,5.6,drift);o.g.visible=x<4.95&&drift<.98;o.g.position.set(x,.031,o.z);o.parts.forEach((r,j)=>{const disperse=.11*p*(j===0?.1:1),scale=Math.max(.035,1-p*(j===0?.93:.80));r.patch.position.set(r.ox+Math.cos(r.angle)*disperse,.002+j*.0007,r.oz+Math.sin(r.angle)*disperse);r.patch.scale.set(scale*1.4,1,scale*1.4);r.patch.material.color.set(0x947047).lerp(new THREE.Color(0xdec69f),p*.82);r.patch.material.opacity=(.95*(1-.78*p))*(1-.3*drift);r.patch.visible=true});
+    const ring=f.uvSpots[i];ring.visible=st.uv&&i%3===0;ring.position.set(o.x,.045,o.z);ring.scale.setScalar(.75+.45*(1-p));ring.material.opacity=.20+.32*st.flash;});
+  // Aim violet explanatory light shafts at fixed organic sites instead of a disconnected generic beam.
+  f.rays.forEach((o,i)=>{const a=f.molecules[(i*3)%f.molecules.length];o.visible=m.uv;if(!a)return;const target=new THREE.Vector3(a.x,.045,a.z),src=new THREE.Vector3(a.x-1.08,1.88,a.z-.14),dir=src.clone().sub(target);o.position.copy(src).add(target).multiplyScalar(.5);o.scale.y=dir.length()/2.1;o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize())});
+  f.uvPulses.forEach((o,i)=>{const a=f.molecules[(i*3)%f.molecules.length],u=(t*.55+i*.137)%1;o.visible=m.uv;if(a)o.position.set(a.x-1.08*(1-u),.045+1.835*(1-u),a.z-.14*(1-u));});
+  f.glows.forEach(o=>o.visible=false);
+
  }
  function updateActors(f,t,phase,local,pi){
   if(product==='quartz'||product==='titan'){updateProductActors(f,t,phase,product);return;}
@@ -214,7 +223,7 @@ export function createScene(canvas,key,callbacks={}){
   const q=t/cfg.duration;let phase=Math.min(2,Math.floor(q*3)),local=(q*3)-phase;
   let from=phase===0?0:phase-1,to=phase;const mix=S(local*1.45),reset=S((q-.91)/.09);
   let cp=v(cfg.cam[from]).lerp(v(cfg.cam[to]),mix),fp=v(cfg.focus[from]).lerp(v(cfg.focus[to]),mix);
-  if(macro){const zoom=S((q-.04)/.22)*(1-S((q-.74)/.17));let x=product==='quartz'?C(quartzWater(q,1).x,-3.15,3.15):0;fp.x=L(fp.x,x,zoom*.72);const offset=cp.clone().sub(fp);cp.copy(fp).add(offset.multiplyScalar(1-.27*zoom));cp.x=L(cp.x,x+2.65,zoom*.29);cp.y=L(cp.y,1.58,zoom*.42);}
+  if(macro){const zoom=S((q-.04)/.22)*(1-S((q-.74)/.17));let x=product==='quartz'?C(quartzRainTrack(q,3).front,-3.15,3.15):0;fp.x=L(fp.x,x,zoom*.72);const offset=cp.clone().sub(fp);cp.copy(fp).add(offset.multiplyScalar(1-.27*zoom));cp.x=L(cp.x,x+2.65,zoom*.29);cp.y=L(cp.y,1.58,zoom*.42);}
   if(!macro&&['coast','desert','gcc','wear','season','roof','inspection'].includes(kind)){const zoom=S((q-.14)/.28)*(1-S((q-.79)/.12));const off=cp.clone().sub(fp);cp.copy(fp).add(off.multiplyScalar(1-.24*zoom))}if(reset>0){cp.lerp(v(cfg.cam[0]),reset);fp.lerp(v(cfg.focus[0]),reset)}
   // Camera always returns to its original view; physical process itself is not run backwards.
   const fit=camera.aspect<1.4?1.20:1;cp.multiplyScalar(fit);cp.x+=state.dragX+.055*Math.sin(q*2*Math.PI);cp.y=Math.max(macro?.85:1.4,cp.y+state.dragY+.035*Math.sin(q*2*Math.PI));
