@@ -190,3 +190,7 @@ body.proof-page {
   }
   .proof-page .proof-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved reference background for test preview. */
+.proof-page .proof-hero-visual.reference-hero { background: #071424 url("../img/proof-results/proof-hero-evidence.webp") center / cover no-repeat; pointer-events: none; }
+.proof-page .proof-hero-visual.reference-hero::after { content: none !important; display: none !important; }

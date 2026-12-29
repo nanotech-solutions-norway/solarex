@@ -11,7 +11,7 @@
     "SolarEX Titan Edition - Application Instructions"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-FAQ-HERO-001","section":"Hero","status":"PENDING_VISUAL_INSERTION","manual_asset_tag":"MANUAL-ASSET-FAQ-HERO-001","target_path":"assets/img/faq/faq-hero-quartz-titan.webp"},
+    {"placeholder_id":"VIS-FAQ-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-FAQ-HERO-001","target_path":"assets/img/faq/faq-hero-quartz-titan.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":"assets/img/faq/faq-hero-questions.webp","preview_background":null,"preview_asset_class":"REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS","publication_status":"PRODUCTION_HOLD","preview_asset_sha256":"aaa7a27f9efe35a70036cabf1277f1d5bab4d6848a308cda58ddfd69179f2c56"},
     {"placeholder_id":"VIS-FAQ-PRINCIPLE-001","section":"FAQ principle","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-PRINCIPLE-001","target_path":"assets/img/faq/faq-principle.webp"},
     {"placeholder_id":"VIS-FAQ-QUICK-ANSWERS-001","section":"Quick answers","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-QUICK-ANSWERS-001","target_path":"assets/img/faq/faq-quick-answers.webp"},
     {"placeholder_id":"VIS-FAQ-QUARTZ-001","section":"Quartz FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-FAQ-QUARTZ-001","target_path":"assets/img/faq/faq-quartz.webp"},

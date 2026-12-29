@@ -550,3 +550,7 @@ body.documentation-page {
     min-width: 0 !important;
   }
 }
+
+/* Approved reference background for test preview. */
+.documentation-page .doc-hero-visual.reference-hero { background: #071424 url("../img/documentation/documentation-hero-technical-files.webp") center / cover no-repeat; pointer-events: none; }
+.documentation-page .doc-hero-visual.reference-hero::after { content: none !important; display: none !important; }

@@ -153,3 +153,7 @@ body.faq-page {
   .faq-page details p { padding: 0 0.9rem 0.95rem; font-size: 0.9rem; line-height: 1.55; }
   .faq-page .faq-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved reference background for test preview. */
+.faq-page .faq-hero-visual.reference-hero { background: #071424 url("../img/faq/faq-hero-questions.webp") center / cover no-repeat; pointer-events: none; }
+.faq-page .faq-hero-visual.reference-hero::after { content: none !important; display: none !important; }

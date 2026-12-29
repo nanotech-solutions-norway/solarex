@@ -15,7 +15,7 @@
     "SolarEX_Admin_Dashboard_Blueprint"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-REVIEW-HERO-001","section":"Hero","status":"PENDING_VISUAL_INSERTION","manual_asset_tag":"MANUAL-ASSET-REVIEW-HERO-001","target_path":"assets/img/technical-review/review-hero-pilot-assessment.webp"},
+    {"placeholder_id":"VIS-REVIEW-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-REVIEW-HERO-001","target_path":"assets/img/technical-review/review-hero-pilot-assessment.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":null,"preview_background":"#1f2733","preview_asset_class":"SOURCE_GUIDED_PLAIN_BACKGROUND","publication_status":"PRODUCTION_HOLD"},
     {"placeholder_id":"VIS-REVIEW-PRINCIPLE-001","section":"Review principle","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-REVIEW-PRINCIPLE-001","target_path":"assets/img/technical-review/review-principle.webp"},
     {"placeholder_id":"VIS-REVIEW-ROUTES-001","section":"Review routes","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-REVIEW-ROUTES-001","target_path":"assets/img/technical-review/review-routes.webp"},
     {"placeholder_id":"VIS-REVIEW-WORKFLOW-001","section":"Review workflow","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-REVIEW-WORKFLOW-001","target_path":"assets/img/technical-review/review-workflow.webp"},

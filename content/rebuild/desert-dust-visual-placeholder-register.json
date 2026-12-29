@@ -9,10 +9,16 @@
       "section": "Hero",
       "role": "Desert and dust PV glass visual",
       "required_visual": "PV modules in dry dusty/desert operating environment with technical SolarEX overlay",
-      "source_status": "pending_manual_asset",
+      "source_status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
       "target_asset": "assets/img/applications/desert-dust-hero.webp",
       "alt_text": "SolarEX desert and dust PV glass application route",
-      "fallback": "Dark technical placeholder with VIS-DESERT-HERO-001 tag"
+      "fallback": "Dark technical placeholder with VIS-DESERT-HERO-001 tag",
+      "prior_visual_status": "pending_manual_asset",
+      "preview_asset_path": "assets/img/concepts/vis-desert-hero-001.svg",
+      "preview_background": null,
+      "preview_asset_class": "ORIGINAL_VECTOR_NOT_SITE_EVIDENCE",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "bd468e46c2fddad9f8765ce5d9856a32b8b2b815a5f15a910e5b037b50ed0539"
     },
     {
       "placeholder_id": "VIS-DESERT-PRINCIPLE-001",

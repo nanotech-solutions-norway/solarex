@@ -9,7 +9,7 @@
     "SolarEX Titan Edition - Application Instructions v 2.8"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-TITAN-HERO-001","section":"Hero","status":"PENDING_VISUAL_INSERTION","manual_asset_tag":"MANUAL-ASSET-TITAN-HERO-001","target_path":"assets/img/titan/titan-hero-active-tio2.webp"},
+    {"placeholder_id":"VIS-TITAN-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-TITAN-HERO-001","target_path":"assets/img/titan/titan-hero-active-tio2.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":"assets/img/titan/titan-hero-active-tio2.webp","preview_background":null,"preview_asset_class":"REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS","publication_status":"PRODUCTION_HOLD","preview_asset_sha256":"dfb80936eb07c8765dfda56efd15ad98c5944904c50cbb307b2152e1fb47c868"},
     {"placeholder_id":"VIS-TITAN-PATHWAY-001","section":"Active pathway","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TITAN-PATHWAY-001","target_path":"assets/img/titan/titan-active-pathway.webp"},
     {"placeholder_id":"VIS-TITAN-MECHANISM-001","section":"How Titan works","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TITAN-MECHANISM-001","target_path":"assets/img/titan/titan-mechanism.webp"},
     {"placeholder_id":"VIS-TITAN-TECHNICAL-PROFILE-001","section":"Technical profile","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TITAN-TECHNICAL-PROFILE-001","target_path":"assets/img/titan/titan-technical-profile.webp"},

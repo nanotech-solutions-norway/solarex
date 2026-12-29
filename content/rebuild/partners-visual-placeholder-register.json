@@ -9,10 +9,16 @@
       "section": "Hero",
       "role": "Commercial partner hero visual",
       "required_visual": "Regional PV partner network / channel-development visual with SolarEX technical-commercial treatment",
-      "source_status": "pending_manual_asset",
+      "source_status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
       "target_asset": "assets/img/partners/partners-hero-network.webp",
       "alt_text": "SolarEX partner network visual for regional PV glass surface-engineering distribution and project routing",
-      "fallback": "Dark technical placeholder with VIS-PARTNERS-HERO-001 tag"
+      "fallback": "Dark technical placeholder with VIS-PARTNERS-HERO-001 tag",
+      "prior_visual_status": "pending_manual_asset",
+      "preview_asset_path": "assets/img/concepts/vis-partners-hero-001.svg",
+      "preview_background": null,
+      "preview_asset_class": "ORIGINAL_VECTOR_NOT_SITE_EVIDENCE",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "16c011c162c92d3c1a73068e8bc6c239f39a95d44c932935add6cdb9ed8e2d34"
     },
     {
       "placeholder_id": "VIS-PARTNERS-PRINCIPLE-001",

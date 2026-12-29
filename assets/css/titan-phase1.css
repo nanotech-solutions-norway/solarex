@@ -190,3 +190,7 @@ body.titan-page {
   }
   .titan-page .titan-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Approved reference background for test preview. */
+.titan-page .titan-hero-visual.reference-hero { background: #071424 url("../img/titan/titan-hero-active-tio2.webp") center / cover no-repeat; pointer-events: none; }
+.titan-page .titan-hero-visual.reference-hero::after { content: none !important; display: none !important; }

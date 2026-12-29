@@ -12,7 +12,7 @@
     "SolarEX - Titan - PV3 Experts - Solar Module Study.pdf"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-PROJECTS-HERO-001","section":"Hero","status":"PENDING_VISUAL_INSERTION","manual_asset_tag":"MANUAL-ASSET-PROJECTS-HERO-001","target_path":"assets/img/projects/projects-hero-pilot-review.webp"},
+    {"placeholder_id":"VIS-PROJECTS-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-PROJECTS-HERO-001","target_path":"assets/img/projects/projects-hero-pilot-review.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":"assets/img/projects/projects-hero-pilot-review.webp","preview_background":null,"preview_asset_class":"REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS","publication_status":"PRODUCTION_HOLD","preview_asset_sha256":"c4933776426f8d6df81bd3b22bd8804ef81a1ca53220bbc7eca30a31a51fa8c4"},
     {"placeholder_id":"VIS-PROJECTS-PRINCIPLE-001","section":"Project principle","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-PRINCIPLE-001","target_path":"assets/img/projects/projects-principle.webp"},
     {"placeholder_id":"VIS-PROJECTS-ROUTES-001","section":"Project routes","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-ROUTES-001","target_path":"assets/img/projects/projects-routes.webp"},
     {"placeholder_id":"VIS-PROJECTS-WORKFLOW-001","section":"Project workflow","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-PROJECTS-WORKFLOW-001","target_path":"assets/img/projects/projects-workflow.webp"},

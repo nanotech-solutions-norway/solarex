@@ -199,3 +199,7 @@ body.technical-review-page {
 
 /* Keep the inquiry heading below the fixed mobile navigation on anchor jumps. */
 .technical-review-page #review-form { scroll-margin-top: 88px; }
+
+/* Approved reference background for test preview. */
+.technical-review-page .review-hero-visual.reference-hero { background: #1f2733; pointer-events: none; }
+.technical-review-page .review-hero-visual.reference-hero::after { content: none !important; display: none !important; }
