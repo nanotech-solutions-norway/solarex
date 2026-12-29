@@ -118,7 +118,7 @@ function prepareCandidate(source = root) {
   return summary;
 }
 if (require.main === module) {
-  for(const script of ['route-check.js','seo-check.js','link-check.js']) {
+  for(const script of ['route-check.js','seo-check.js','link-check.js','contact-check.js']) {
     execFileSync(process.execPath,[path.join(__dirname,script)],{stdio:['ignore',2,2]});
   }
   console.log(JSON.stringify(prepareCandidate(),null,2));

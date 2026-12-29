@@ -16,7 +16,7 @@ The current deployment workflow builds the preview from the main working tree, e
 ## Runtime
 
 - Static GitHub Pages-compatible website
-- Contact, technical-review and partner forms remain disabled in the preview; use the approved email route until backend qualification.
+- The public contact, technical-review, partner and documentation routes use the approved email address. No form submission or public admin navigation is included. Backend activation remains separately gated.
 - No credentials or private backend configuration included
 - ROI calculator is a frontend screening tool
 - Visual and source-claim acceptance remain separate from static route QA.

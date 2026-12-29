@@ -196,3 +196,6 @@ body.technical-review-page {
   .technical-review-page .review-hero-panel { padding: 0.88rem !important; border-radius: 14px !important; }
   .technical-review-page .review-final-route { padding: 2.65rem 0 !important; }
 }
+
+/* Keep the inquiry heading below the fixed mobile navigation on anchor jumps. */
+.technical-review-page #review-form { scroll-margin-top: 88px; }
