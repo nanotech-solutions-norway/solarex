@@ -9,17 +9,128 @@
     "SolarEX-pres/SolarEX-Technology-or-SolarEX-Quartz-and-Titan.pdf"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-TECH-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-TECH-HERO-001","target_path":"assets/img/technology/technology-hero-surface-science.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":"assets/img/technology/technology-hero-surface-science.webp","preview_background":null,"preview_asset_class":"REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS","publication_status":"PRODUCTION_HOLD","preview_asset_sha256":"8d11eeaa916e5cfc7f84da2c1f6b596c7234f74379926a2cb4563ed864c3b922"},
-    {"placeholder_id":"VIS-TECH-PRINCIPLE-001","section":"Engineering principle","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-PRINCIPLE-001","target_path":"assets/img/technology/technology-engineering-principle.webp"},
-    {"placeholder_id":"VIS-TECH-PATHWAYS-001","section":"Platform overview","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-PATHWAYS-001","target_path":"assets/img/technology/technology-two-pathways.webp"},
-    {"placeholder_id":"VIS-TECH-COMPARISON-001","section":"Mechanism comparison","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-COMPARISON-001","target_path":"assets/img/technology/technology-mechanism-comparison.webp"},
-    {"placeholder_id":"VIS-TECH-SURFACE-SCIENCE-001","section":"Surface science","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-SURFACE-SCIENCE-001","target_path":"assets/img/technology/technology-surface-science.webp"},
-    {"placeholder_id":"VIS-TECH-DEEP-DIVE-001","section":"Product deep dive","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-DEEP-DIVE-001","target_path":"assets/img/technology/technology-product-deep-dive.webp"},
-    {"placeholder_id":"VIS-TECH-UV-DECISION-001","section":"UV dependency","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-UV-DECISION-001","target_path":"assets/img/technology/technology-uv-decision.webp"},
-    {"placeholder_id":"VIS-TECH-APPLICATION-001","section":"Application engineering","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-APPLICATION-001","target_path":"assets/img/technology/technology-application-engineering.webp"},
-    {"placeholder_id":"VIS-TECH-EVIDENCE-001","section":"Evidence framework","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-EVIDENCE-001","target_path":"assets/img/technology/technology-evidence-framework.webp"},
-    {"placeholder_id":"VIS-TECH-VALIDATION-001","section":"Validation methodology","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-VALIDATION-001","target_path":"assets/img/technology/technology-validation-methodology.webp"},
-    {"placeholder_id":"VIS-TECH-DECISION-TABLE-001","section":"Decision reference","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-DECISION-TABLE-001","target_path":"assets/img/technology/technology-decision-table.webp"},
-    {"placeholder_id":"VIS-TECH-FAQ-001","section":"FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-TECH-FAQ-001","target_path":"assets/img/technology/technology-faq.webp"}
+    {
+      "placeholder_id": "VIS-TECH-HERO-001",
+      "section": "Hero",
+      "status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-HERO-001",
+      "target_path": "assets/img/technology/technology-hero-surface-science.webp",
+      "prior_visual_status": "PENDING_VISUAL_INSERTION",
+      "preview_asset_path": "assets/img/technology/technology-hero-surface-science.webp",
+      "preview_background": null,
+      "preview_asset_class": "REFERENCE_PHOTO_OWNER_CONFIRMED_RIGHTS",
+      "publication_status": "PRODUCTION_HOLD",
+      "preview_asset_sha256": "8d11eeaa916e5cfc7f84da2c1f6b596c7234f74379926a2cb4563ed864c3b922"
+    },
+    {
+      "placeholder_id": "VIS-TECH-PRINCIPLE-001",
+      "section": "Engineering principle",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-PRINCIPLE-001",
+      "target_path": "assets/img/technology/technology-engineering-principle.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-PATHWAYS-001",
+      "section": "Platform overview",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-PATHWAYS-001",
+      "target_path": "assets/img/technology/technology-two-pathways.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-COMPARISON-001",
+      "section": "Mechanism comparison",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-COMPARISON-001",
+      "target_path": "assets/img/technology/technology-mechanism-comparison.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-SURFACE-SCIENCE-001",
+      "section": "Surface science",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-SURFACE-SCIENCE-001",
+      "target_path": "assets/img/technology/technology-surface-science.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-DEEP-DIVE-001",
+      "section": "Product deep dive",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-DEEP-DIVE-001",
+      "target_path": "assets/img/technology/technology-product-deep-dive.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-UV-DECISION-001",
+      "section": "UV dependency",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-UV-DECISION-001",
+      "target_path": "assets/img/technology/technology-uv-decision.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-APPLICATION-001",
+      "section": "Application engineering",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-APPLICATION-001",
+      "target_path": "assets/img/technology/technology-application-engineering.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-EVIDENCE-001",
+      "section": "Evidence framework",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-EVIDENCE-001",
+      "target_path": "assets/img/technology/technology-evidence-framework.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-VALIDATION-001",
+      "section": "Validation methodology",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-VALIDATION-001",
+      "target_path": "assets/img/technology/technology-validation-methodology.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-DECISION-TABLE-001",
+      "section": "Decision reference",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-DECISION-TABLE-001",
+      "target_path": "assets/img/technology/technology-decision-table.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-TECH-FAQ-001",
+      "section": "FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-TECH-FAQ-001",
+      "target_path": "assets/img/technology/technology-faq.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    }
   ]
 }

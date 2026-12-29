@@ -13,12 +13,74 @@
     "Current user correction: public email info@solarex.no"
   ],
   "placeholders": [
-    {"placeholder_id":"VIS-CONTACT-HERO-001","section":"Hero","status":"OWNER_APPROVED_PREVIEW_CANDIDATE","manual_asset_tag":"MANUAL-ASSET-CONTACT-HERO-001","target_path":"assets/img/contact/contact-hero-routing.webp","prior_visual_status":"PENDING_VISUAL_INSERTION","preview_asset_path":null,"preview_background":"#1f2733","preview_asset_class":"SOURCE_GUIDED_PLAIN_BACKGROUND","publication_status":"PRODUCTION_HOLD"},
-    {"placeholder_id":"VIS-CONTACT-PRINCIPLE-001","section":"Contact principle","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-CONTACT-PRINCIPLE-001","target_path":"assets/img/contact/contact-principle.webp"},
-    {"placeholder_id":"VIS-CONTACT-ROUTES-001","section":"Contact routes","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-CONTACT-ROUTES-001","target_path":"assets/img/contact/contact-routes.webp"},
-    {"placeholder_id":"VIS-CONTACT-FORM-001","section":"Form preview","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-CONTACT-FORM-001","target_path":"assets/img/contact/contact-form-preview.webp"},
-    {"placeholder_id":"VIS-CONTACT-INPUTS-001","section":"Useful information","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-CONTACT-INPUTS-001","target_path":"assets/img/contact/contact-inputs.webp"},
-    {"placeholder_id":"VIS-CONTACT-BACKEND-001","section":"Backend status","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-CONTACT-BACKEND-001","target_path":"assets/img/contact/contact-backend-status.webp"},
-    {"placeholder_id":"VIS-CONTACT-FAQ-001","section":"FAQ","status":"STRUCTURE_ONLY","manual_asset_tag":"MANUAL-ASSET-CONTACT-FAQ-001","target_path":"assets/img/contact/contact-faq.webp"}
+    {
+      "placeholder_id": "VIS-CONTACT-HERO-001",
+      "section": "Hero",
+      "status": "OWNER_APPROVED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-CONTACT-HERO-001",
+      "target_path": "assets/img/contact/contact-hero-routing.webp",
+      "prior_visual_status": "PENDING_VISUAL_INSERTION",
+      "preview_asset_path": null,
+      "preview_background": "#1f2733",
+      "preview_asset_class": "SOURCE_GUIDED_PLAIN_BACKGROUND",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-CONTACT-PRINCIPLE-001",
+      "section": "Contact principle",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-CONTACT-PRINCIPLE-001",
+      "target_path": "assets/img/contact/contact-principle.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-CONTACT-ROUTES-001",
+      "section": "Contact routes",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-CONTACT-ROUTES-001",
+      "target_path": "assets/img/contact/contact-routes.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-CONTACT-FORM-001",
+      "section": "Form preview",
+      "status": "STRUCTURE_ONLY",
+      "manual_asset_tag": "MANUAL-ASSET-CONTACT-FORM-001",
+      "target_path": "assets/img/contact/contact-form-preview.webp"
+    },
+    {
+      "placeholder_id": "VIS-CONTACT-INPUTS-001",
+      "section": "Useful information",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-CONTACT-INPUTS-001",
+      "target_path": "assets/img/contact/contact-inputs.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-CONTACT-BACKEND-001",
+      "section": "Backend status",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-CONTACT-BACKEND-001",
+      "target_path": "assets/img/contact/contact-backend-status.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    },
+    {
+      "placeholder_id": "VIS-CONTACT-FAQ-001",
+      "section": "FAQ",
+      "status": "NATIVE_RENDERED_PREVIEW_CANDIDATE",
+      "manual_asset_tag": "MANUAL-ASSET-CONTACT-FAQ-001",
+      "target_path": "assets/img/contact/contact-faq.webp",
+      "prior_visual_status": "STRUCTURE_ONLY",
+      "preview_asset_class": "EXISTING_NATIVE_CONTENT",
+      "publication_status": "PRODUCTION_HOLD"
+    }
   ]
 }
