@@ -7,36 +7,47 @@ const v=x=>new THREE.Vector3(...x);
 function seed(n){return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
 const random=key=>seed([...key].reduce((a,c)=>(Math.imul(31,a)+c.charCodeAt(0))>>>0,23847));
 export function createScene(canvas,key,callbacks={}){
- const cfg=recipes[key];if(!cfg)throw Error('Unknown stage');const product=cfg.product||key;
+ const cfg=recipes[key];if(!cfg)throw Error('Unknown stage');const product=cfg.product||key,macro=product==='quartz'||product==='titan';
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  let renderer=new THREE.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});
  renderer.setClearColor(cfg.back);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.transmissionResolutionScale=.6;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.transmissionResolutionScale=macro?.85:.65;
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.055,100);scene.fog=new THREE.FogExp2(cfg.back,.021);
  const pmrem=new THREE.PMREMGenerator(renderer),env=new THREE.Scene();env.background=new THREE.Color(0x101d30);
  function softbox(p,s,c){let o=new THREE.Mesh(new THREE.BoxGeometry(...s),new THREE.MeshBasicMaterial({color:c}));o.position.set(...p);env.add(o)}
- softbox([0,7,1],[11,.2,6],0xffffff);softbox([-7,2,2],[.2,5,9],0x8ab9ff);softbox([5,3,-5],[.4,4,8],0xeaf7ff);softbox([0,2,7],[5,4,.2],0x25465c);
+ softbox([0,7,1],[10,.15,4],0xffffff);softbox([-7,2,2],[.15,4,8],0x9dc5f1);softbox([5,3,-5],[.3,3.5,8],0xf1f6ff);softbox([0,2,7],[5,3,.15],0x52718a);
  const envRT=pmrem.fromScene(env,.04);scene.environment=envRT.texture;pmrem.dispose();env.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});
- const hemi=new THREE.HemisphereLight(0xd5eaff,0x0b1528,1.2);scene.add(hemi);
+ const hemi=new THREE.HemisphereLight(0xdbe8f0,0x111b25,1.05);scene.add(hemi);
  const sun=new THREE.DirectionalLight(0xe8f4ff,2.5);sun.position.set(-5,9,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-12;sun.shadow.camera.right=12;sun.shadow.camera.top=10;sun.shadow.camera.bottom=-10;sun.shadow.bias=-.0005;scene.add(sun);
- const fill=new THREE.DirectionalLight(cfg.accent,1.7);fill.position.set(7,3,-5);scene.add(fill);
- const rim=new THREE.PointLight(0x9cefff,12,26,2);rim.position.set(-5,2,2);scene.add(rim);
+ const fill=new THREE.DirectionalLight(0xd7e9f7,1.2);fill.position.set(7,3,-5);scene.add(fill);
+ const rim=new THREE.PointLight(0xc3e4fa,9,26,2);rim.position.set(-5,2,2);scene.add(rim);
  const mat=(c,m=.2,r=.45,more={})=>new THREE.MeshPhysicalMaterial({color:c,metalness:m,roughness:r,...more});
  const dark=mat(0x070f19,.15,.44),metal=mat(0xa8bdcc,.88,.22),glass=mat(0x4f8bb7,.015,.035,{transmission:.92,thickness:.025,ior:1.46,transparent:true,opacity:.32,clearcoat:1,clearcoatRoughness:.04,depthWrite:false}),coat=mat(cfg.accent,.02,.17,{transparent:true,opacity:.065,clearcoat:1,depthWrite:false});
- const cellsMat=mat(0x102e59,.35,.29,{clearcoat:.7,clearcoatRoughness:.11}),wire=mat(0xb1c7cf,.75,.28),edge=mat(0x315d72,.55,.2,{emissive:0x0b6170,emissiveIntensity:.2});
+ // Original deterministic micro-texture: subtle wafer grain, not a copied image.
+ const texRand=random('pv-texture'),pix=new Uint8Array(256*256*4);for(let i=0;i<256*256;i++){const x=i%256,y=Math.floor(i/256),j=i*4,k=texRand(),stri=.035*Math.sin(x*.17+y*.031),v=.90+.10*k+stri;pix[j]=Math.round(28*v);pix[j+1]=Math.round(51*v);pix[j+2]=Math.round(83*v);pix[j+3]=255;}
+ const waferMap=new THREE.DataTexture(pix,256,256,THREE.RGBAFormat);waferMap.colorSpace=THREE.SRGBColorSpace;waferMap.magFilter=THREE.LinearFilter;waferMap.minFilter=THREE.LinearMipmapLinearFilter;waferMap.generateMipmaps=true;waferMap.needsUpdate=true;
+ const cellsMat=mat(0xffffff,.16,.33,{map:waferMap,clearcoat:.55,clearcoatRoughness:.13}),wire=mat(macro?0x526c80:0xb1bec6,macro?.18:.68,macro?.61:.31),edge=mat(0x405967,.65,.27);
  const floorMat=mat(cfg.kind==='desert'||cfg.kind==='gcc'?0x211d22:0x040b14,.12,.58);
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(150,150),floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.65;floor.receiveShadow=true;scene.add(floor);
- const grid=new THREE.GridHelper(38,76,0x16435c,0x17334a);grid.position.y=-.643;grid.material.opacity=.16;grid.material.transparent=true;scene.add(grid);
+ const grid=new THREE.GridHelper(38,76,0x16435c,0x17334a);grid.position.y=-.643;grid.material.opacity=.065;grid.material.transparent=true;scene.add(grid);
  const M=new THREE.Matrix4(),rand=random(key),main=new THREE.Group();scene.add(main);
  function box(parent,w,h,d,x,y,z,material,sh=false){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;parent.add(o);return o}
  function instanced(parent,g,m,matrices){const o=new THREE.InstancedMesh(g,m,matrices.length);matrices.forEach((p,i)=>o.setMatrixAt(i,M.makeTranslation(...p)));o.instanceMatrix.needsUpdate=true;o.receiveShadow=true;parent.add(o);return o}
  function panel(x,z,scale=1,tilt=0,role='sample'){
   const g=new THREE.Group();g.position.set(x,.16,z);g.scale.setScalar(scale);g.rotation.x=tilt;main.add(g);
   box(g,8.76,.23,5.1,0,-.23,0,dark,true);box(g,8.74,.08,5.08,0,-.07,0,metal);
-  const cell=[],bus=[],finger=[];for(let i=0;i<6;i++)for(let k=0;k<4;k++){const xx=-3.55+i*1.42,zz=-1.77+k*1.18;cell.push([xx,.002,zz]);for(let j=0;j<4;j++)bus.push([xx-.45+j*.3,.023,zz]);for(let j=0;j<19;j++)finger.push([xx,.025,zz-.51+j*.057])}
-  instanced(g,new THREE.BoxGeometry(1.36,.038,1.12),cellsMat,cell);instanced(g,new THREE.BoxGeometry(.014,.004,1.08),wire,bus);instanced(g,new THREE.BoxGeometry(1.29,.002,.004),wire,finger);
+  const cell=[],bus=[],finger=[];
+  // Module-scale context: 60 cells (10 x 6). Product view instead represents a magnified glass coupon over a single wafer region.
+  if(macro){
+   box(g,8.48,.035,4.84,0,.002,0,cellsMat);
+   for(let j=0;j<4;j++)bus.push([-3+j*2,.023,0]);for(let j=0;j<18;j++)finger.push([0,.025,-2.34+j*.267]);
+   instanced(g,new THREE.BoxGeometry(.028,.003,4.72),wire,bus);instanced(g,new THREE.BoxGeometry(8.40,.001,.0025),wire,finger);
+  }else{
+   for(let i=0;i<10;i++)for(let k=0;k<6;k++){const xx=-3.825+i*.85,zz=-2.02+k*.808;cell.push([xx,.002,zz]);for(let j=0;j<3;j++)bus.push([xx-.26+j*.26,.023,zz]);for(let j=0;j<12;j++)finger.push([xx,.025,zz-.34+j*.06])}
+   instanced(g,new THREE.BoxGeometry(.815,.038,.773),cellsMat,cell);instanced(g,new THREE.BoxGeometry(.009,.002,.752),wire,bus);instanced(g,new THREE.BoxGeometry(.79,.001,.002),wire,finger);
+  }
   box(g,8.52,.075,4.88,0,.064,0,glass).renderOrder=2;const c=box(g,8.52,.012,4.88,0,.108,0,role==='reference'?glass:coat);c.renderOrder=3;
-  for(const z0 of [-2.51,2.51])box(g,8.82,.19,.13,0,.018,z0,metal);for(const x0 of [-4.36,4.36])box(g,.13,.19,4.9,x0,.018,0,metal);for(const z0 of [-2.445,2.445])box(g,8.58,.012,.025,0,.12,z0,edge);
+  for(const z0 of [-2.51,2.51])box(g,8.82,macro?.06:.19,macro?.09:.13,0,macro?-.025:.018,z0,metal);for(const x0 of [-4.36,4.36])box(g,macro?.09:.13,macro?.06:.19,4.9,x0,macro?-.025:.018,0,metal);for(const z0 of [-2.445,2.445])box(g,8.58,.009,.018,0,.12,z0,edge);
   const surface=new THREE.Group();surface.position.y=.13;g.add(surface);return {g,surface,role};
  }
  const panels=[],aux=[];
@@ -61,35 +72,49 @@ export function createScene(canvas,key,callbacks={}){
  if(kind==='pilot'){record(0,3.35)}
  // Particle, liquid and reaction actors are bounded and scoped to the module.
  const dustMats=[mat(0xa19071,.02,.8,{flatShading:true}),mat(0x8b7764,.05,.92,{flatShading:true}),mat(0xc4b497,.02,.76,{flatShading:true}),mat(0x525b61,.06,.83,{flatShading:true})];
- const dustGeo=new THREE.IcosahedronGeometry(1,0);
+ const dustGeo=new THREE.IcosahedronGeometry(1,1);
  const waterMat=mat(0xb8e7fa,.02,.025,{transmission:.95,thickness:.35,ior:1.333,clearcoat:1,clearcoatRoughness:.015,transparent:true,depthWrite:true});
- const waterGeo=new THREE.SphereGeometry(1,48,32),nodeGeo=new THREE.SphereGeometry(1,12,9),nodeMats=[mat(0x684c37,.08,.55),mat(0xe1cfad,.05,.34),mat(0xb9a487,.05,.36)];
+ // Sessile cap has a surface-contacting base, not a floating flattened sphere. Curvature is qualitative, not a claimed contact angle.
+ const profile=[];for(let j=0;j<=36;j++){const u=j/36;profile.push(new THREE.Vector2(Math.sqrt(Math.max(0,1-u*u)),u));}profile.unshift(new THREE.Vector2(0,0));
+ const capGeo=new THREE.LatheGeometry(profile,64),waterGeo=new THREE.SphereGeometry(1,32,20),nodeGeo=new THREE.SphereGeometry(1,12,9),nodeMats=[mat(0x684c37,.08,.55),mat(0xe1cfad,.05,.34),mat(0xb9a487,.05,.36)];
  const glow=new THREE.MeshBasicMaterial({color:cfg.accent,transparent:true,opacity:.62,depthWrite:false,blending:THREE.AdditiveBlending});
  const rayMaterial=new THREE.MeshBasicMaterial({color:0xa48dff,transparent:true,opacity:.17,depthWrite:false,blending:THREE.AdditiveBlending});
+ const finePix=new Uint8Array(256*256*4),fineRand=random('context-mineral-texture');for(let n=0;n<3400;n++){const x=Math.floor(fineRand()*256),y=Math.floor(fineRand()*256),j=(y*256+x)*4;finePix[j]=161+Math.floor(fineRand()*65);finePix[j+1]=140+Math.floor(fineRand()*42);finePix[j+2]=100+Math.floor(fineRand()*55);finePix[j+3]=30+Math.floor(fineRand()*130);}
+ const fineMap=new THREE.DataTexture(finePix,256,256,THREE.RGBAFormat);fineMap.needsUpdate=true;fineMap.colorSpace=THREE.SRGBColorSpace;fineMap.magFilter=THREE.LinearFilter;fineMap.minFilter=THREE.LinearMipmapLinearFilter;fineMap.generateMipmaps=true;
  const effects=[];
  for(let pi=0;pi<panels.length;pi++){
   const P=panels[pi],parent=P.surface,dust=[],water=[],molecules=[],rays=[],uvPulses=[],rain=[],salt=[],dews=[],glows=[];
+  const soil=new THREE.Mesh(new THREE.PlaneGeometry(8.25,4.65),new THREE.MeshBasicMaterial({map:fineMap,transparent:true,opacity:.0,depthWrite:false}));soil.rotation.x=-Math.PI/2;soil.position.y=.005;soil.renderOrder=4;parent.add(soil);soil.visible=false;
   const detail=panels.length===1?1:panels.length>3?.32:.55;
-  for(let i=0;i<Math.round(54*detail);i++){const mesh=new THREE.Mesh(dustGeo,dustMats[i%4]);const size=.018+rand()*.075,x=-3.8+rand()*7.6,z=-2.11+rand()*4.22;mesh.scale.set(size,size*(.55+rand()*.4),size*(.6+rand()*.5));mesh.rotation.set(rand()*4,rand()*4,rand()*4);mesh.castShadow=panels.length===1;parent.add(mesh);dust.push({mesh,size,x,z,pick:i%4!==0&&Math.abs(z-.40)<.9})}
-  for(let i=0;i<3;i++){const o=new THREE.Mesh(waterGeo,waterMat.clone());o.renderOrder=6;o.castShadow=true;parent.add(o);water.push(o)}
+  for(let i=0;i<Math.round((macro?132:75)*detail);i++){const mesh=new THREE.Mesh(dustGeo,dustMats[i%4]);const size=macro?(.009+Math.pow(rand(),2.4)*.030):(.003+Math.pow(rand(),2.3)*.019),x=-3.8+rand()*7.6,z=-2.11+rand()*4.22;mesh.scale.set(size,size*(.48+rand()*.40),size*(.66+rand()*.46));const spin=rand()*6.28;mesh.rotation.set(rand()*4,spin,rand()*4);mesh.castShadow=macro&&i%4===0;parent.add(mesh);dust.push({mesh,size,x,z,spin,pick:i%4!==0&&Math.abs(z-.40)<.9})}
+  for(let i=0;i<3;i++){const o=new THREE.Mesh(macro?capGeo:waterGeo,waterMat.clone());o.renderOrder=6;o.castShadow=true;parent.add(o);water.push(o)}
   const waterGeom=new THREE.PlaneGeometry(7.7,4.2,48,28);waterGeom.rotateX(-Math.PI/2);const initial=waterGeom.attributes.position.array.slice();const filmMat=mat(0x8bd1ec,.005,.04,{transmission:.92,roughness:.045,thickness:.035,ior:1.333,transparent:true,opacity:.4,depthWrite:false,clearcoat:1});const film=new THREE.Mesh(waterGeom,filmMat);film.renderOrder=7;parent.add(film);
   const ripples=[];if(product==="titan"){for(let k=0;k<6;k++){const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(45*3),3));const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xa5e9ff,transparent:true,opacity:.38,depthWrite:false}));line.renderOrder=9;parent.add(line);ripples.push(line)}}
-  const count=Math.round(15*detail);for(let i=0;i<count;i++){
+  const count=Math.round((macro?22:15)*detail);for(let i=0;i<count;i++){
    const g=new THREE.Group(),x=-3.25+rand()*6.5,z=-1.7+rand()*3.4;
+   if(product==='titan'||!macro){
+    const radius=macro?.055+rand()*.13:.018+rand()*.055,parts=[];
+    for(let j=0;j<6;j++){const angle=rand()*Math.PI*2,dist=j===0?0:radius*(.23+rand()*.58),ox=Math.cos(angle)*dist,oz=Math.sin(angle)*dist;
+     const shape=new THREE.Shape(),r=radius*(j===0?.66:.26+rand()*.23);for(let k=0;k<=17;k++){const an=k/17*Math.PI*2,rr=r*(.77+rand()*.30),xx=Math.cos(an)*rr,yy=Math.sin(an)*rr;if(k===0)shape.moveTo(xx,yy);else shape.lineTo(xx,yy)}shape.closePath();
+     const geo=new THREE.ShapeGeometry(shape);geo.rotateX(-Math.PI/2);const material=mat(j%3===0?0x806245:0x9a754d,.02,.67,{transparent:true,opacity:.78,depthWrite:false,side:THREE.DoubleSide});const patch=new THREE.Mesh(geo,material);patch.position.set(ox,.002+j*.0007,oz);patch.renderOrder=4;g.add(patch);parts.push({patch,ox,oz,angle,dist});
+    }
+    g.position.set(x,.016,z);parent.add(g);molecules.push({g,x,z,parts,i});continue;
+   }
    const pts=[[0,0,0],[.13,.07,.06],[-.13,.07,.06],[0,.14,-.10]],nodes=pts.map((pt,j)=>{const o=new THREE.Mesh(nodeGeo,nodeMats[j%3]);o.scale.setScalar(.075-j*.009);o.position.set(...pt);g.add(o);return o});
    const connectors=[];for(let j=1;j<4;j++){const a=v(pts[0]),b=v(pts[j]);const o=new THREE.Mesh(new THREE.CylinderGeometry(.024,.024,a.distanceTo(b),8),nodeMats[0]);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.sub(a).normalize());g.add(o);connectors.push(o)}
    g.position.set(x,.085,z);parent.add(g);molecules.push({g,x,z,pts,nodes,connectors,i})
   }
-  for(let i=0;i<Math.round(11*detail);i++){const o=new THREE.Mesh(new THREE.CylinderGeometry(.014,.045,2.1,8,1,true),rayMaterial);o.position.set(-3.35+i*6.7/Math.max(1,Math.round(11*detail)-1),1.6,-1.05+(i%4)*.7);o.rotation.z=-.36;parent.add(o);rays.push(o)}
-  if(product==='titan'){for(let i=0;i<rays.length;i++){const o=new THREE.Mesh(new THREE.SphereGeometry(.045,12,9),new THREE.MeshBasicMaterial({color:0xc7a6ff,transparent:true,opacity:.80,depthWrite:false,blending:THREE.AdditiveBlending}));o.renderOrder=8;parent.add(o);uvPulses.push(o)}}
+  for(let i=0;i<Math.round((macro?7:5)*detail);i++){const o=new THREE.Mesh(new THREE.CylinderGeometry(.012,.035,2.1,12,1,true),rayMaterial);o.position.set(-3.35+i*6.7/Math.max(1,Math.round((macro?7:5)*detail)-1),1.6,-1.05+(i%4)*.7);o.rotation.z=-.36;parent.add(o);rays.push(o)}
+  if(product==='titan'){for(let i=0;i<rays.length;i++){const o=new THREE.Mesh(new THREE.SphereGeometry(.023,12,9),new THREE.MeshBasicMaterial({color:0xc7a6ff,transparent:true,opacity:.80,depthWrite:false,blending:THREE.AdditiveBlending}));o.renderOrder=8;parent.add(o);uvPulses.push(o)}}
   for(let i=0;i<Math.round(22*detail);i++){const o=new THREE.Mesh(nodeGeo,glow);o.scale.setScalar(.036);parent.add(o);glows.push(o)}
-  for(let i=0;i<Math.round(24*detail);i++){const o=new THREE.Mesh(waterGeo,waterMat);o.scale.set(.025,.065,.025);parent.add(o);rain.push({o,x:-3.95+rand()*7.9,z:-2.2+rand()*4.4,offset:rand()})}
-  for(let i=0;i<Math.round(18*detail);i++){const o=new THREE.Mesh(nodeGeo,waterMat);parent.add(o);dews.push({o,x:-3.7+rand()*7.4,z:-2.1+rand()*4.2,size:.025+rand()*.06})}
+  for(let i=0;i<Math.round((macro?35:44)*detail);i++){const o=new THREE.Mesh(waterGeo,waterMat);const size=macro?.041+rand()*.046:.006+rand()*.011;o.scale.set(size,size*.75,size);parent.add(o);const x=-3.95+rand()*7.9,z=-2.2+rand()*4.4,offset=rand(),speed=1.2+rand()*.7;
+   const ring=new THREE.Mesh(new THREE.RingGeometry(.75,1,24),new THREE.MeshBasicMaterial({color:0xb6e8ff,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(x,.014,z);parent.add(ring);rain.push({o,ring,x,z,offset,speed,size})}
+  for(let i=0;i<Math.round(18*detail);i++){const o=new THREE.Mesh(nodeGeo,waterMat);parent.add(o);dews.push({o,x:-3.7+rand()*7.4,z:-2.1+rand()*4.2,size:(macro?.032:.009)+rand()*(macro?.045:.018)})}
 
-  for(let i=0;i<Math.round(22*detail);i++){const o=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),white);o.rotation.set(rand()*2,rand()*2,rand()*2);parent.add(o);salt.push({o,x:-3.5+rand()*7,z:-2.0+rand()*4,size:.015+rand()*.05})}
+  for(let i=0;i<Math.round(22*detail);i++){const o=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),white);o.rotation.set(rand()*2,rand()*2,rand()*2);parent.add(o);salt.push({o,x:-3.5+rand()*7,z:-2.0+rand()*4,size:.005+rand()*.020})}
   const scan=box(parent,.05,.025,4.5,0,.035,0,glow);scan.renderOrder=8;
-  const brush=new THREE.Group();box(brush,.35,.17,3.65,0,.25,0,blue);for(let j=0;j<14;j++)box(brush,.12,.19,.10,0,.12,-1.7+j*.26,wire);parent.add(brush);
-  effects.push({P,dust,water,film,filmMat,waterGeom,initial,ripples,molecules,rays,uvPulses,glows,rain,salt,dews,scan,brush})
+  const brush=new THREE.Group();box(brush,.35,.17,3.65,0,.25,0,blue);for(let j=0;j<42;j++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.008,.012,.18,5),dark);b.position.set((j%3-1)*.09,.12,-1.7+Math.floor(j/3)*.26);brush.add(b)}parent.add(brush);
+  effects.push({P,soil,dust,water,film,filmMat,waterGeom,initial,ripples,molecules,rays,uvPulses,glows,rain,salt,dews,scan,brush})
  }
  const state={time:0,paused:false,inView:false,lost:false,destroyed:false,dragX:0,dragY:0,last:0,active:false};
  let width=1,height=1,frameCount=0,loop=null;
@@ -103,29 +128,39 @@ export function createScene(canvas,key,callbacks={}){
   if(a==='shared')return pi%2===0?'rain':'rain';
   if(a==='roof')return 'surface';if(a==='site')return 'surface';return a;
  }
+ function updateStain(o,p,drift){
+  // The irregular patches are macroscopic residue islands, not enlarged literal molecules.
+  const x=L(o.x,5.6,drift);o.g.visible=x<4.95&&drift<.98;o.g.position.set(x,.017,o.z+drift*.06*Math.sin(o.i));
+  o.parts.forEach((r,j)=>{const disperse=.075*p*(j===0?.3:1);r.patch.position.set(r.ox+Math.cos(r.angle)*disperse,.002+j*.0007,r.oz+Math.sin(r.angle)*disperse);const scale=Math.max(.04,1-p*(j===0?.88:.72));r.patch.scale.set(scale,1,scale);r.patch.material.opacity=.78*(1-.58*p)*(1-.26*drift);r.patch.visible=true;});
+ }
+ function rainMotion(r,q,active,slow=false){
+  const u=(q*(slow?5.1:7.2)*r.speed+r.offset)%1,fall=C(u/.72),hit=C((u-.72)/.28),h=(slow?1.65:3.65)*(1-fall);r.o.visible=active&&u<.72&&u>.03;
+  r.o.position.set(r.x-.17*(1-fall),r.size+h,r.z+.06*(1-fall));r.o.scale.set(r.size,r.size*(.82+.11*Math.sin(u*15)),r.size);
+  r.ring.visible=active&&u>=.72&&hit<.98;r.ring.scale.setScalar((slow?.14:.05)*(.35+1.5*S(hit)));r.ring.material.opacity=.42*(1-S(hit));
+ }
  function updateProductActors(f,t,phase,product){
   const q=t/cfg.duration, reset=q>=.93, qq=reset?0:q;
   // All primary actor states are deterministic from time. No attraction field, particle teleportation or reverse chemistry.
-  [...f.rays,...f.uvPulses,...f.glows,...f.dews.map(x=>x.o),...f.rain.map(x=>x.o),...f.salt.map(x=>x.o),f.scan,f.brush].forEach(o=>o.visible=false);
+  [...f.rays,...f.uvPulses,...f.glows,...f.dews.map(x=>x.o),...f.rain.flatMap(x=>[x.o,x.ring]),...f.salt.map(x=>x.o),f.scan,f.brush].forEach(o=>o.visible=false);
   if(product==='quartz'){
    f.film.visible=false;f.molecules.forEach(o=>o.g.visible=false);
-   f.dust.forEach((d,i)=>{const g=quartzGrain(qq,d,i);d.mesh.position.set(g.x,g.y,g.z);d.mesh.visible=g.visible});
-   f.water.forEach((o,i)=>{const w=quartzWater(qq,i);o.visible=w.visible;o.position.set(w.x,.10+w.height*.35,w.z);o.scale.set(w.radius,w.height,w.radius);const collected=f.dust.filter((d,j)=>quartzGrain(qq,d,j).carried&&Math.abs(d.z-w.z)<w.radius).length;const tint=C(collected/24)*.22;o.material.color.set(0xc3efff).lerp(new THREE.Color(0xb9aa8d),tint);o.material.roughness=.025+tint*.10;o.material.transmission=.95-tint*.25;o.material.opacity=.75;o.material.depthWrite=false});
+   f.dust.forEach((d,i)=>{const g=quartzGrain(qq,d,i);d.mesh.position.set(g.x,g.y,g.z);d.mesh.rotation.y=d.spin+(g.carried?g.x-d.x:0)*1.4;d.mesh.visible=g.visible});
+   f.water.forEach((o,i)=>{const w=quartzWater(qq,i);o.visible=w.visible;o.geometry=w.grounded?capGeo:waterGeo;o.position.set(w.x,w.altitude+.002+(w.grounded?0:w.height*.58),w.z);const damped=w.grounded?Math.exp(-Math.max(0,qq-.115-i*.021)*15)*Math.sin(Math.max(0,qq-.115-i*.021)*58):0;const wobble=1+.035*Math.sin(t*6+i*1.8)*Math.sin(Math.PI*C((qq-.07)/.73))+.095*damped;o.scale.set(w.radius*(w.grounded?1:.67),w.height*wobble*(w.grounded?1:.62),w.radius*(w.grounded?1:.67));const collected=f.dust.filter((d,j)=>quartzGrain(qq,d,j).carried&&Math.abs(d.z-w.z)<w.radius).length;const tint=C(collected/55)*.11;o.material.color.set(0xc3efff).lerp(new THREE.Color(0xb9aa8d),tint);o.material.roughness=.025+tint*.10;o.material.transmission=.95-tint*.25;o.material.opacity=.89;o.material.depthWrite=false});
    return;
   }
   const m=titanState(qq);
   // Rain arrives first and spreads over the polluted interface; UV is visibly off until phase 2.
-  f.water.forEach((o,i)=>{const spread=S((qq-.02-i*.025)/.23);o.visible=qq<.28&&qq>.02+i*.025;o.position.set(-2.4+i*2.35,.12+(1-spread)*.78,-.6+(i%2)*1.3);o.scale.set(.32+spread*.43,.35*(1-spread)+.035,.32+spread*.43);o.material.color.set(0x9bd9ff);o.material.transmission=.78});
-  f.rain.forEach(r=>{r.o.visible=qq>.02&&qq<.19;r.o.position.set(r.x,.16+2.4*(1-((qq*8+r.offset)%1)),r.z)});
+  f.water.forEach((o,i)=>{const spread=S((qq-.02-i*.025)/.23);o.visible=qq<.28&&qq>.02+i*.025;o.position.set(-2.4+i*2.35,(1-spread)*.28,-.6+(i%2)*1.3);o.scale.set(.20+spread*.46,.45*(1-spread)+.012,.20+spread*.46);o.material.color.set(0xc5edf8);o.material.transmission=.94;o.material.opacity=.82});
+  f.rain.forEach(r=>rainMotion(r,qq,qq>.02&&qq<.22,true));
   f.film.visible=m.film>.025;
-  if(f.film.visible){const a=f.waterGeom.attributes.position;for(let i=0;i<a.count;i++){const u=(f.initial[i*3]+3.85)/7.7,z=f.initial[i*3+2],front=-3.85+7.7*m.wet;const x=-3.85+(front+3.85)*u;a.setXYZ(i,x,.012*Math.sin(x*6-t*5)+.01*Math.cos(z*7-t*4),z)}a.needsUpdate=true;f.waterGeom.computeVertexNormals();f.film.position.y=.042;f.filmMat.color.set(0x73c9ec);f.filmMat.transmission=.40;f.filmMat.opacity=.52*(1-.70*m.rinse);}
-  for(let k=0;k<f.ripples.length;k++){const line=f.ripples[k];line.visible=f.film.visible;line.material.opacity=.50*(1-m.rinse);const a=line.geometry.attributes.position,z=-1.8+k*.72;for(let j=0;j<a.count;j++){const x=-3.85+7.7*m.wet*j/(a.count-1);a.setXYZ(j,x,.070+.008*Math.sin(x*5-t*3+k),z+.07*Math.sin(x*4-t*2+k))}a.needsUpdate=true;line.geometry.computeBoundingSphere()}
+  if(f.film.visible){const a=f.waterGeom.attributes.position;for(let i=0;i<a.count;i++){const u=(f.initial[i*3]+3.85)/7.7,z=f.initial[i*3+2],front=-3.85+7.7*m.wet;const x=-3.85+(front+3.85)*u;a.setXYZ(i,x,.012*Math.sin(x*6-t*5)+.01*Math.cos(z*7-t*4),z)}a.needsUpdate=true;f.waterGeom.computeVertexNormals();f.film.position.y=.028;f.filmMat.color.set(0xc0e8f5);f.filmMat.transmission=.72;f.filmMat.opacity=.36*(1-.66*m.rinse);}
+  for(let k=0;k<f.ripples.length;k++){const line=f.ripples[k];line.visible=f.film.visible;line.material.opacity=.22*(1-m.rinse);const a=line.geometry.attributes.position,z=-1.8+k*.72;for(let j=0;j<a.count;j++){const x=-3.85+7.7*m.wet*j/(a.count-1);a.setXYZ(j,x,.040+.004*Math.sin(x*5-t*3+k),z+.08*Math.sin(x*3-t*1.7+k))}a.needsUpdate=true;line.geometry.computeBoundingSphere()}
   // Mineral grains stay put: no UV degradation of mineral dust.
   f.dust.forEach((d,i)=>{d.mesh.visible=i%5===0;d.mesh.position.set(d.x,d.size*.55,d.z)});
-  f.molecules.forEach(o=>{const p=m.react,drift=m.rinse*p;const x=o.x+drift*(5.6-o.x);o.g.visible=x<4.95&&!(drift>.95);o.g.position.set(x,.082,o.z+drift*.12*Math.sin(o.i));o.nodes.forEach((node,j)=>{const pt=o.pts[j];node.position.set(pt[0]*(1+p*.85),pt[1]+p*.045*(j%2),pt[2]*(1+p*.75));node.scale.setScalar((.075-j*.009)*(1-p*.68));node.visible=true});o.connectors.forEach((c,j)=>c.visible=p<.30+j*.18)});
+  f.molecules.forEach(o=>updateStain(o,m.react,m.rinse*m.react));
   f.rays.forEach((o,i)=>{o.visible=m.uv;o.position.y=1.5+Math.sin(t*2+i*.31)*.22});
   f.uvPulses.forEach((o,i)=>{o.visible=m.uv;const r=f.rays[i],u=(t*.48+i*.137)%1;o.position.set(r.position.x+(u-.5)*-.69,2.48-2.25*u,r.position.z)});
-  f.glows.forEach((o,i)=>{const a=f.molecules[i%f.molecules.length];o.visible=m.uv&&!!a;if(a)o.position.set(a.x+.17*Math.sin(i+t*1.9),.09+.13*Math.abs(Math.sin(t*1.8+i*.4)),a.z+.17*Math.cos(i+t*1.8))});
+  f.glows.forEach((o,i)=>{const a=f.molecules[i%f.molecules.length];o.visible=m.uv&&!!a&&i%2===0;if(a){o.scale.setScalar(.013);o.position.set(a.x+.08*Math.sin(i+t*1.9),.035+.018*Math.abs(Math.sin(t*1.8+i*.4)),a.z+.08*Math.cos(i+t*1.8))}});
  }
  function updateActors(f,t,phase,local,pi){
   if(product==='quartz'||product==='titan'){updateProductActors(f,t,phase,product);return;}
@@ -136,20 +171,23 @@ export function createScene(canvas,key,callbacks={}){
   const progress=(product==='titan'||kind==='dual'||kind==='comparison')?S((q-.12)/.50):S(local);
   const filming=(product==='titan'||kind==='dual'||kind==='comparison')?S((q-.60)/.27)*fade:S(local)*fade;
   let organicVisible=isOrg||a==='mixed'||a==='reaction';
+  // Dust layer is a qualitative visual density, not measured transmittance or treatment performance.
+  f.soil.visible=['dust','wind','aerosol','dew','season','residue','salt','mixed','rain','runoff','film','brush'].includes(a);
+  f.soil.material.opacity=(kind==='desert'||kind==='gcc'?.62:kind==='coast'?.38:.26)*(.74+.26*S(local));
   for(let i=0;i<f.dust.length;i++){const d=f.dust[i],u=(q*2.2+(i*.173)%1)%1;
-   const attached=isQuartz&&d.pick?C((dropX-d.x+.36)/.77)*fade:0;
+   const attached=0; // context runoff does not imply particle removal
    let xx=L(d.x,dropX-.24-i%4*.04,attached),zz=L(d.z,.40,attached*.74),yy=d.size*.55+Math.sin(attached*Math.PI)*.08;
-   if(wind&&i%3===0){xx=-4+8*u;yy=.16+.62*Math.sin(Math.PI*u);zz=d.z+.15*Math.sin(i+u*8)}
+   if(wind&&i%3===0){xx=-4.1+8.2*u;yy=.025+.16*Math.sin(Math.PI*u);zz=d.z+.09*Math.sin(i+u*5)}
    d.mesh.position.set(xx,yy,zz);
-   d.mesh.visible=!['record','sample','baseline','optics'].includes(a)&&(!organicVisible||i%3===0);
+   d.mesh.visible=!['record','sample','baseline','optics'].includes(a)&&(!organicVisible||i%3===0)&&(!wind||i%3!==0||u>.025&&u<.975);
   }
   for(let i=0;i<f.water.length;i++){
-   const o=f.water[i],sz=[.42,.31,.25][i],arrival=product==='quartz'?S((q-.15-i*.025)/.13):S(local*2);
+   const o=f.water[i],sz=[.085,.065,.045][i],arrival=product==='quartz'?S((q-.15-i*.025)/.13):S(local*2);
    o.visible=isQuartz&&arrival>.015&&fade>.02;
    const scale=Math.max(.001,arrival*fade),x=i===2?Math.min(dropX-.76,-.55):dropX-.38*i;
    o.scale.set(sz*scale,sz*.77*scale,sz*scale);
-   if(a==='runoff')o.position.set(-.6+i*.6,.05+sz*.45*scale,-2+4*sweep);else o.position.set(x,.05+sz*.45*scale,.40+(i-1)*.79);
-   const cloud=sweep*fade*(i===2?.50:.27);o.material.color.set(0xb8e7fa).lerp(new THREE.Color(0xb9aa8d),cloud);o.material.roughness=.025+.13*cloud;o.material.transmission=.95-.33*cloud
+   if(a==='runoff')o.position.set(-.6+i*.6,sz*.48*scale,-2+4*sweep);else o.position.set(x,.05+sz*.45*scale,.40+(i-1)*.79);
+   const cloud=0;o.material.color.set(0xb8e7fa).lerp(new THREE.Color(0xb9aa8d),cloud);o.material.roughness=.025+.13*cloud;o.material.transmission=.95-.33*cloud
   }
   f.film.visible=isFilm&&filming>.018;
   if(f.film.visible){const arr=f.waterGeom.attributes.position;
@@ -157,26 +195,26 @@ export function createScene(canvas,key,callbacks={}){
     const x=-3.85+(end+3.85)*u,zz=z*(.68+.32*S(filming));arr.setXYZ(i,x,.013*Math.sin(x*5-t*6)+.008*Math.cos(z*6+t*3)+.007*Math.sin(z*2+x*4),zz)}
    arr.needsUpdate=true;f.waterGeom.computeVertexNormals();f.film.position.y=.075;f.filmMat.opacity=.28+.16*filming;
   }
-  for(const o of f.molecules){o.g.visible=organicVisible;let p=(a==='reaction'||a==='film'?progress:0)*fade,washed=isFilm?C((-3.85+7.7*filming-o.x+.35)/.9)*p:0;o.g.position.set(o.x+washed*.6,.075,o.z+washed*.12*Math.sin(o.i));o.nodes.forEach((node,j)=>{const pt=o.pts[j];node.position.set(pt[0]*(1+p*.9),pt[1]+p*.15*(j%2),pt[2]*(1+p*.7));node.scale.setScalar((.075-j*.009)*(1-p*.43))});o.connectors.forEach((c,j)=>c.visible=p<.45+j*.14)}
+  for(const o of f.molecules){o.g.visible=organicVisible;let p=(a==='reaction'||a==='film'?progress:0)*fade,washed=isFilm?C((-3.85+7.7*filming-o.x+.35)/.9)*p:0;if(o.parts){updateStain(o,p,washed);o.g.visible=organicVisible&&o.g.visible;continue;}o.g.position.set(o.x+washed*.6,.075,o.z+washed*.12*Math.sin(o.i));o.nodes.forEach((node,j)=>{const pt=o.pts[j];node.position.set(pt[0]*(1+p*.9),pt[1]+p*.15*(j%2),pt[2]*(1+p*.7));node.scale.setScalar((.075-j*.009)*(1-p*.43))});o.connectors.forEach((c,j)=>c.visible=p<.45+j*.14)}
   for(let i=0;i<f.rays.length;i++){const o=f.rays[i];o.visible=a==='uv'||a==='reaction'||a==='optics';o.position.y=1.5+Math.sin(t*2+i*.31)*.22}
   for(let i=0;i<f.uvPulses.length;i++){
    const p=f.uvPulses[i],r=f.rays[i],exposure=a==='uv'||a==='reaction';p.visible=exposure;
    if(exposure){const u=(t*.48+i*.137)%1;p.position.set(r.position.x+(u-.5)*-.69,2.48-2.25*u,r.position.z);}
   }
   for(let i=0;i<f.glows.length;i++){const o=f.glows[i],m=f.molecules[i%f.molecules.length];o.visible=(a==='reaction'||a==='uv')&&!!m;if(m)o.position.set(m.x+.26*Math.sin(i+t*1.9),.1+.30*Math.abs(Math.sin(t*1.8+i*.4)),m.z+.26*Math.cos(i+t*1.8))}
-  for(const r of f.rain){r.o.visible=isRain;r.o.position.set(r.x,.15+3.2*(1-((q*3.2+r.offset)%1)),r.z)}
-  for(const r of f.dews){r.o.visible=isDew;const s=r.size*(.18+.82*Math.sin(Math.PI*S(local)));r.o.scale.set(s,.48*s,s);r.o.position.set(r.x,.025+s*.3,r.z)}
-  for(const r of f.salt){r.o.visible=isSalt;r.o.scale.setScalar(r.size*(.4+.6*S(local)));r.o.position.set(r.x+(kind==='coast'&&a==='film'?.12*S(local):0),.04,r.z)}
+  for(const r of f.rain)rainMotion(r,q,isRain,false)
+  for(const r of f.dews){r.o.visible=isDew;const s=r.size*(.18+.82*S(local));r.o.scale.set(s,.58*s,s);r.o.position.set(r.x,s*.48,r.z)}
+  for(const r of f.salt){r.o.visible=isSalt;r.o.scale.setScalar(r.size*(.4+.6*S(local)));r.o.position.set(r.x,r.size*.42,r.z)}
   f.scan.visible=scanning;f.scan.position.x=-4+8*S(local);f.brush.visible=isBrush;f.brush.position.set(-3.4+6.8*S(local),0,0);
  }
  function pose(t){
   const q=t/cfg.duration;let phase=Math.min(2,Math.floor(q*3)),local=(q*3)-phase;
-  let from=phase===0?0:phase-1,to=phase;const mix=S(local*2.75),reset=S((q-.91)/.09);
+  let from=phase===0?0:phase-1,to=phase;const mix=S(local*1.45),reset=S((q-.91)/.09);
   let cp=v(cfg.cam[from]).lerp(v(cfg.cam[to]),mix),fp=v(cfg.focus[from]).lerp(v(cfg.focus[to]),mix);
-  if(product==='quartz'){const x=C(quartzWater(q,1).x,-3.3,3.3);if(q>.10&&q<.78){fp.x=L(fp.x,x,.50);cp.x=L(cp.x,x+3.4,.35)}}
-  if(reset>0){cp.lerp(v(cfg.cam[0]),reset);fp.lerp(v(cfg.focus[0]),reset)}
+  if(macro){const zoom=S((q-.04)/.22)*(1-S((q-.74)/.17));let x=product==='quartz'?C(quartzWater(q,1).x,-3.15,3.15):0;fp.x=L(fp.x,x,zoom*.72);const offset=cp.clone().sub(fp);cp.copy(fp).add(offset.multiplyScalar(1-.27*zoom));cp.x=L(cp.x,x+2.65,zoom*.29);cp.y=L(cp.y,1.58,zoom*.42);}
+  if(!macro&&['coast','desert','gcc','wear','season','roof','inspection'].includes(kind)){const zoom=S((q-.14)/.28)*(1-S((q-.79)/.12));const off=cp.clone().sub(fp);cp.copy(fp).add(off.multiplyScalar(1-.24*zoom))}if(reset>0){cp.lerp(v(cfg.cam[0]),reset);fp.lerp(v(cfg.focus[0]),reset)}
   // Camera always returns to its original view; physical process itself is not run backwards.
-  const fit=camera.aspect<1.4?1.20:1;cp.multiplyScalar(fit);cp.x+=state.dragX+.16*Math.sin(q*2*Math.PI);cp.y=Math.max(1.4,cp.y+state.dragY+.09*Math.sin(q*2*Math.PI));
+  const fit=camera.aspect<1.4?1.20:1;cp.multiplyScalar(fit);cp.x+=state.dragX+.055*Math.sin(q*2*Math.PI);cp.y=Math.max(macro?.85:1.4,cp.y+state.dragY+.035*Math.sin(q*2*Math.PI));
   camera.position.copy(cp);camera.fov=L(L(cfg.lens[from],cfg.lens[to],mix),cfg.lens[0],reset);camera.updateProjectionMatrix();camera.lookAt(fp);
   return {phase,local,reset}
  }
@@ -184,7 +222,7 @@ export function createScene(canvas,key,callbacks={}){
   if(state.lost||state.destroyed)return;
   const t=((at%cfg.duration)+cfg.duration)%cfg.duration,{phase,local,reset}=pose(t);
   if(kind==='gcc'||kind==='season'){sun.intensity=L(2.6,1.1,Math.sin(Math.PI*C(t/cfg.duration)));fill.intensity=1.4+Math.sin(t/cfg.duration*Math.PI)*.6}
-  rayMaterial.opacity=(product==='titan'?.27:.13)+.09*(.5+.5*Math.sin(t*Math.PI*.75));
+  rayMaterial.opacity=(product==='titan'?.22:.12)+.04*(.5+.5*Math.sin(t*Math.PI*.40));
   for(let i=0;i<effects.length;i++)updateActors(effects[i],t,phase,local,i);
   for(let i=0;i<aux.length;i++){const a=aux[i];a.marker.visible=(cfg.actions[phase]==='record'||cfg.actions[phase]==='sample'||cfg.actions[phase]==='scan'||cfg.actions[phase]==='optics');a.marker.material.opacity=.22+.22*(.5+.5*Math.sin(t*2+i));if(a.type==='sample')a.marker.position.z=-.56+1.08*S(local)}
   renderer.render(scene,camera);frameCount++;
@@ -199,7 +237,7 @@ export function createScene(canvas,key,callbacks={}){
  function pause(on){state.paused=on;if(on){cancel();if(state.inView)draw(state.time)}else start()}
  function seek(time){state.time=C(time,0,cfg.duration-.001);draw(state.time)}
  function reset(){seek(0)}
- function dispose(){if(state.destroyed)return;cancel();state.destroyed=true;scene.traverse(o=>{o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose()});envRT.dispose();renderer.dispose();resizeObs.disconnect();document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',motion);canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('webglcontextrestored',restored)}
+ function dispose(){if(state.destroyed)return;cancel();state.destroyed=true;scene.traverse(o=>{o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose()});waferMap.dispose();fineMap.dispose();envRT.dispose();renderer.dispose();resizeObs.disconnect();document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',motion);canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('webglcontextrestored',restored)}
  function lost(event){event.preventDefault();state.lost=true;cancel();callbacks.lost?.()}
  function restored(){callbacks.lost?.()} // explanatory fallback stays until explicit page refresh
  canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',restored);

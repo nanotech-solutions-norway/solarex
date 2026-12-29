@@ -17,3 +17,6 @@ The previous bundle hash above belongs to PR #52. The separate Quartz and Titan 
 ## Water-first mechanism refinement
 The previous hash belongs to #53. New bundle SHA-256: 220de93c0a7362519fb66c19ecebd8268c22e703d841a71c7e4272849cd209d8.
 Pure trajectory module water-path.js is bundled locally; run `node docs/cinematic/test-water-path.mjs` for deterministic contact and timing regression. The same 8 product scenes share physical rules with distinct camera routes. Context scenes retain prior actions. No changes to product claim copy, provider integrations, form handling or production.
+
+## Optical and motion realism revision
+After #54: bundle SHA-256 006b5107b234de027e42ad622bb5e2d45d595755deaf17c00080e69183d5cd71. Water and dirt trajectories retain deterministic separate mechanisms. Magnified sample view, curved water caps, fine particle clusters, organic residue films, water-first wetting and schematic UV, realistic module cell layout and contextual detail magnification share the same local Three.js runtime. No external textures, video, audio, provider calls, product grade claim or production change. Review EVIDENCE-REALISM.md for reference and acceptance boundaries.
