@@ -20,3 +20,6 @@ Pure trajectory module water-path.js is bundled locally; run `node docs/cinemati
 
 ## Optical and motion realism revision
 After #54: bundle SHA-256 d4ac14842893c9328e200c0a96d389e33c66a8ef41fe706530b4d101ecc7e834. Water and dirt trajectories retain deterministic separate mechanisms. Magnified sample view, curved water caps, fine particle clusters, organic residue films, water-first wetting and schematic UV, realistic module cell layout and contextual detail magnification share the same local Three.js runtime. No external textures, video, audio, provider calls, product grade claim or production change. Review EVIDENCE-REALISM.md for reference and acceptance boundaries.
+
+## Rain-runoff and flat-film UV clarification
+Bundle SHA-256: 83f7f651f6df3e510fddfba3d523c9f2f649d4632b58e65fdfd8d7f9f0fe1b11. Reuses local Three.js and unchanged contextual animation paths and calculator. Product-only changes use new contact-runoff and organic response functions in water-path.js. No production, grade claim, external provider or DNS change.

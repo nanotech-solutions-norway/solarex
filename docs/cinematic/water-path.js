@@ -19,3 +19,23 @@ export function titanState(q){
  const wet=S((q-.055)/.20),uv=q>=1/3&&q<2/3,react=S((q-1/3)/.31),rinse=S((q-2/3)/.19);
  return {wet,uv,react,rinse,reset:q>=.93,film:q<.93?wet*(1-.91*rinse):0};
 }
+
+// Rain-fed narrow intermittent runoff paths on a suitably modified hydrophobic surface.
+// These are not a uniform water film, droplets enlarged into domes, or measured flow predictions.
+export const rainLanes=[-1.95,-1.30,-.65,0,.65,1.30,1.95];
+export function quartzRainTrack(q,i){
+ const start=.045+(i%3)*.022,progress=S((q-start)/(.66+(i%4)*.016)),front=-4.15+9.8*progress;
+ return {front,tail:front-(1.9+.47*(i%3)),z:rainLanes[i],halfWidth:.29+(i%2)*.025,wet:q>start&&q<.89};
+}
+export function quartzRainGrain(q,d,i){
+ const lane=rainLanes.reduce((a,z,j)=>Math.abs(d.z-z)<Math.abs(d.z-rainLanes[a])?j:a,0),w=quartzRainTrack(q,lane);
+ const edge=.15*(Math.abs(d.z-w.z)/w.halfWidth)**2,contacted=w.front>=d.x+edge&&Math.abs(d.z-w.z)<w.halfWidth&&i%19!==0&&q>.045+(lane%3)*.022;
+ if(!contacted)return {x:d.x,y:d.size*.55,z:d.z,visible:true,carried:false};
+ const x=w.front-edge-Math.min((w.front-edge-d.x)*.16,.24);
+ return {x,y:d.size*.55+.008,z:d.z,visible:x<4.42,carried:true};
+}
+// UV response is activated by illumination only; a gradual illustrative residue response is not measured kinetics.
+export function organicResponse(q,i){
+ const delay=.344+(i%5)*.014,p=S((q-delay)/(.65-delay)),drift=S((q-2/3)/.20);
+ return {p,drift,uv:q>=1/3&&q<2/3,flash:q>=delay&&q<2/3?Math.sin(Math.PI*p):0};
+}
