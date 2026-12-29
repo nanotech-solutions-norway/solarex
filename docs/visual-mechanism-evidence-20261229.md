@@ -1,0 +1,47 @@
+# SolarEX: empirical visual evidence and acceptance boundaries
+
+29 December 2026. Independent material and field research, not exact-grade validation. No product performance figures, guaranteed outcomes, product identity substitutions, coating thickness, contact angle, rate, energy uplift or ice protection inferred.
+
+## Independent experimental sources
+
+- **Q1** [Silica-glass dust deposition experiment](https://www.sciencedirect.com/science/article/pii/S0360544219311156): Compared untreated glass with three silica-based surface modifications; dust deposition reduction differed by formulation. No SolarEX grade used.
+- **Q2** [Hydrophobic silica coating / rinse experiment](https://www.sciencedirect.com/science/article/pii/S0167577X20310557): Fluoroalkylsilane-grafted silica particles on glass: droplet impaction, light transmission and PV response after water cleaning. This lab coating is not Quartz. Water is required in the demonstrated cleaning step.
+- **Q3** [Particle adhesion and dry-soiling experiment](https://www.sciencedirect.com/science/article/pii/S0927024816304627): Tested surface energy/roughness and dust impact/removal on engineered glass; lower adhesion in investigated coatings. Not all silica is hydrophobic.
+- **T1** [TiO₂ photocatalytic / wetting field experiment](https://www.nature.com/articles/s41598-022-05733-7): Spark-deposited titanium films, organic dye degradation and water wetting measurements; paired commercial PV panels followed outdoors for ten months. Conditions and exact film control response; not Titan.
+- **T3** [TiO₂ thin-film photoactivation experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC7146757/): Compared UVA degradation of a model organic acid, control glass and titania films, and measured charge-carrier dynamics. Doped film results are not transferable to current product grades.
+- **T2** [TiO₂ PV module coating study](https://pubmed.ncbi.nlm.nih.gov/31383148/): Spray-coated TiO₂ film thickness, optical characteristics and wettability investigated on glass and PV; tested film and post-annealing were specific to study.
+- **F1** [Denmark 24-week coating durability test](https://www.mdpi.com/1996-1073/13/2/299): Repeated outdoor wet/dry cycles and cleaning affected coating behavior, with cemented residues and durability issues. Not a snow/ice test.
+- **F2** [Qatar outdoor dust and dew experiment](https://doi.org/10.1016/j.solmat.2018.06.051): Field microscopy and environmental measurements found dew-associated clay cementation. UV does not break down inorganic dust.
+- **F3** [Atacama regional PV field measurements](https://www.nature.com/articles/s41598-018-32291-8): Measured soiling-related energy yield at five geographically distinct sites, showing regional variation. Cannot transfer a test result to a new site.
+- **F4** [Multi-climate comparative coating experiment](https://www.sciencedirect.com/science/article/pii/S0927024818302599): Hydrophobic/hydrophilic glass compared in Italy, Spain and Brazil; coating and rain effects differed with climate.
+- **F5** [PV field-coating durability observations](https://doi.org/10.1016/j.solmat.2018.05.039): Field coupons and contrasting cleaning approaches, measured optical/roughness variables. Soiling and biological growth still observed.
+- **F7** [Coastal and arid site field measurements](https://www.sciencedirect.com/science/article/pii/S0038092X26003658): Compared measured field soiling and particulate composition at desert, semi-arid and coastal Moroccan sites; association depends on dust mineralogy and local exposure.
+- **F6** [Dust type and tilt cleaning experiment](https://doi.org/10.1002/solr.202500792): Simulated real site-specific soiling and wet/dry conditions using two distinct regional dust samples and tilt; cleaning behavior depends on context.
+
+## Design-to-evidence mapping
+
+- **index.html** Two surface pathways, different mechanisms: Passive surface → water-assisted removal; UV-active surface → organic conversion and rinse. Studies: Q1, Q2, T1.
+- **quartz/index.html** Passive wetting and release: A suitably modified silica surface may reduce particle adhesion; mobile water droplets can carry loose material. Strongly attached residue may remain. Studies: Q1, Q2, Q3.
+- **titan/index.html** Light activation and organic residue: UV can generate charge carriers in photoactive titania; susceptible organic contamination may react. Wetting and rinse determine removal; mineral solids remain. Studies: T1, T2, T3.
+- **technology/index.html** Compare wetting and photoactivation: The mechanism-specific comparison separates particle contact, water droplet movement and light-assisted organic conversion. Studies: Q2, T1, T2, T3.
+- **applications/index.html** From contamination to mechanism selection: Dry mineral particles, moisture-cemented residue and organic material require different review pathways; identify the contamination before selection. Studies: F2, F6, T1.
+- **applications/coastal-and-salt/index.html** Aerosol, moisture, salt residue: Aerosol exposure and wet/dry cycles can leave adhered mineral residue. Assess water quality and appropriate rinse; do not imply photocatalytic salt decomposition. Studies: F1, F2, F7.
+- **applications/desert-and-dust/index.html** Windblown dust and dew cementation: Wind can deposit or remove loose dust, while nighttime condensation may bind mineral particles. A dry coating is not a substitute for an appropriate cleaning method. Studies: F2, F3, Q3.
+- **applications/commercial-rooftop/index.html** Rooftop cleaning and edge retention: Module inclination and drainage affect wetting and contaminant movement. Verify roof access, actual cleaning method and runoff before application. Studies: F4, F6.
+- **applications/utility-scale/index.html** Array-scale controlled comparison: Use adjacent matched coated and reference groups with the same exposure and planned measurements; do not infer yield from a visual. Studies: F5, F6.
+- **markets/index.html** One review, multiple climates: Rainfall, dust and moisture cycles change the observed soiling behavior. Climate classification is a starting point, not a coating specification. Studies: F3, F4.
+- **markets/europe/index.html** Rain cycles and coating durability: Alternating moisture and drying may alter particle binding and cleaning response; repeated abrasion and exposure must be checked. Studies: F1, F4, F5.
+- **markets/middle-east-gcc/index.html** Daytime dust, nocturnal condensation: Field measurements in Qatar show that dew can intensify dust cementation despite the dry climate; wind alone cannot guarantee removal. Studies: F2, F3.
+- **markets/nordics/index.html** Seasonal moisture and durability: Wet/dry exposure and cleaning affect coatings. Cold-weather snow and ice performance is not established by the cited durability work. Studies: F1, F5.
+- **projects/index.html** A controlled pilot, not a promise: Record a clean baseline, choose matched groups, and measure response after exposure and the documented cleaning method. Studies: F5, F6.
+- **case-studies/index.html** Comparable evidence, paired groups: A matched control and treated group with shared exposure can help isolate a coating effect. No yield result is fabricated in this animation. Studies: T1, F5.
+- **proof-results/index.html** Measure the optics and the operating context: Compare measured transmission or electrical observations against the baseline, with exposure and soil identified. The visualization contains no measured values. Studies: F3, F5, T1.
+- **documentation/index.html** Mechanism evidence versus grade documentation: Independent research supports possible mechanisms; exact coating grade, substrate compatibility and SDS/TDS remain separate evidence requirements. Studies: Q1, T1, F5.
+- **faq/index.html** What each mechanism can and cannot do: Water-assisted release and photoactive organic conversion are distinct; a rinse may still be needed and minerals do not photodegrade. Studies: Q2, T1, F2.
+- **technical-review/index.html** Identify the interface before specification: Separate dust, organic residue and moisture-cemented material; qualify the actual grade and cleaning regime before deciding. Studies: Q3, T1, F2.
+- **partners/index.html** Transfer research into a documented pilot: Partner qualification connects a described sample, installation conditions and measured reference group; no automatic claim transfer. Studies: Q1, T1, F5.
+- **contact/index.html** Show the site conditions to technical review: Collect location, surface conditions and the current cleaning process. The visual illustrates the enquiry context, not a form submission or product result. Studies: F4, F6.
+
+## Qualification boundary
+
+The scenes are original educational diagrams with compressed, repeating conceptual sequences. Event time, angle, texture, dimension, charge labels and particle positions are illustrative rather than values from a measured SolarEX sample. The material-specific qualification requires exact finished-grade identity, supplier documentation, relevant measured substrate and exposure, maintained reference group and accepted test method. No historical passive coating result is attributed to the UV-supported pathway. No claim of full self-cleaning, universal compatibility, mineral decomposition, ice protection or energy uplift. The calculator redirect does not host an animation or change its calculator implementation.

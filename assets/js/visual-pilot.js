@@ -29,3 +29,24 @@ document.querySelectorAll('[data-visual-chart]').forEach(chart => {
     output.textContent = 'Normalized hypothetical index: baseline 100; scenario ' + value.textContent + '. This is not measured product performance.';
   }));
 });
+
+// Evidence visuals are local-only and loop only when visible; no telemetry.
+document.querySelectorAll('[data-em-scene]').forEach(figure => {
+ const button=figure.querySelector('[data-em-toggle]');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let inView=false, paused=false;
+ function update(){
+  const reduced=motion.matches;
+  figure.classList.toggle('em-running',inView&&!paused&&!reduced&&!document.hidden);
+  button.hidden=reduced;
+  button.setAttribute('aria-pressed',String(paused));
+  button.textContent=paused?'Play animation':'Pause animation';
+ }
+ button.addEventListener('click',()=>{paused=!paused;update();});
+ if ('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{inView=entries.some(e=>e.isIntersecting);update();},{threshold:0.15});
+  observer.observe(figure);
+ }else{inView=true;}
+ if(motion.addEventListener)motion.addEventListener('change',update);
+ document.addEventListener('visibilitychange',update);update();
+});
