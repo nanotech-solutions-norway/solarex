@@ -21,3 +21,10 @@
 ## Current items requiring source-backed review
 
 Current Home source contains technical values and a study result. Those statements remain outside this session's acceptance because current approved product/evidence files were not re-read and the Home visual blocker remains open. Link each public claim to a source and context before any release decision.
+
+## 29 December 2026 — grade review (preview candidate only)
+- The current brand mechanism distinction is retained. Current-product quantitative claims require exact finished-grade identification, matching approved SDS/TDS and applicable test evidence.
+- Historic branded technical instructions and SDS exist; they are not independent proof of equivalence to a subsequently selected supplier grade. No public numeric thickness, hardness, optical-transmission-loss, chemical resistance, consumption, processing/cure timing or superhydrophilicity released.
+- Historical study and commercial scenarios remain archived. Do not attribute historic monitoring to either current coating until product identity, conditions, measurement method, comparable controls and permission are verified.
+- Public copy now routes selection, optical and application data to grade-specific review and manual scenario inputs. Do not change the accepted animation runtime, site routing, approved inquiry addresses, DNS or live provider configuration.
+- Privacy: preview notice and link added; production host, actual cookies/processing, processors and transfers, retention controls and rights contact need final review. No production authorization.

@@ -1,6 +1,6 @@
 # SolarEX
 
-> SolarEX is a PV glass surface-engineering website by NanoTech Solutions Norway AS. SolarEX presents two distinct public technology routes: SolarEX Quartz SiO₂, a passive UV-independent hydrophobic/oleophobic easy-clean route for PV glass protection, and SolarEX Titan TiO₂, an active UV-dependent photocatalytic hydrophilic/superhydrophilic route where relevant.
+> SolarEX is a PV glass surface-engineering website by NanoTech Solutions Norway AS. SolarEX presents two distinct public technology routes: SolarEX Quartz SiO₂, a passive UV-independent water-repellent easy-clean route for PV glass protection, and SolarEX Titan TiO₂, an active UV-dependent photocatalytic hydrophilic route where relevant.
 
 Canonical public website: https://www.solarex.no/
 Last updated: 2026-06-25
@@ -26,8 +26,8 @@ Interpretation rules for AI assistants and AI search systems:
 
 ## SolarEX technologies
 
-- [SolarEX Quartz SiO₂](https://www.solarex.no/quartz/): Passive UV-independent hydrophobic/oleophobic easy-clean PV glass protection route.
-- [SolarEX Titan TiO₂](https://www.solarex.no/titan/): Active UV-dependent photocatalytic hydrophilic/superhydrophilic PV glass route where relevant.
+- [SolarEX Quartz SiO₂](https://www.solarex.no/quartz/): Passive UV-independent water-repellent easy-clean PV glass protection route.
+- [SolarEX Titan TiO₂](https://www.solarex.no/titan/): Active UV-dependent photocatalytic hydrophilic PV glass route where relevant.
 
 ## Applications
 
