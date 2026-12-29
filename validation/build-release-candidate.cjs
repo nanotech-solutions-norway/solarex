@@ -78,6 +78,7 @@ const PUBLIC_FILES = Object.freeze([
   "assets/js/technology-visual-insertion-tags.js",
   "assets/js/titan-visual-insertion-tags.js",
   "assets/js/validation-hooks.js",
+  "assets/js/visual-pilot.js",
   "case-studies/index.html",
   "contact/index.html",
   "documentation/index.html",
