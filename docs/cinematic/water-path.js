@@ -48,11 +48,11 @@ export function smallRainPose(q,d){
  const x=d.x+travel,y=grounded?-(Math.max(0,x-4.30)**2)*.48:d.altitude*(1-fall*fall);
  return {x,y,z:d.z,radius:d.radius,grounded,visible:q>=d.start&&x<5.12&&q<.93};
 }
-export function makeSmallRain(seed=1,count=86){
+export function makeSmallRain(seed=1,count=86,radiusScale=1){
  let state=seed>>>0;const rnd=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
  const drops=[];
- for(let i=0;i<900&&drops.length<count;i++){
-  const start=.008+.43*rnd(),d={start,land:start+.046+.045*rnd(),x:-3.92+7.30*Math.pow(rnd(),1.3),z:-2.06+4.12*rnd(),radius:.088+.125*Math.pow(rnd(),.9),altitude:.75+.90*rnd(),speed:8.8+5.8*rnd()};
+ for(let i=0;i<Math.max(900,count*8)&&drops.length<count;i++){
+  const start=.008+.43*rnd(),d={start,land:start+.046+.045*rnd(),x:-3.92+7.30*Math.pow(rnd(),1.3),z:-2.06+4.12*rnd(),radius:radiusScale*(.088+.125*Math.pow(rnd(),.9)),altitude:.75+.90*rnd(),speed:8.8+5.8*rnd()};
   // Reject obviously intersecting tracks; independent droplets, not uniform rows. At tiny brief contacts no coalescence physics is claimed.
   let clear=true;for(const b of drops){if(Math.abs(d.z-b.z)>d.radius+b.radius)continue;
    const lo=Math.max(d.land,b.land),hi=Math.min(.91,d.land+(5-d.x)/d.speed+.06,b.land+(5-b.x)/b.speed+.06);

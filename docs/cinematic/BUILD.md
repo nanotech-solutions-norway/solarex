@@ -26,3 +26,6 @@ Bundle SHA-256: 83f7f651f6df3e510fddfba3d523c9f2f649d4632b58e65fdfd8d7f9f0fe1b11
 
 ## Natural small-rain refinement
 Bundle SHA-256: 932b6287ab7b3e822b00a497b3b085f69c72a183c8336cb9e59d6e8fa56021b0. New deterministic, staggered small-droplet paths and precomputed contact lookup in water-path.js, two instanced liquid geometries; run `node docs/cinematic/test-small-rain.mjs`. Only Quartz scenes and fallback boards change; no continuous strips or oversized drops. Titan, context scenes, calculator and release gates remain unchanged.
+
+## 1,000 micro-droplet revision
+Bundle SHA-256: a5dcc49ba376b058712f0c2c061780919a7242b5394fe559f59be3a2f7125d29. Each Quartz scene now uses exactly 1,000 staggered droplets and a 0.10 radius multiplier (diameter also one-tenth) relative to #57. Two instanced draws, lower tessellation at micro scale. Original static fallbacks present representative snapshots. Titan and contextual motion unchanged.
