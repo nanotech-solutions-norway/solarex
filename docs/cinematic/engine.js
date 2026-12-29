@@ -107,14 +107,16 @@ export function createScene(canvas,key,callbacks={}){
   for(let i=0;i<Math.round((macro?7:5)*detail);i++){const o=new THREE.Mesh(new THREE.CylinderGeometry(.012,.035,2.1,12,1,true),rayMaterial);o.position.set(-3.35+i*6.7/Math.max(1,Math.round((macro?7:5)*detail)-1),1.6,-1.05+(i%4)*.7);o.rotation.z=-.36;parent.add(o);rays.push(o)}
   if(product==='titan'){for(let i=0;i<rays.length;i++){const o=new THREE.Mesh(new THREE.SphereGeometry(.023,12,9),new THREE.MeshBasicMaterial({color:0xc7a6ff,transparent:true,opacity:.80,depthWrite:false,blending:THREE.AdditiveBlending}));o.renderOrder=8;parent.add(o);uvPulses.push(o)}}
   for(let i=0;i<Math.round(22*detail);i++){const o=new THREE.Mesh(nodeGeo,glow);o.scale.setScalar(.036);parent.add(o);glows.push(o)}
-  for(let i=0;i<Math.round((macro?35:44)*detail);i++){const o=new THREE.Mesh(waterGeo,waterMat);const size=macro?.041+rand()*.046:.006+rand()*.011;o.scale.set(size,size*.75,size);parent.add(o);const x=-3.95+rand()*7.9,z=-2.2+rand()*4.4,offset=rand(),speed=1.2+rand()*.7;
+  for(let i=0;i<Math.round((macro?35:44)*detail);i++){const o=new THREE.Mesh(waterGeo,waterMat);const size=macro?.041+rand()*.046:.011+rand()*.016;o.scale.set(size,size*.75,size);parent.add(o);const x=-3.95+rand()*7.9,z=-2.2+rand()*4.4,offset=rand(),speed=1.2+rand()*.7;
    const ring=new THREE.Mesh(new THREE.RingGeometry(.75,1,24),new THREE.MeshBasicMaterial({color:0xb6e8ff,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(x,.014,z);parent.add(ring);rain.push({o,ring,x,z,offset,speed,size})}
-  for(let i=0;i<Math.round(18*detail);i++){const o=new THREE.Mesh(nodeGeo,waterMat);parent.add(o);dews.push({o,x:-3.7+rand()*7.4,z:-2.1+rand()*4.2,size:(macro?.032:.009)+rand()*(macro?.045:.018)})}
+  for(let i=0;i<Math.round(18*detail);i++){const o=new THREE.Mesh(nodeGeo,waterMat);parent.add(o);dews.push({o,x:-3.7+rand()*7.4,z:-2.1+rand()*4.2,size:(macro?.032:.018)+rand()*(macro?.045:.025)})}
 
   for(let i=0;i<Math.round(22*detail);i++){const o=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),white);o.rotation.set(rand()*2,rand()*2,rand()*2);parent.add(o);salt.push({o,x:-3.5+rand()*7,z:-2.0+rand()*4,size:.005+rand()*.020})}
+  // Roof runoff is downslope in local -Z; thin ribbons represent moving water, not arrows or dirt displacement.
+  const rivulets=[];if(kind==='roof'){for(let j=0;j<5;j++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(44*3),3));const ix=[];for(let k=0;k<21;k++){let a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}geo.setIndex(ix);const material=mat(0xc1e9f4,.0,.08,{transparent:true,opacity:.54,depthWrite:false,side:THREE.DoubleSide,clearcoat:1});const mesh=new THREE.Mesh(geo,material);mesh.renderOrder=8;mesh.visible=false;parent.add(mesh);rivulets.push(mesh)}}
   const scan=box(parent,.05,.025,4.5,0,.035,0,glow);scan.renderOrder=8;
   const brush=new THREE.Group();box(brush,.35,.17,3.65,0,.25,0,blue);for(let j=0;j<42;j++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.008,.012,.18,5),dark);b.position.set((j%3-1)*.09,.12,-1.7+Math.floor(j/3)*.26);brush.add(b)}parent.add(brush);
-  effects.push({P,soil,dust,water,film,filmMat,waterGeom,initial,ripples,molecules,rays,uvPulses,glows,rain,salt,dews,scan,brush})
+  effects.push({P,soil,dust,water,film,filmMat,waterGeom,initial,ripples,rivulets,molecules,rays,uvPulses,glows,rain,salt,dews,scan,brush})
  }
  const state={time:0,paused:false,inView:false,lost:false,destroyed:false,dragX:0,dragY:0,last:0,active:false};
  let width=1,height=1,frameCount=0,loop=null;
@@ -135,8 +137,8 @@ export function createScene(canvas,key,callbacks={}){
  }
  function rainMotion(r,q,active,slow=false){
   const u=(q*(slow?5.1:7.2)*r.speed+r.offset)%1,fall=C(u/.72),hit=C((u-.72)/.28),h=(slow?1.65:3.65)*(1-fall);r.o.visible=active&&u<.72&&u>.03;
-  r.o.position.set(r.x-.17*(1-fall),r.size+h,r.z+.06*(1-fall));r.o.scale.set(r.size,r.size*(.82+.11*Math.sin(u*15)),r.size);
-  r.ring.visible=active&&u>=.72&&hit<.98;r.ring.scale.setScalar((slow?.14:.05)*(.35+1.5*S(hit)));r.ring.material.opacity=.42*(1-S(hit));
+  r.o.position.set(r.x-.17*(1-fall),r.size+h,r.z+.06*(1-fall));r.o.scale.set(r.size,r.size*(slow?.82+.11*Math.sin(u*15):1.45+.1*Math.sin(u*15)),r.size);
+  r.ring.visible=active&&u>=.72&&hit<.98;r.ring.scale.setScalar((slow?.14:.085)*(.35+1.5*S(hit)));r.ring.material.opacity=.42*(1-S(hit));
  }
  function updateProductActors(f,t,phase,product){
   const q=t/cfg.duration, reset=q>=.93, qq=reset?0:q;
@@ -186,7 +188,7 @@ export function createScene(canvas,key,callbacks={}){
    o.visible=isQuartz&&arrival>.015&&fade>.02;
    const scale=Math.max(.001,arrival*fade),x=i===2?Math.min(dropX-.76,-.55):dropX-.38*i;
    o.scale.set(sz*scale,sz*.77*scale,sz*scale);
-   if(a==='runoff')o.position.set(-.6+i*.6,sz*.48*scale,-2+4*sweep);else o.position.set(x,.05+sz*.45*scale,.40+(i-1)*.79);
+   if(a==='runoff')o.position.set(-.6+i*.6,sz*.48*scale,2-4*sweep);else o.position.set(x,.05+sz*.45*scale,.40+(i-1)*.79);
    const cloud=0;o.material.color.set(0xb8e7fa).lerp(new THREE.Color(0xb9aa8d),cloud);o.material.roughness=.025+.13*cloud;o.material.transmission=.95-.33*cloud
   }
   f.film.visible=isFilm&&filming>.018;
@@ -205,6 +207,7 @@ export function createScene(canvas,key,callbacks={}){
   for(const r of f.rain)rainMotion(r,q,isRain,false)
   for(const r of f.dews){r.o.visible=isDew;const s=r.size*(.18+.82*S(local));r.o.scale.set(s,.58*s,s);r.o.position.set(r.x,s*.48,r.z)}
   for(const r of f.salt){r.o.visible=isSalt;r.o.scale.setScalar(r.size*(.4+.6*S(local)));r.o.position.set(r.x,r.size*.42,r.z)}
+  for(let j=0;j<f.rivulets.length;j++){const o=f.rivulets[j];o.visible=isRain;const a=o.geometry.attributes.position,p=(t*.24+j*.17)%1,front=2.36-4.86*p;if(o.visible){for(let k=0;k<22;k++){const z=front+.75*k/21,x=-3.2+j*1.58+.065*Math.sin(z*5+j+t*.45),w=.012+.024*Math.sin(Math.PI*k/21);a.setXYZ(k*2,x-w,.016,z);a.setXYZ(k*2+1,x+w,.016,z)}a.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere();o.material.opacity=.48*S(p*10)*(1-S((p-.84)/.16))}}
   f.scan.visible=scanning;f.scan.position.x=-4+8*S(local);f.brush.visible=isBrush;f.brush.position.set(-3.4+6.8*S(local),0,0);
  }
  function pose(t){
