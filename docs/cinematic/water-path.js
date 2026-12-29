@@ -39,3 +39,46 @@ export function organicResponse(q,i){
  const delay=.344+(i%5)*.014,p=S((q-delay)/(.65-delay)),drift=S((q-2/3)/.20);
  return {p,drift,uv:q>=1/3&&q<2/3,flash:q>=delay&&q<2/3?Math.sin(Math.PI*p):0};
 }
+
+// Scattered small rain droplets. Scene dimensions and elapsed time are illustrative only.
+// Each droplet falls, settles and moves downhill independently. No lanes or strip-like film.
+export function smallRainPose(q,d){
+ const fall=C((q-d.start)/(d.land-d.start)),grounded=q>=d.land,u=Math.max(0,q-d.land);
+ const accel=.05,speed=d.speed,travel=u<accel?speed*u*u/(2*accel):speed*(u-accel/2);
+ const x=d.x+travel,y=grounded?-(Math.max(0,x-4.30)**2)*.48:d.altitude*(1-fall*fall);
+ return {x,y,z:d.z,radius:d.radius,grounded,visible:q>=d.start&&x<5.12&&q<.93};
+}
+export function makeSmallRain(seed=1,count=86){
+ let state=seed>>>0;const rnd=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+ const drops=[];
+ for(let i=0;i<900&&drops.length<count;i++){
+  const start=.008+.43*rnd(),d={start,land:start+.046+.045*rnd(),x:-3.92+7.30*Math.pow(rnd(),1.3),z:-2.06+4.12*rnd(),radius:.088+.125*Math.pow(rnd(),.9),altitude:.75+.90*rnd(),speed:8.8+5.8*rnd()};
+  // Reject obviously intersecting tracks; independent droplets, not uniform rows. At tiny brief contacts no coalescence physics is claimed.
+  let clear=true;for(const b of drops){if(Math.abs(d.z-b.z)>d.radius+b.radius)continue;
+   const lo=Math.max(d.land,b.land),hi=Math.min(.91,d.land+(5-d.x)/d.speed+.06,b.land+(5-b.x)/b.speed+.06);
+   for(let q=lo;q<=hi;q+=.025){const p=smallRainPose(q,d),r=smallRainPose(q,b);if(p.visible&&r.visible&&Math.hypot(p.x-r.x,p.z-r.z)<(d.radius+b.radius)*.86){clear=false;break;}}
+   if(!clear)break;
+  }if(clear)drops.push(d);
+ }
+ return drops;
+}
+export function smallRainContact(grain,index,drops){
+ if(index%19===0)return null;
+ let best=null;
+ for(let i=0;i<drops.length;i++){const d=drops[i],dz=grain.z-d.z;
+  if(Math.abs(dz)>=d.radius)continue;
+  const reach=Math.sqrt(d.radius*d.radius-dz*dz),initial=grain.x-d.x;
+  if(initial< -reach)continue;
+  let target=Math.max(d.x,grain.x-reach),lo=d.land,hi=.93;
+  if(smallRainPose(hi,d).x<target)continue;
+  for(let j=0;j<25;j++){let mid=(lo+hi)/2;if(smallRainPose(mid,d).x<target)lo=mid;else hi=mid;}
+  if(!best||hi<best.q){const p=smallRainPose(hi,d);best={i,q:hi,ox:grain.x-p.x,oz:dz};}
+ }
+ return best;
+}
+export function smallRainGrain(q,grain,contact,drops){
+ if(!contact||q<contact.q)return {x:grain.x,y:grain.size*.55,z:grain.z,visible:true,carried:false};
+ const d=drops[contact.i],p=smallRainPose(q,d),a=S((q-contact.q)/.065);
+ const x=p.x+contact.ox*(1-.54*a),z=p.z+contact.oz*(1-.46*a),y=grain.size*.55+.12*d.radius*a+p.y;
+ return {x,y,z,visible:p.visible,carried:true};
+}

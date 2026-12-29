@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {recipes} from './recipes.js';
-import {quartzWater,quartzGrain,titanState,quartzRainTrack,quartzRainGrain,organicResponse} from './water-path.js';
+import {quartzWater,quartzGrain,titanState,quartzRainTrack,quartzRainGrain,organicResponse,makeSmallRain,smallRainPose,smallRainContact,smallRainGrain} from './water-path.js';
 export {recipes};
 const C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),S=v=>{v=C(v);return v*v*(3-2*v)},L=(a,b,x)=>a+(b-a)*x;
 const v=x=>new THREE.Vector3(...x);
@@ -114,12 +114,19 @@ export function createScene(canvas,key,callbacks={}){
   for(let i=0;i<Math.round(22*detail);i++){const o=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),white);o.rotation.set(rand()*2,rand()*2,rand()*2);parent.add(o);salt.push({o,x:-3.5+rand()*7,z:-2.0+rand()*4,size:.005+rand()*.020})}
   // Roof runoff is downslope in local -Z; thin ribbons represent moving water, not arrows or dirt displacement.
   const rivulets=[];if(kind==='roof'){for(let j=0;j<5;j++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(44*3),3));const ix=[];for(let k=0;k<21;k++){let a=k*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}geo.setIndex(ix);const material=mat(0xc1e9f4,.0,.08,{transparent:true,opacity:.54,depthWrite:false,side:THREE.DoubleSide,clearcoat:1});const mesh=new THREE.Mesh(geo,material);mesh.renderOrder=8;mesh.visible=false;parent.add(mesh);rivulets.push(mesh)}}
-  const quartzFlow=[],uvSpots=[];
-  if(product==='quartz'){for(let j=0;j<7;j++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(50*3),3));const ix=[];for(let k=0;k<24;k++){let n=k*2;ix.push(n,n+1,n+2,n+1,n+3,n+2)}geo.setIndex(ix);const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x9bdcf1,transparent:true,opacity:.20,depthWrite:false,side:THREE.DoubleSide}));mesh.renderOrder=5;mesh.visible=false;parent.add(mesh);quartzFlow.push(mesh)}}
+  const quartzFlow=[],uvSpots=[];let dropletSet=[],fallingDrops=null,settledDrops=null,grainContacts=[];
+  if(product==='quartz'){
+   dropletSet=makeSmallRain(11231+[...key].reduce((a,c)=>a+c.charCodeAt(0)*31,0),86);
+   const liquid=mat(0xd1eaf4,0,.035,{transmission:.89,thickness:.055,ior:1.333,transparent:true,opacity:.9,depthWrite:false,clearcoat:1,clearcoatRoughness:.025});
+   const sphere=new THREE.SphereGeometry(1,20,14),cap=new THREE.LatheGeometry(profile,26);
+   fallingDrops=new THREE.InstancedMesh(sphere,liquid,dropletSet.length);settledDrops=new THREE.InstancedMesh(cap,liquid,dropletSet.length);
+   for(const m of [fallingDrops,settledDrops]){m.frustumCulled=false;m.renderOrder=6;m.count=0;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);parent.add(m)}
+   grainContacts=dust.map((d,i)=>smallRainContact(d,i,dropletSet));
+  }
   if(product==='titan'){const pix=new Uint8Array(32*32*4);for(let y=0;y<32;y++)for(let x=0;x<32;x++){const u=(y*32+x)*4,r=Math.hypot((x-15.5)/15.5,(y-15.5)/15.5);pix[u]=198;pix[u+1]=160;pix[u+2]=255;pix[u+3]=Math.round(255*Math.pow(Math.max(0,1-r),1.6));}const glowMap=new THREE.DataTexture(pix,32,32,THREE.RGBAFormat);glowMap.needsUpdate=true;glowMap.magFilter=THREE.LinearFilter;for(const stain of molecules){const ring=new THREE.Mesh(new THREE.PlaneGeometry(.62,.62),new THREE.MeshBasicMaterial({map:glowMap,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));ring.rotation.x=-Math.PI/2;ring.renderOrder=9;ring.visible=false;parent.add(ring);uvSpots.push(ring)}}
   const scan=box(parent,.05,.025,4.5,0,.035,0,glow);scan.renderOrder=8;
   const brush=new THREE.Group();box(brush,.35,.17,3.65,0,.25,0,blue);for(let j=0;j<42;j++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.008,.012,.18,5),dark);b.position.set((j%3-1)*.09,.12,-1.7+Math.floor(j/3)*.26);brush.add(b)}parent.add(brush);
-  effects.push({P,soil,dust,water,film,filmMat,waterGeom,initial,ripples,rivulets,quartzFlow,uvSpots,molecules,rays,uvPulses,glows,rain,salt,dews,scan,brush})
+  effects.push({P,soil,dust,water,film,filmMat,waterGeom,initial,ripples,rivulets,quartzFlow,uvSpots,dropletSet,fallingDrops,settledDrops,grainContacts,molecules,rays,uvPulses,glows,rain,salt,dews,scan,brush})
  }
  const state={time:0,paused:false,inView:false,lost:false,destroyed:false,dragX:0,dragY:0,last:0,active:false};
  let width=1,height=1,frameCount=0,loop=null;
@@ -149,11 +156,14 @@ export function createScene(canvas,key,callbacks={}){
   [...f.rays,...f.uvPulses,...f.glows,...f.dews.map(x=>x.o),...f.rain.flatMap(x=>[x.o,x.ring]),...f.salt.map(x=>x.o),f.scan,f.brush].forEach(o=>o.visible=false);
   if(product==='quartz'){
    f.film.visible=false;f.molecules.forEach(o=>o.g.visible=false);f.water.forEach(o=>o.visible=false);
-   // Fine rain streaks rather than large stationary or rolling water domes.
-   f.rain.forEach((r,i)=>{const u=(qq*7.6*r.speed+r.offset)%1,active=qq>.025&&qq<.79;r.o.visible=active&&u<.88;r.ring.visible=false;r.o.position.set(r.x-.09*(1-u),.045+1.7*(1-u),r.z);r.o.scale.set(.009+(i%3)*.002,.10+(i%3)*.03,.009+(i%3)*.002)});
-   f.quartzFlow.forEach((o,i)=>{const w=quartzRainTrack(qq,i),a=o.geometry.attributes.position,front=Math.min(w.front,4.28),tail=Math.max(w.tail,-4.22);o.visible=w.wet&&front>tail&&w.front>-4.22&&w.tail<4.28;if(!o.visible)return;
-    for(let j=0;j<25;j++){const f=j/24,x=L(tail,front,f),shape=Math.sqrt(C((w.front-x)/.15))*Math.sqrt(C((x-w.tail)/.10)),z=w.z,width=w.halfWidth*shape;a.setXYZ(j*2,x,.011,z-width);a.setXYZ(j*2+1,x,.011,z+width)}a.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere();o.material.opacity=.18+.04*Math.sin(t*2.2+i)});
-   f.dust.forEach((d,i)=>{const g=quartzRainGrain(qq,d,i);d.mesh.position.set(g.x,g.y,g.z);d.mesh.rotation.y=d.spin+(g.carried?g.x-d.x:0)*.4;d.mesh.visible=g.visible});
+   // Individually scattered, small raindrops; no water stripes, rows or oversized domes.
+   const o=new THREE.Object3D();let air=0,wet=0;
+   f.dropletSet.forEach(d=>{const w=smallRainPose(qq,d);if(!w.visible)return;const a=Math.max(0,qq-d.land),settling=w.grounded?Math.exp(-a*42)*Math.sin(a*108)*.08:0,off=Math.max(0,w.x-4.30);
+    if(w.grounded&&off<.04){o.position.set(w.x,.004,w.z);o.scale.set(w.radius*(1-settling),w.radius*(.71+settling),w.radius);o.updateMatrix();f.settledDrops.setMatrixAt(wet++,o.matrix);}
+    else{o.position.set(w.x,w.y+w.radius*.78,w.z);o.scale.set(w.radius*.76,w.radius*.83,w.radius*.76);o.updateMatrix();f.fallingDrops.setMatrixAt(air++,o.matrix);}
+   });
+   f.fallingDrops.count=air;f.settledDrops.count=wet;f.fallingDrops.instanceMatrix.needsUpdate=true;f.settledDrops.instanceMatrix.needsUpdate=true;
+   f.dust.forEach((d,i)=>{const g=smallRainGrain(qq,d,f.grainContacts[i],f.dropletSet);d.mesh.position.set(g.x,g.y,g.z);d.mesh.rotation.y=d.spin+(g.carried?g.x-d.x:0)*.8;d.mesh.visible=g.visible});
    return;
   }
   const m=titanState(qq);
@@ -223,7 +233,7 @@ export function createScene(canvas,key,callbacks={}){
   const q=t/cfg.duration;let phase=Math.min(2,Math.floor(q*3)),local=(q*3)-phase;
   let from=phase===0?0:phase-1,to=phase;const mix=S(local*1.45),reset=S((q-.91)/.09);
   let cp=v(cfg.cam[from]).lerp(v(cfg.cam[to]),mix),fp=v(cfg.focus[from]).lerp(v(cfg.focus[to]),mix);
-  if(macro){const zoom=S((q-.04)/.22)*(1-S((q-.74)/.17));let x=product==='quartz'?C(quartzRainTrack(q,3).front,-3.15,3.15):0;fp.x=L(fp.x,x,zoom*.72);const offset=cp.clone().sub(fp);cp.copy(fp).add(offset.multiplyScalar(1-.27*zoom));cp.x=L(cp.x,x+2.65,zoom*.29);cp.y=L(cp.y,1.58,zoom*.42);}
+  if(macro){const zoom=S((q-.04)/.22)*(1-S((q-.74)/.17));let x=product==='quartz'?L(-1.85,1.85,S((q-.12)/.68)):0;fp.x=L(fp.x,x,zoom*.72);const offset=cp.clone().sub(fp);cp.copy(fp).add(offset.multiplyScalar(1-.27*zoom));cp.x=L(cp.x,x+2.65,zoom*.29);cp.y=L(cp.y,1.58,zoom*.42);}
   if(!macro&&['coast','desert','gcc','wear','season','roof','inspection'].includes(kind)){const zoom=S((q-.14)/.28)*(1-S((q-.79)/.12));const off=cp.clone().sub(fp);cp.copy(fp).add(off.multiplyScalar(1-.24*zoom))}if(reset>0){cp.lerp(v(cfg.cam[0]),reset);fp.lerp(v(cfg.focus[0]),reset)}
   // Camera always returns to its original view; physical process itself is not run backwards.
   const fit=camera.aspect<1.4?1.20:1;cp.multiplyScalar(fit);cp.x+=state.dragX+.055*Math.sin(q*2*Math.PI);cp.y=Math.max(macro?.85:1.4,cp.y+state.dragY+.035*Math.sin(q*2*Math.PI));

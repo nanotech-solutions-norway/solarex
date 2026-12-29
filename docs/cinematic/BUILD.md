@@ -23,3 +23,6 @@ After #54: bundle SHA-256 d4ac14842893c9328e200c0a96d389e33c66a8ef41fe706530b4d1
 
 ## Rain-runoff and flat-film UV clarification
 Bundle SHA-256: 83f7f651f6df3e510fddfba3d523c9f2f649d4632b58e65fdfd8d7f9f0fe1b11. Reuses local Three.js and unchanged contextual animation paths and calculator. Product-only changes use new contact-runoff and organic response functions in water-path.js. No production, grade claim, external provider or DNS change.
+
+## Natural small-rain refinement
+Bundle SHA-256: 932b6287ab7b3e822b00a497b3b085f69c72a183c8336cb9e59d6e8fa56021b0. New deterministic, staggered small-droplet paths and precomputed contact lookup in water-path.js, two instanced liquid geometries; run `node docs/cinematic/test-small-rain.mjs`. Only Quartz scenes and fallback boards change; no continuous strips or oversized drops. Titan, context scenes, calculator and release gates remain unchanged.
