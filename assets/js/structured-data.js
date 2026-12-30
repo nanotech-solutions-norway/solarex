@@ -27,13 +27,13 @@
     '/quartz/': {
       type: 'WebPage',
       name: 'SolarEX Quartz SiO₂ | Passive PV Glass Protection',
-      description: 'SolarEX Quartz SiO₂ is the passive UV-independent hydrophobic/oleophobic easy-clean PV glass protection route.',
+      description: 'SolarEX Quartz SiO₂ is the passive route for assessing water-assisted cleaning without UV activation.',
       section: 'Technology'
     },
     '/titan/': {
       type: 'WebPage',
       name: 'SolarEX Titan TiO₂ | Active Photocatalytic PV Glass Route',
-      description: 'SolarEX Titan TiO₂ is the active UV-dependent photocatalytic hydrophilic/superhydrophilic route where relevant.',
+      description: 'SolarEX Titan TiO₂ is the route for evaluating photocatalytic activity and wetting under UV exposure.',
       section: 'Technology'
     },
     '/applications/': {
@@ -125,7 +125,7 @@
           name: 'What is the difference between SolarEX Quartz and SolarEX Titan?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'SolarEX Quartz SiO₂ is the passive UV-independent hydrophobic/oleophobic easy-clean PV glass protection route. SolarEX Titan TiO₂ is the active UV-dependent photocatalytic hydrophilic/superhydrophilic route where relevant.'
+            text: 'SolarEX Quartz SiO₂ is the passive route for assessing water-assisted cleaning without UV activation. SolarEX Titan TiO₂ is the route for evaluating photocatalytic activity and wetting under UV exposure.'
           }
         },
         {

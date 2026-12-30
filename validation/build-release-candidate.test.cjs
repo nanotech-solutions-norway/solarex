@@ -64,3 +64,16 @@ test('content page brand links use visible words and hide the decorative mark', 
     assert.match(brand, /<strong>SolarEX<\/strong>/, name);
   }
 });
+
+test('preview identifies the registered business and keeps claims within the reviewed scope', () => {
+  const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+  const notice = read('contact/index.html').match(/<section[^>]*id="privacy"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(notice);
+  assert.match(notice, /925 367 869/);
+  assert.match(notice, /Registered business address: Vestsideveien 279, 3648 Passebekk/);
+  assert.match(notice, /info@solarex\.no/);
+  assert.match(notice, /preview/i);
+  for (const name of PUBLIC_FILES.filter(f => f.endsWith('.html') || f === 'assets/js/structured-data.js')) {
+    assert.doesNotMatch(read(name), /oleophobic|superhydrophilic|Quartz lowers soiling adhesion/i, name);
+  }
+});
