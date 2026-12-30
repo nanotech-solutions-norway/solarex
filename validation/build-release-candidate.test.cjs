@@ -52,3 +52,15 @@ test('candidate bytes match source files and no preview prefix rewriting',t=>{
   const result=prepareCandidate(dir);t.after(()=>fs.rmSync(result.outputDirectory,{recursive:true,force:true}));
   assert.equal(fs.readFileSync(path.join(result.outputDirectory,'index.html'),'utf8'),content);
 });
+
+test('content page brand links use visible words and hide the decorative mark', () => {
+  const pages = PUBLIC_FILES.filter(name => name.endsWith('index.html') && name !== 'roi-calculator/index.html');
+  for (const name of pages) {
+    const html = fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+    const brand = html.match(/<a\b[^>]*class="rx-brand"[^>]*>[\s\S]*?<\/a>/)?.[0];
+    assert.ok(brand, name);
+    assert.doesNotMatch(brand, /aria-label(?:ledby)?=/i, name);
+    assert.match(brand, /class="rx-brand-mark" aria-hidden="true"/, name);
+    assert.match(brand, /<strong>SolarEX<\/strong>/, name);
+  }
+});
