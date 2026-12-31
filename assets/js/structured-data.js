@@ -118,25 +118,7 @@
       type: 'FAQPage',
       name: 'SolarEX FAQ',
       description: 'SolarEX question-and-answer route covering technology, application logic, evidence, documentation and commercial review.',
-      section: 'Documentation',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is the difference between SolarEX Quartz and SolarEX Titan?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'SolarEX Quartz SiO₂ is the passive route for assessing water-assisted cleaning without UV activation. SolarEX Titan TiO₂ is the route for evaluating photocatalytic activity and wetting under UV exposure.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'When should a project request SolarEX technical review?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Technical review should be used when site conditions, contamination profile, UV context, cleaning model, ROI assumptions, pilot design or product-route selection must be confirmed.'
-          }
-        }
-      ]
+      section: 'Documentation'
     },
     '/partners/': {
       type: 'WebPage',
@@ -283,7 +265,8 @@
     if (config.potentialAction) page.potentialAction = config.potentialAction;
     if (config.type === 'ContactPage') page.email = CONTACT_EMAIL;
 
-    const graph = [organization, website, page];
+    const graph = [organization, website];
+    if (path !== '/faq/') graph.push(page);
     const breadcrumb = breadcrumbFor(path);
     if (breadcrumb) graph.push(breadcrumb);
     return { '@context': 'https://schema.org', '@graph': graph };
