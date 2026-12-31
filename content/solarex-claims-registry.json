@@ -33,19 +33,19 @@
   },
   {
     "claim_id": "CLAIM-0003",
-    "claim_text": "A monitored rooftop study reported an average uplift of 5.15% across 63 coated modules over 360 days with 15-minute interval monitoring.",
-    "page_id": "titan",
-    "section_id": "evidence",
+    "claim_text": "Historical Quartz-family rooftop monitoring evidence (reported result retained in the evidence archive; not a current-grade performance claim).",
+    "page_id": "proof-results",
+    "section_id": "evidence-map",
     "source_refs": [
-      "SolarEX International SEO and Marketing Strategy Report 01:46, 24.05.2026",
-      "Titan PV³ module study source listed in Drive scan"
+      "Original historical rooftop monitoring report, formulation-family lineage reviewed 2026-12-31; restricted source record",
+      "Historical evidence archive; prior Titan-labelled index superseded for formulation attribution"
     ],
-    "evidence_type": "monitored study",
+    "evidence_type": "historical monitored study; formulation-family lineage only",
     "approval_status": "HOLD_GRADE_ATTRIBUTION",
     "risk_level": "medium",
     "public_use_allowed": false,
-    "review_note": "Historical study remains in evidence archive; formulation/measurement and permission must be independently verified before attribution to current Quartz or Titan.",
-    "last_verified": "2026-12-29"
+    "review_note": "Historical Quartz-family lineage confirmed; not Titan. Do not transfer the archived numeric result to either current grade, marketing, customer-facing briefs or ROI scenarios. Exact current finished-grade equivalence, comparator and measurement method, applicability and publication/reuse permission require separate verified acceptance. Earlier Titan-labelled derivative and validation note are superseded evidence, retained for history only.",
+    "last_verified": "2026-12-31"
   },
   {
     "claim_id": "CLAIM-0004",

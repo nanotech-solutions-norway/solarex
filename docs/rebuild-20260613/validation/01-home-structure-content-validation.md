@@ -5,6 +5,8 @@ Branch: `rebuild/solarex-v5-from-source-20260613`
 Route: `/`
 Status: `PHASE_1_STRUCTURE_CONTENT_PLACEHOLDERS_COMPLETE`
 
+> **Supersession notice — 31 December 2026 (claims attribution only):** The historical monitoring attribution in this Phase 1 record is superseded by [the current SolarEX Claims and Evidence Register](../../SOLAREX_CLAIMS_EVIDENCE_REGISTER.md), CLAIM-0003. The study relates to historical Quartz-family lineage, not Titan. This is not evidence for either current finished grade, and its archived result must not be used in public copy, customer briefs or ROI scenarios. The original dated validation text is retained unchanged as history.
+
 ## Scope completed
 
 | Item | Result |
